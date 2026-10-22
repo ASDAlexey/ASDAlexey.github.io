@@ -1,17 +1,19 @@
 import { DOCUMENT } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
-import { LocaleService } from './locale.service';
-import { LocaleCode } from '@core/models/portfolio.interface';
+import { type LocaleCode } from '@core/models/portfolio.interface';
+
 import { PROFILE } from '@shared/data/portfolio.data';
+
+import { LocaleService } from './locale.service';
 
 interface SeoCopy {
   readonly title: string;
   readonly description: string;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SeoService {
   readonly #title = inject(Title);
   readonly #meta = inject(Meta);
@@ -63,13 +65,13 @@ export class SeoService {
     this.#meta.updateTag({ name: 'twitter:image', content: ogImage });
     this.#meta.updateTag({ name: 'twitter:image:alt', content: copy.title });
 
-    this.#setLink('canonical', null, this.#locale.localeUrl(current));
-    this.#setLink('alternate', 'en', this.#locale.localeUrl('en'));
-    this.#setLink('alternate', 'ru', this.#locale.localeUrl('ru'));
-    this.#setLink('alternate', 'x-default', this.#locale.localeUrl('en'));
+    this.#setLink({ rel: 'canonical', hreflang: null, href: this.#locale.localeUrl(current) });
+    this.#setLink({ rel: 'alternate', hreflang: 'en', href: this.#locale.localeUrl('en') });
+    this.#setLink({ rel: 'alternate', hreflang: 'ru', href: this.#locale.localeUrl('ru') });
+    this.#setLink({ rel: 'alternate', hreflang: 'x-default', href: this.#locale.localeUrl('en') });
   }
 
-  #setLink(rel: string, hreflang: string | null, href: string): void {
+  #setLink({ rel, hreflang, href }: { rel: string; hreflang: string | null; href: string }): void {
     const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]`;
     let link = this.#doc.head.querySelector<HTMLLinkElement>(selector);
 

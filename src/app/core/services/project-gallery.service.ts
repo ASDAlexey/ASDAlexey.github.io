@@ -1,7 +1,8 @@
-import { inject, Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
 
-import { GallerySlide } from '@core/models/portfolio.interface';
+import { type GallerySlide, type ProjectGallery } from '@core/models/portfolio.interface';
 import { LocaleService } from '@core/services/locale.service';
+
 import { PROJECT_GALLERIES } from '@shared/data/project-gallery.generated';
 
 /**
@@ -12,15 +13,14 @@ import { PROJECT_GALLERIES } from '@shared/data/project-gallery.generated';
  * see `scripts/optimize-project-images.mjs`. Both keys of a manifest entry are always populated,
  * so this is a lookup and nothing more.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProjectGalleryService {
   readonly #locale = inject(LocaleService);
 
-  slides(key: string | undefined): readonly GallerySlide[] {
-    if (!key) {
-      return [];
-    }
+  /** Keyed by an optional id, so a project without a gallery is just a miss. */
+  readonly #galleries = new Map<string | undefined, ProjectGallery>(Object.entries(PROJECT_GALLERIES));
 
-    return PROJECT_GALLERIES[key]?.[this.#locale.current] ?? [];
+  slides(key: string | undefined): readonly GallerySlide[] {
+    return this.#galleries.get(key)?.[this.#locale.current] ?? [];
   }
 }

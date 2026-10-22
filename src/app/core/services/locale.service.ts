@@ -1,9 +1,10 @@
-import { inject, Injectable, LOCALE_ID } from '@angular/core';
+import { LOCALE_ID, Service, inject } from '@angular/core';
 
-import { LocaleCode, LocaleOption } from '@core/models/portfolio.interface';
+import { type LocaleCode, type LocaleOption } from '@core/models/portfolio.interface';
+
 import { LOCALE_LABELS, PROFILE } from '@shared/data/portfolio.data';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LocaleService {
   readonly #localeId = inject(LOCALE_ID);
 

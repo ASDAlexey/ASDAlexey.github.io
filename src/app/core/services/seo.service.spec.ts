@@ -2,55 +2,126 @@ import { DOCUMENT } from '@angular/common';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
+import { describe, expect, it } from 'vitest';
+import { createDocumentDouble } from 'vitest-auto-spy/angular/doubles';
+
+import { PROFILE } from '@shared/data/portfolio.data';
 
 import { SeoService } from './seo.service';
 
-function setup(localeId: string): { service: SeoService; doc: Document } {
-  TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: localeId }] });
+const TITLE = 'Alexey Popov — Tech Lead / Senior Angular Developer';
+const OG_IMAGE = 'https://asdalexey.github.io/og-image.png';
+const EN_URL = 'https://asdalexey.github.io/en/';
+const RU_URL = 'https://asdalexey.github.io/ru/';
 
-  return { service: TestBed.inject(SeoService), doc: TestBed.inject(DOCUMENT) };
+interface HeadLink {
+  rel: string | null;
+  hreflang: string | null;
+  href: string | null;
 }
 
-describe('SeoService', () => {
-  it('sets English title, description and OG locale', () => {
-    const { service, doc } = setup('en');
+// A detached document per test: the service writes <html lang> and <head> tags, which on the shared
+// document would leak into every later spec of the worker.
+const initSeo = (localeId: string, runs = 1): Document => {
+  const doc = createDocumentDouble().implementation.createHTMLDocument('');
 
-    service.init();
-
-    expect(TestBed.inject(Title).getTitle()).toContain('Alexey Popov');
-    expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('Angular');
-    expect(doc.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe('en_US');
-    expect(doc.querySelector('meta[property="og:locale:alternate"]')?.getAttribute('content')).toBe('ru_RU');
-    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://asdalexey.github.io/en/');
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: DOCUMENT, useValue: doc },
+      { provide: LOCALE_ID, useValue: localeId },
+    ],
   });
 
-  it('writes reciprocal hreflang alternates', () => {
-    const { service, doc } = setup('en');
+  const service = TestBed.inject(SeoService);
 
+  for (let run = 0; run < runs; run++) {
     service.init();
+  }
 
-    expect(doc.querySelector('link[rel="alternate"][hreflang="en"]')?.getAttribute('href')).toBe('https://asdalexey.github.io/en/');
-    expect(doc.querySelector('link[rel="alternate"][hreflang="ru"]')?.getAttribute('href')).toBe('https://asdalexey.github.io/ru/');
-    expect(doc.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute('href')).toBe('https://asdalexey.github.io/en/');
+  return doc;
+};
+
+const metaTags = (doc: Document): Record<string, string | null> =>
+  Object.fromEntries(
+    [...doc.head.querySelectorAll('meta')].map((meta): [string, string | null] => [
+      meta.getAttribute('name') ?? meta.getAttribute('property') ?? '',
+      meta.getAttribute('content'),
+    ]),
+  );
+
+const headLinks = (doc: Document): HeadLink[] =>
+  [...doc.head.querySelectorAll('link')].map((link) => ({
+    rel: link.getAttribute('rel'),
+    hreflang: link.getAttribute('hreflang'),
+    href: link.getAttribute('href'),
+  }));
+
+describe(SeoService, () => {
+  it('sets the page title and the name-keyed meta tags', () => {
+    const tags = metaTags(initSeo('en'));
+    const description = tags['description'];
+
+    expect(TestBed.inject(Title).getTitle()).toBe(TITLE);
+    expect(description).toContain('Tech Lead / Senior Angular Developer. 14+ years of commercial experience');
+    expect({
+      author: tags['author'],
+      card: tags['twitter:card'],
+      title: tags['twitter:title'],
+      description: tags['twitter:description'],
+      image: tags['twitter:image'],
+      imageAlt: tags['twitter:image:alt'],
+    }).toStrictEqual({ author: PROFILE.name, card: 'summary_large_image', title: TITLE, description, image: OG_IMAGE, imageAlt: TITLE });
   });
 
-  it('reuses existing head links on repeated init (no duplicates)', () => {
-    const { service, doc } = setup('en');
+  it('sets the Open Graph meta tags', () => {
+    const tags = metaTags(initSeo('en'));
 
-    service.init();
-    service.init();
-
-    expect(doc.querySelectorAll('link[rel="canonical"]').length).toBe(1);
-    expect(doc.querySelectorAll('link[rel="alternate"][hreflang="ru"]').length).toBe(1);
+    expect({
+      type: tags['og:type'],
+      siteName: tags['og:site_name'],
+      title: tags['og:title'],
+      description: tags['og:description'],
+      image: tags['og:image'],
+      imageWidth: tags['og:image:width'],
+      imageHeight: tags['og:image:height'],
+      imageAlt: tags['og:image:alt'],
+    }).toStrictEqual({
+      type: 'website',
+      siteName: PROFILE.name,
+      title: TITLE,
+      description: tags['description'],
+      image: OG_IMAGE,
+      imageWidth: '1200',
+      imageHeight: '630',
+      imageAlt: TITLE,
+    });
   });
 
-  it('sets Russian OG locale and canonical', () => {
-    const { service, doc } = setup('ru');
+  it.each([
+    { localeId: 'en', url: EN_URL, ogLocale: 'en_US', ogAlternate: 'ru_RU' },
+    { localeId: 'ru', url: RU_URL, ogLocale: 'ru_RU', ogAlternate: 'en_US' },
+  ])('targets the $localeId locale', ({ localeId, url, ogLocale, ogAlternate }) => {
+    const doc = initSeo(localeId);
+    const tags = metaTags(doc);
+    const description: unknown = expect.stringContaining('14+ years');
 
-    service.init();
+    expect(doc.documentElement.lang).toBe(localeId);
+    expect({
+      title: TestBed.inject(Title).getTitle(),
+      description: tags['description'],
+      url: tags['og:url'],
+      locale: tags['og:locale'],
+      alternate: tags['og:locale:alternate'],
+    }).toStrictEqual({ title: TITLE, description, url, locale: ogLocale, alternate: ogAlternate });
+    expect(headLinks(doc)[0]).toStrictEqual({ rel: 'canonical', hreflang: null, href: url });
+  });
 
-    expect(doc.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe('ru_RU');
-    expect(doc.querySelector('meta[property="og:locale:alternate"]')?.getAttribute('content')).toBe('en_US');
-    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://asdalexey.github.io/ru/');
+  it('writes the canonical link and reciprocal hreflang alternates once, however often it runs', () => {
+    expect(headLinks(initSeo('ru', 2))).toStrictEqual([
+      { rel: 'canonical', hreflang: null, href: RU_URL },
+      { rel: 'alternate', hreflang: 'en', href: EN_URL },
+      { rel: 'alternate', hreflang: 'ru', href: RU_URL },
+      { rel: 'alternate', hreflang: 'x-default', href: EN_URL },
+    ]);
   });
 });

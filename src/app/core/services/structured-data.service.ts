@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { Service, inject } from '@angular/core';
+
+import { PROFILE } from '@shared/data/portfolio.data';
 
 import { LocaleService } from './locale.service';
-import { PROFILE } from '@shared/data/portfolio.data';
 
 const SCRIPT_ID = 'ld-json';
 
@@ -32,13 +33,14 @@ const KNOWS_ABOUT = [
   'Unit testing',
   'Playwright',
   'Vitest',
+  'Mutation testing',
   'Frontend architecture',
   'Technical leadership',
   'AI-assisted development',
 ] as const;
 
 const OCCUPATION_SKILLS =
-  'Angular, TypeScript, RxJS, NgRx Signals, Zoneless, Nx, Module Federation, OpenAPI codegen, zod, Design systems, SSR, PWA, Ionic, Tauri, Rust, GitLab CI/CD, Kubernetes, Vitest, Playwright, Technical leadership';
+  'Angular, TypeScript, RxJS, NgRx Signals, Zoneless, Nx, Module Federation, OpenAPI codegen, zod, Design systems, SSR, PWA, Ionic, Tauri, Rust, GitLab CI/CD, Kubernetes, Vitest, Stryker, Playwright, Technical leadership';
 
 /**
  * Only Russian gets a proficiency node. Schema.org models fluency as a boolean, so B1 —
@@ -50,7 +52,7 @@ const KNOWS_LANGUAGE = [
   { '@type': 'Language', name: 'English', alternateName: 'en' },
 ] as const;
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class StructuredDataService {
   readonly #doc = inject(DOCUMENT);
   readonly #locale = inject(LocaleService);

@@ -1,44 +1,30 @@
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
 
 import { LocaleService } from './locale.service';
 
-function setup(localeId: string): LocaleService {
+const createService = (localeId: string): LocaleService => {
   TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: localeId }] });
 
   return TestBed.inject(LocaleService);
-}
+};
 
-describe('LocaleService', () => {
-  it('detects the English locale (and ru as alternate)', () => {
-    const service = setup('en-US');
+describe(LocaleService, () => {
+  it.each([
+    { localeId: 'en-US', current: 'en', alternate: 'ru', alternateOption: { code: 'ru', label: 'RU', href: '/ru/' } },
+    { localeId: 'ru-RU', current: 'ru', alternate: 'en', alternateOption: { code: 'en', label: 'EN', href: '/en/' } },
+  ])('resolves $current as the current locale for $localeId', ({ localeId, current, alternate, alternateOption }) => {
+    const service = createService(localeId);
 
-    expect(service.current).toBe('en');
-    expect(service.alternate).toBe('ru');
+    expect({ current: service.current, alternate: service.alternate, alternateOption: service.alternateOption }).toStrictEqual({
+      current,
+      alternate,
+      alternateOption,
+    });
   });
 
-  it('detects the Russian locale (and en as alternate)', () => {
-    const service = setup('ru');
-
-    expect(service.current).toBe('ru');
-    expect(service.alternate).toBe('en');
-  });
-
-  it('builds an absolute locale URL', () => {
-    const service = setup('en');
-
-    expect(service.localeUrl('ru')).toBe('https://asdalexey.github.io/ru/');
-  });
-
-  it('exposes the alternate option when current is en', () => {
-    const service = setup('en');
-
-    expect(service.alternateOption).toEqual({ code: 'ru', label: 'RU', href: '/ru/' });
-  });
-
-  it('exposes the alternate option when current is ru', () => {
-    const service = setup('ru');
-
-    expect(service.alternateOption).toEqual({ code: 'en', label: 'EN', href: '/en/' });
+  it('builds the absolute URL of a locale home page', () => {
+    expect(createService('en').localeUrl('ru')).toBe('https://asdalexey.github.io/ru/');
   });
 });
