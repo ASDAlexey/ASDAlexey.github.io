@@ -25,13 +25,14 @@ const MB = 1024 * KB;
 // The index.html ceiling rose with the experience copy, which grew into the figures behind it.
 // The résumé ceiling fell by half: the light print-first redesign dropped the gradients the dark
 // one needed, and a budget left at the old number would no longer catch anything.
+// main.js rose on 30 Sep 2026: Angular 22.0.8 → 22.2.1 alone took the unchanged app from 55.0 to 64.1 KB.
 const BUDGETS = [
   { label: 'Deploy total', limit: 6.4 * MB, measure: () => dirSize(ROOT) }, // 5.73 MB
   { label: 'Locale bundle (en)', limit: 1.1 * MB, measure: () => dirSize(join(ROOT, 'en')) }, // 940 KB
   { label: 'Locale bundle (ru)', limit: 1.1 * MB, measure: () => dirSize(join(ROOT, 'ru')) }, // 985 KB
   { label: 'Screenshots', limit: 3.6 * MB, measure: () => dirSize(join(ROOT, 'my-projects')) }, // 3.20 MB
   { label: 'index.html (worst locale)', limit: 176 * KB, measure: () => worstIndexHtml() }, // 158 KB
-  { label: 'main.js gzipped (worst locale)', limit: 64 * KB, measure: () => worstMainJsGzip() }, // 55 KB
+  { label: 'main.js gzipped (worst locale)', limit: 74 * KB, measure: () => worstMainJsGzip() }, // 67 KB
   { label: 'og-image.png', limit: 56 * KB, measure: () => fileSize(join(ROOT, 'og-image.png')) }, // 41 KB
   // Only the two designed PDFs are deployed. The plain single-column pair for job boards is built
   // beside them into content/resume-ats/ and never reaches dist, so it is not measured here.
