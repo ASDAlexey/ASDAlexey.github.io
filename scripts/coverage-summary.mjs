@@ -1,7 +1,7 @@
 // Turns coverage/coverage-summary.json into a line for the log and a table for the
 // GitHub job summary, so a run's coverage is readable without downloading an artifact.
 //
-// The threshold itself is enforced by Vitest (`vitest-base.config.ts`, 100% on every
+// The threshold itself is enforced by Vitest (`vitest.config.ts`, 100% on every
 // metric) — this script only reports. It prints the weakest metric first because that
 // is the number worth arguing about.
 import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
