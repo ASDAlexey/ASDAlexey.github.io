@@ -1,0 +1,28 @@
+{
+  "absolute": true,
+  "format": ["typescript", "scss"],
+  "gitignore": true,
+  "ignore": [
+    "node_modules",
+    "dist",
+    "coverage",
+    "jscpd-report",
+    "**/*.spec.ts",
+    "**/*.mock.ts",
+    "**/*.xlf",
+    "**/locale/**",
+    "**/*.constant.ts",
+    "**/_theme-dark.scss",
+    "**/_theme-light.scss",
+    "**/_mixins.scss",
+    "**/*.generated.ts",
+    "**/spec-utils/**"
+  ],
+  "maxLines": 5000,
+  "maxSize": "100kb",
+  "minLines": 5,
+  "minTokens": 65,
+  "output": "./jscpd-report",
+  "reporters": ["console", "json"],
+  "threshold": 0
+}
