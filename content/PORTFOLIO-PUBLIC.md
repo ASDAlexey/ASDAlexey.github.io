@@ -57,7 +57,7 @@ Tech Lead / Senior Frontend Developer — 14+ years, Angular across every platfo
 - 🧪 Testing-first — raised a project to 90%+ unit-test coverage (Jest/Vitest) and hold my own code to the same bar
 - 🛠️ Shipped **Litely** — cross-platform desktop app (Tauri + Angular) → github.com/ASDAlexey/litely
 - 🔬 Building **vitest-auto-spy** — typed auto-mocking for Vitest (the missing jest-auto-spies)
-- 🤖 Power user of **Claude Code** — custom skills, agents & hooks; built an **AI code-review** skill that handles huge Angular MRs
+- 🧠 Power user of **Claude Code** — custom skills, agents & hooks; built an **AI code-review** skill that handles huge Angular MRs
 
 **Stack:** Angular · NgRx · TypeScript · RxJS · Nx · single-spa · WebSocket · Jest/Vitest · GitLab CI/CD · Docker · Nginx · Node.js · Rust (AI-assisted)
 ```
@@ -139,7 +139,7 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 - Спроектировал **resource-only data-слой** нового раздела на signal `httpResource`: сессионный кеш GET-эндпоинтов со сбросом при смене профиля, no-retry на кеше, нормализация ошибок под экраны, полное покрытие тестами.
 - Отвечаю за **совместимость с ТВ-платформами** — Tizen 3, webOS 4/5/6, Hisense: навигация пультом, фокус, скролл, запуск приложения, платформенные обходы.
 - Спроектировал **типобезопасный API-слой**: авто-генерация Orval-клиента из OpenAPI с **рантайм-валидацией zod** — signal-based **`httpResource` для чтений**, **`HttpClient`-сервисы для мутаций** (чистка operationId, tree-shaking по операциям, base-url интерсептор).
-- Спроектировал и опубликовал **монорепо общих Angular-библиотек** (@meta/*): дизайн-система из **Figma-токенов**, темизация, иконки, уведомления, feature-флаги, dev-auth — **идемпотентная авто-публикация в приватный GitLab Package Registry** (два инстанса) через CI.
+- Спроектировал и опубликовал **монорепо общих Angular-библиотек**: дизайн-система из **Figma-токенов**, темизация, иконки, уведомления, feature-флаги, dev-auth — **идемпотентная авто-публикация в приватный GitLab Package Registry** (два инстанса) через CI.
 - Построил **GitLab CI/CD с нуля**: переиспользуемые шаблоны, nx affected, **параллельный шардинг тестов**, авто-семвер и идемпотентная публикация npm-пакетов, кастомный гейт аппрувов, многостадийные **Dockerfiles**, Nginx, гейт покрытия.
 - Автоматизировал **код-стандарты**: **кастомный ESLint-плагин** (приватные `#поля`, DI только через `inject()`, гигиена RxJS), мультиплагинный Prettier, проверки циклических зависимостей (madge) и дублей кода (jscpd) в CI.
 - Отвечаю за **производительность**: бюджеты бандла, OnPush, zoneless change detection.

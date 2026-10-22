@@ -1,118 +1,117 @@
-# Alexey Popov — Portfolio
+# Alexey Popov — Tech Lead · Senior Angular Developer
 
-**Tech Lead / Senior Angular Developer (NgRx)** · 14+ years · Web (SSR) · Smart TV · Mobile (Ionic) · Desktop (Tauri/Rust)
+**14+ years shipping frontend, 11+ on Angular (v2 → v22).** One stack across every platform — Web (SSR),
+Smart TV, Mobile (Ionic) and Desktop (Tauri + Rust). Taganrog, Russia · UTC+3 · **remote only**.
 
 [![CI / Deploy](https://github.com/ASDAlexey/ASDAlexey.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/ASDAlexey/ASDAlexey.github.io/actions/workflows/ci.yml)
 ![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
-![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18?logo=vitest&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-22-dd0031?logo=angular&logoColor=white)
+![Mutation](https://img.shields.io/badge/mutation-Stryker-brightgreen)
+![Tests](https://img.shields.io/badge/tests-Vitest%205-6E9F18?logo=vitest&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-22.2-brightgreen?logo=angular&logoColor=white)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-A11y%20·%20SEO%20·%20BP%20100-success)
 
-🌐 **Live:** https://asdalexey.github.io/ &nbsp;·&nbsp; 🇬🇧 [/en/](https://asdalexey.github.io/en/) &nbsp;·&nbsp; 🇷🇺 [/ru/](https://asdalexey.github.io/ru/)
-
-This repository is my personal portfolio — and the site itself is the demo: a production-grade **Angular 22**
-application, fully bilingual, prerendered for SEO, and covered by tests at 100%.
+|                             |                                                                                                                                                                                                                 |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🌐 **Portfolio site**       | [asdalexey.github.io/en](https://asdalexey.github.io/en/) · [русская версия](https://asdalexey.github.io/ru/)                                                                                                   |
+| 📄 **Résumé (PDF)**         | [English](https://asdalexey.github.io/Alexey-Popov-Resume.pdf) · [Русский](https://asdalexey.github.io/Alexey-Popov-Resume-ru.pdf)                                                                              |
+| 🧠 **Ask your AI about me** | point any assistant at [`llms.txt`](https://asdalexey.github.io/llms.txt) — the full profile in one file ([EN](https://asdalexey.github.io/llms-full.txt) · [RU](https://asdalexey.github.io/llms-full.ru.txt)) |
+| 💬 **Contact**              | [Telegram @ASDAlexey](https://t.me/ASDAlexey) · [LinkedIn](https://www.linkedin.com/in/alexey-popov-7988a874/) · ASDAlexey@yandex.ru                                                                            |
 
 ---
 
-## Highlights
+## What I'm strongest at
 
-- **Angular 22** — standalone components, **zoneless** change detection, signals, `inject()`, strict TypeScript, OnPush everywhere.
-- **Bilingual (EN / RU)** — `@angular/localize` with prerendered `/en/` and `/ru/` builds, language switcher, browser-language redirect.
-- **SEO-first** — static prerendering (SSG), per-locale meta/Open Graph/Twitter, `hreflang` + canonical, JSON-LD (`Person` / `WebSite` / `ProfilePage`), `sitemap.xml`, `robots.txt`, OG image.
-- **Screenshot galleries** — Swiper carousel in a native `<dialog>`, loaded as its own chunk only when a gallery is opened. Screenshots are re-encoded to AVIF + WebP by a build script that also writes the locale manifest, so a project shot in one language still has a gallery in the other.
-- **Pointer-led motion** — a comet trail that inverts the page beneath it (`mix-blend-mode: difference`), an accent that floods the scroll-top button from the side the cursor arrived on, and a hover wave through the footer's letters. All of it sleeps when the pointer does, and none of it binds a listener without a fine pointer or under `prefers-reduced-motion`.
-- **Scroll-driven animation** — the career rail draws itself and lights each stop as its runner arrives, the CI pipeline flares node by node; both run on CSS scroll timelines with no scroll listener anywhere.
-- **Incremental hydration** — the prerendered DOM is reused, not rebuilt (33 components, 1445 nodes), and the parts nobody needs at first paint — the cursor trail, the konami overlay, the scroll-top button, the recommendations section, the lightbox — arrive in their own chunks afterwards.
-- **100% test coverage** — Vitest + my own [`vitest-auto-spy`](https://www.npmjs.com/package/vitest-auto-spy) library (dogfooded).
-- **Lighthouse** — Accessibility, Best Practices and SEO at **100**, asserted on every pull request against the built artifact, both locales.
-- **Weighed on every push** — four self-hosted font subsets and nothing else, shared assets copied once instead of per locale, and a weight budget that fails the build when the deploy grows past it.
-- **Quality gates** — Prettier, ESLint (+ custom local rules), Stylelint, TypeScript, madge (circular deps), jscpd, Husky hooks. All of them run in CI, not just locally.
-- **CI/CD** — GitHub Actions: a graph of reusable workflows (quality · test → build → lighthouse → deploy), documented in [`docs/ci.md`](docs/ci.md).
+### 🏗️ Architecture and technical leadership
 
-## Tech stack
+- Architect large Angular applications end to end — Nx monorepos up to **5 apps and 81 libraries**, an
+  OpenAPI-first API layer generated with Orval and validated by zod, multi-tenant Angular 22 apps,
+  zoneless and signal-based throughout.
+- Grew a frontend team **from one engineer to nine** across three directions, hiring every engineer
+  myself over **70+ technical interviews**; own architecture, code review and the release.
+- Performance at scale — a streaming service at ~4M web users and ~100k TV devices; multi-select on
+  large virtualized lists made **~200× faster** through an OnPush + immutability overhaul.
 
-`Angular 22` · `TypeScript` · `RxJS` · `SCSS` · `@angular/localize` · `Swiper` · `Vitest` ·
-`vitest-auto-spy` · `sharp` · `ESLint` · `Prettier` · `Stylelint` · `GitHub Actions` · `Bun`
+### 🧪 Testing — a core strength, not a checkbox
 
-## Local development
+- Took a project **from 0% coverage to ~10,400 unit tests at 89%**, gated in CI; defects reaching
+  production fell from 10–12 a sprint to 2–3. Greenfield projects and shared libraries sit at **100%**.
+- Moved **two large Angular monorepos from Jest to Vitest** — 2,000+ spec files — onto my own library.
+- Author of **[vitest-auto-spy](https://github.com/ASDAlexey/vitest-auto-spy)** — typed auto-mocking for
+  Vitest, Bun, Node and Rstest, ~28k npm downloads a month, 100% coverage, ~91% Stryker mutation score.
+- **Mutation testing (StrykerJS)** in CI with a 100% break threshold — coverage says a line ran,
+  mutation says a test would notice it breaking.
+
+### 🚀 CI/CD
+
+- GitLab CI/CD built from scratch on Kubernetes runners — reusable templates, affected-only builds,
+  **parallel test sharding** (thousands of tests per shard in seconds), merged coverage, mutation
+  shards with an incremental cache, duplication / circular-dependency / performance gates.
+- This repository runs the same model on GitHub Actions — see [How this repo is built](#how-this-repo-is-built).
+
+### 🧠 AI-assisted engineering
+
+- Build my own **Claude Code tooling**: commands, hooks and Rust tools for grouped commits, pre-release
+  audits, specs written to 100% coverage and zero surviving mutants, and code review of huge Angular MRs.
+- A **merge assistant** that resolves conflicts by each side's intent, with deterministic checks that catch
+  the edit a clean auto-merge silently drops. On replayed human-resolved merges from production monorepos,
+  **83% of conflict blocks match the human resolution**, and specs pass more often on its result.
+- AI output is a second opinion, never an authority — I read every diff before it lands.
+
+---
+
+## Open source and projects
+
+| Project                                                                                                                                                                           | What it is                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[vitest-auto-spy](https://github.com/ASDAlexey/vitest-auto-spy)** · [docs](https://asdalexey.github.io/vitest-auto-spy/) · [npm](https://www.npmjs.com/package/vitest-auto-spy) | Typed auto-mocking for Vitest — spies from a class or a type, Observable / promise / signal controls, Angular DI helpers, a `doctor` / `perf` CLI that gates CI, 57 ESLint rules. Used in production across commercial Angular monorepos. |
+| **[SundayRun](https://asdalexey.github.io/sundayrun/ru/)** · [code](https://github.com/ASDAlexey/sundayrun)                                                                       | Runs the weekly park races of a community club — 300+ runners a year. Offline-first PWA stopwatch, atomic publishing, in-browser PDF protocols, a full results archive with records, ratings and GPX tracks. ~820 tests at 100% coverage. |
+| **[Litely](https://asdalexey.github.io/litely/)**                                                                                                                                 | Cross-platform desktop app (Tauri + Angular 22 + Rust) for batch image / video / PDF compression, with a browser extension that pastes into Jira / GitLab.                                                                                |
+| **Bonds Tracker**                                                                                                                                                                 | Personal bonds-portfolio tracker — Angular 22 + Tauri 2 + Rust, real-time analytics over Tinkoff / MOEX / CBR APIs.                                                                                                                       |
+| **Sportdiary**                                                                                                                                                                    | Full-stack running tracker for iOS & Android built solo — GPS tracking, lap detection, social feed; ran in production for over a year.                                                                                                    |
+
+## Experience
+
+| Period         | Role                                                                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2019 — present | **Tech Lead / Senior Frontend** — The 5th Kind (US, remote): the digital-asset platform film and TV production runs on, used by Marvel, Disney, Warner Bros., Epic Games and Universal |
+| 2018 — 2019    | **Senior Angular Developer** — Arcadia Inc.                                                                                                                                            |
+| 2015 — 2018    | **Senior Full Stack Developer** — Umbrella IT · Top Rated, 100% Job Success on Upwork                                                                                                  |
+| 2012 — 2015    | **Frontend Web Developer** — TutMee Agency                                                                                                                                             |
+
+Full details, recommendations and screenshots are on the [site](https://asdalexey.github.io/en/) and in the
+[résumé](https://asdalexey.github.io/Alexey-Popov-Resume.pdf).
+
+---
+
+## How this repo is built
+
+The site itself is the demo: a production-grade **Angular 22.2** application, bilingual, prerendered for
+SEO, and tested at 100% — with every gate in CI.
+
+- **Angular 22.2** — standalone, **zoneless**, signals, `inject()`, strict TypeScript, incremental hydration.
+- **Bilingual (EN / RU)** — `@angular/localize`, prerendered `/en/` and `/ru/`, browser-language redirect.
+- **SEO** — static prerendering, per-locale meta / Open Graph, `hreflang` + canonical, JSON-LD, sitemap,
+  and [`llms.txt`](https://asdalexey.github.io/llms.txt) generated from the same data as the résumé.
+- **Tests** — Vitest 5 on `@angular/build:unit-test`, happy-dom, `vitest-auto-spy` everywhere, 100%
+  coverage gate, StrykerJS mutation testing, the strictest spec lint bar (`@vitest/eslint-plugin`,
+  every `vitest-auto-spy` rule, `strict-type-checked`).
+- **Quality gates** — Prettier, ESLint 10 (+ custom rules), Stylelint, TypeScript, madge, jscpd,
+  Lighthouse (A11y / BP / SEO at 100 on both locales), a weight budget on the deploy.
+- **CI/CD** — GitHub Actions as reusable workflows: sharded unit tests → merged coverage gate,
+  mutation shards, doctor / perf gates, build → Lighthouse → deploy. Details in [`docs/ci.md`](docs/ci.md).
+
+<details>
+<summary>Local development</summary>
 
 ```bash
 bun install
 bun run start          # http://localhost:4200/ (source locale, EN)
 bun run start:ru       # Russian locale
-```
-
-## Common scripts
-
-```bash
 bun run build          # production build, both locales, prerendered
-bun run assemble       # copy static/ to the site root, add redirect / sitemap / robots
-bun run size           # weight budget for the assembled deploy (the CI gate)
-bun run images:projects      # re-encode project screenshots, rewrite the gallery manifest
-bun run resume         # re-render both résumé PDFs (Chrome + ghostscript)
-bun run test:coverage  # Vitest with 100% coverage gate
-bun run typecheck      # tsc over the app and the specs
-bun run check:code-quality   # prettier + eslint + stylelint
-bun run madge          # circular-dependency check
-bun run jscpd          # copy-paste detection
+bun run test:coverage  # Vitest with the 100% coverage gate
+bun run test:mutation  # StrykerJS
+bun run check:code-quality
+bun run resume         # re-render both résumé PDFs and llms.txt
 ```
 
-## Project structure
-
-```
-src/app/
-├── core/            # models + framework services (SEO, structured data, locale, galleries)
-├── features/portfolio/
-│   ├── sections/    # hero · about · experience · projects
-│   └── portfolio.component
-└── shared/
-    ├── components/  # nav · footer · language-switcher · cards · icon · gallery-lightbox · cursor
-    ├── directives/  # pointer-track · scroll-reveal · letter-reveal · word-reveal · letter-hover
-    └── data/        # locale-independent content + the generated gallery manifest
-src/locale/          # messages.ru.xlf
-public/              # per-locale assets: favicon · fonts · avatars (copied into /en/ and /ru/)
-static/              # shared assets: screenshots · résumé PDFs · og-image (copied to the root once)
-scripts/             # image pipeline · dist assembly · weight budget · resume renderer
-seo/                 # robots.txt · sitemap.xml · root redirect
-docs/                # CI/CD, the applied audit, design notes
-.github/             # composite setup action + one reusable workflow per pipeline stage
-```
-
-`public/` versus `static/` is the whole reason the deploy is 5.5 MB rather than 12: a localized
-build runs its asset glob once per locale, so anything under `public/` ships twice. Screenshots,
-PDFs and the OG image are identical in both languages, so they live in `static/`, are copied to the
-site root once by `bun run assemble`, and are referenced root-absolutely (`/my-projects/…`).
-
-### Project screenshots
-
-Drop the originals into `static/my-projects/<slug>/<en|ru>/` in any raster format and run
-`bun run images:projects`. The script re-encodes each one to AVIF + WebP (a full-size slide and a
-narrow thumb for the card tile), drops the heavy sources, and rewrites
-`src/app/shared/data/project-gallery.generated.ts` — including the locale fallback, so a project
-shot only in Russian still has a gallery in the English build. Re-running it does not re-compress
-what it already converted. Point a project at its folder with `gallery: '<slug>'` in
-`portfolio.data.ts`, and optionally name the tile's shot with `cover: '<file-stem>'`.
-
-## Deployment
-
-Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
-
-```
-quality ─┐
-         ├→ build → lighthouse → deploy (main only)
-test ────┘
-```
-
-`quality` covers Prettier, ESLint, Stylelint, TypeScript, jscpd and madge; `test` runs Vitest
-behind the 100% coverage gate; `build` produces both locales, assembles the site root and weighs
-the result against [`scripts/check-dist-budget.mjs`](scripts/check-dist-budget.mjs); `lighthouse`
-audits both locales on that exact artifact. Only `main` deploys, and only what passed. The
-pipeline — including what it deliberately does not gate — is written up in [`docs/ci.md`](docs/ci.md).
-
-## Contact
-
-- **GitHub:** [@ASDAlexey](https://github.com/ASDAlexey)
-- **LinkedIn:** [alexey-popov](https://www.linkedin.com/in/alexey-popov-7988a874/)
-- **Email:** ASDAlexey@yandex.ru
-- **Location:** Taganrog, Russia · UTC+3 · remote-first
+</details>
