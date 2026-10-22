@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="51" failures="0" errors="0" time="0.200236291">
+    <testsuite name="src/app/core/services/project-gallery.service.spec.ts" timestamp="2026-09-30T20:57:01.270Z" hostname="Mac-Studio.local" tests="3" failures="0" errors="0" skipped="0" time="0.008988209">
+        <testcase classname="src/app/core/services/project-gallery.service.spec.ts" name="_ProjectGalleryService &gt; returns the en slides of a known project" time="0.00499975">
+        </testcase>
+        <testcase classname="src/app/core/services/project-gallery.service.spec.ts" name="_ProjectGalleryService &gt; returns the ru slides of a known project" time="0.000771166">
+        </testcase>
+        <testcase classname="src/app/core/services/project-gallery.service.spec.ts" name="_ProjectGalleryService &gt; returns no slides for an unknown project" time="0.00078275">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/core/services/seo.service.spec.ts" timestamp="2026-09-30T20:57:01.271Z" hostname="Mac-Studio.local" tests="5" failures="0" errors="0" skipped="0" time="0.016520125">
+        <testcase classname="src/app/core/services/seo.service.spec.ts" name="_SeoService &gt; sets the page title and the name-keyed meta tags" time="0.007967">
+        </testcase>
+        <testcase classname="src/app/core/services/seo.service.spec.ts" name="_SeoService &gt; sets the Open Graph meta tags" time="0.0018775">
+        </testcase>
+        <testcase classname="src/app/core/services/seo.service.spec.ts" name="_SeoService &gt; targets the en locale" time="0.001363083">
+        </testcase>
+        <testcase classname="src/app/core/services/seo.service.spec.ts" name="_SeoService &gt; targets the ru locale" time="0.001090959">
+        </testcase>
+        <testcase classname="src/app/core/services/seo.service.spec.ts" name="_SeoService &gt; writes the canonical link and reciprocal hreflang alternates once, however often it runs" time="0.001426292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" timestamp="2026-09-30T20:57:01.271Z" hostname="Mac-Studio.local" tests="7" failures="0" errors="0" skipped="0" time="0.029415958">
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; draws nothing until the host has been measured" time="0.0150955">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; observes its own host" time="0.002239834">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; mirrors the rounded measured height into the SVG geometry" time="0.002084083">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; runs the curve from edge to edge through a stop per role on alternating sides, each lit where the runner reaches it and clamped at the end of the scroll range" time="0.002178166">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; draws a single stop on the shortest host worth drawing" time="0.001870291">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; disconnects the observer when destroyed" time="0.00143625">
+        </testcase>
+        <testcase classname="src/app/features/portfolio/sections/experience/career-path/career-path.spec.ts" name="_CareerPath &gt; measures the host once where ResizeObserver does not exist" time="0.001666">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/features/portfolio/sections/hero/hero.spec.ts" timestamp="2026-09-30T20:57:01.272Z" hostname="Mac-Studio.local" tests="1" failures="0" errors="0" skipped="0" time="0.015646167">
+        <testcase classname="src/app/features/portfolio/sections/hero/hero.spec.ts" name="_Hero &gt; exposes the profile, platforms and stats to the template" time="0.01319225">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" timestamp="2026-09-30T20:57:01.272Z" hostname="Mac-Studio.local" tests="6" failures="0" errors="0" skipped="0" time="0.010069625">
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; toWebp &gt; swaps an AVIF path for its WebP twin" time="0.001789917">
+        </testcase>
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; toWebp &gt; leaves an AVIF extension mid-path alone" time="0.000241334">
+        </testcase>
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; swiperOf &gt; finds nothing without a dialog" time="0.000173625">
+        </testcase>
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; swiperOf &gt; finds nothing in a dialog without a carousel" time="0.00332425">
+        </testcase>
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; swiperOf &gt; returns the instance of an upgraded carousel" time="0.001043167">
+        </testcase>
+        <testcase classname="src/app/shared/components/gallery-lightbox/gallery-lightbox.util.spec.ts" name="gallery-lightbox util &gt; registerSwiper &gt; defines the swiper element once the chunk lands" time="0.00085275">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/components/konami/konami.spec.ts" timestamp="2026-09-30T20:57:01.272Z" hostname="Mac-Studio.local" tests="6" failures="0" errors="0" skipped="0" time="0.028969416">
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; stays shut on a sequence with the last key wrong" time="0.015104667">
+        </testcase>
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; types the output out one line per tick and then stops the printer" time="0.003912708">
+        </testcase>
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; prints everything at once under reduced motion" time="0.001999834">
+        </testcase>
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; opens on the sequence typed after stray keys and then ignores every key but Escape" time="0.001722417">
+        </testcase>
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; stops the printer when closed mid-output and can be summoned again" time="0.001901458">
+        </testcase>
+        <testcase classname="src/app/shared/components/konami/konami.spec.ts" name="_Konami &gt; stops listening and printing once destroyed" time="0.00166625">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/components/scroll-top/scroll-top.spec.ts" timestamp="2026-09-30T20:57:01.272Z" hostname="Mac-Studio.local" tests="6" failures="0" errors="0" skipped="0" time="0.028573333">
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; starts hidden" time="0.016172333">
+        </testcase>
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; sets visible to false at scrollY 400" time="0.002293625">
+        </testcase>
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; sets visible to true at scrollY 401" time="0.001765291">
+        </testcase>
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; hides the button when there is no window" time="0.001631417">
+        </testcase>
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; scrolls the window smoothly to the top" time="0.002148125">
+        </testcase>
+        <testcase classname="src/app/shared/components/scroll-top/scroll-top.spec.ts" name="_ScrollTop &gt; does nothing on scroll-to-top without a window" time="0.001862167">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/components/stat-card/stat-card.spec.ts" timestamp="2026-09-30T20:57:01.273Z" hostname="Mac-Studio.local" tests="10" failures="0" errors="0" skipped="0" time="0.032989375">
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; observes its host and starts at zero" time="0.015272708">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; counts up with an ease-out curve on entry" time="0.002332125">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; lands on the target and stops requesting frames" time="0.001618791">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; cancels the run and resets to zero on exit, staying connected" time="0.001649084">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; restarts a run already in flight on a repeated entry" time="0.001512666">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; a numeric stat &gt; animates when the platform has no matchMedia" time="0.001771291">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; without the animation &gt; shows the final value at once without IntersectionObserver" time="0.001271458">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; without the animation &gt; shows a symbol or blank space verbatim, without a ring even after a percentage sign, and never observes" time="0.001316166">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; the ring &gt; is skipped for a plain count and drawn for a range ending in a percentage" time="0.001344959">
+        </testcase>
+        <testcase classname="src/app/shared/components/stat-card/stat-card.spec.ts" name="_StatCard &gt; the ring &gt; draws the ring for a percentage, offsetting the arc by the share still to go" time="0.001943542">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" timestamp="2026-09-30T20:57:01.273Z" hostname="Mac-Studio.local" tests="7" failures="0" errors="0" skipped="0" time="0.029064083">
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; derives two capital initials from the first words of the author&apos;s name" time="0.014952125">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; opens the confirmation dialog" time="0.002581">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; closes the dialog on cancel without navigating" time="0.002161333">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; opens the profile in a new tab on confirm, then closes the dialog" time="0.001757708">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; only closes the dialog on confirm when there is no href" time="0.001578375">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; closes the dialog on confirm when there is no window" time="0.001710667">
+        </testcase>
+        <testcase classname="src/app/shared/components/testimonial-card/testimonial-card.spec.ts" name="_TestimonialCard &gt; ignores the dialog actions while no dialog is rendered" time="0.001608459">
+        </testcase>
+    </testsuite>
+</testsuites>
