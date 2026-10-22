@@ -1,4 +1,12 @@
-import { Credential, Experience, LocaleCode, Project, SocialLink, Stat, Testimonial } from '@core/models/portfolio.interface';
+import {
+  type Credential,
+  type Experience,
+  type LocaleCode,
+  type Project,
+  type SocialLink,
+  type Stat,
+  type Testimonial,
+} from '@core/models/portfolio.interface';
 
 export const PROFILE = {
   name: $localize`:@@hero.name:Alexey Popov`,
@@ -131,13 +139,13 @@ export const PROJECTS: readonly Project[] = [
   {
     name: 'vitest-auto-spy',
     badge: $localize`:@@proj.vas.badge:Library · Open Source`,
-    description: $localize`:@@proj.vas.desc:Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies. One API, three runtimes: the same helpers run on Vitest, Bun (bun:test) and Node.js (node:test) behind a swappable MockAdapter. Generate fully-typed spies from a class (createSpyFromClass) or from a TypeScript type alone (createAutoMock, Proxy-based — never instantiates the class). Return-type-aware controls: mockReturnValue, resolveWith / rejectWith for promises, nextWith / throwWith / complete for Observables, plus calledWith dispatch and readonly / signal property mocking. First-class RxJS entry point and DI helpers (provideAutoSpy / injectSpy) for Angular, NestJS, React, Vue and Svelte. Zero runtime dependencies, 100% coverage, published on npm at ~7k downloads a month, and dogfooded in this site's own tests.`,
+    description: $localize`:@@proj.vas.desc:Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies and a drop-in replacement for it and jasmine-auto-spies. One API, four runners: the same helpers run on Vitest, Bun (bun:test), Node.js (node:test) and Rstest behind a swappable MockAdapter. Fully-typed spies from a class (createSpyFromClass) or from a TypeScript type alone (createAutoMock, Proxy-based — never instantiates the class), return-type-aware controls for promises, Observables and signals, calledWith dispatch, and DI helpers for Angular, NestJS, React, Vue and Svelte. Ships a CLI — doctor finds suite defects that never fail a run, perf shows where test CPU time goes and fails CI on a slow file — plus 57 ESLint rules and an AGENTS.md for coding agents. Zero runtime dependencies, 100% coverage and a ~91% Stryker mutation score, re-checked weekly. In production across commercial Angular monorepos — 2,000+ spec files moved onto it from Jest — and at ~28k npm downloads a month.`,
     links: [
       { label: 'Live', href: 'https://asdalexey.github.io/vitest-auto-spy/' },
       { label: 'npm', href: 'https://www.npmjs.com/package/vitest-auto-spy' },
       { label: 'GitHub', href: 'https://github.com/ASDAlexey/vitest-auto-spy' },
     ],
-    tags: ['Vitest', 'Bun', 'Node.js', 'TypeScript', 'RxJS'],
+    tags: ['Vitest', 'Stryker', 'Bun', 'Node.js', 'TypeScript', 'RxJS'],
     featured: true,
     gallery: 'vitest-auto-spy',
     imageAlt: $localize`:@@proj.vas.img.alt:vitest-auto-spy — one API, three runtimes diagram`,
@@ -145,7 +153,7 @@ export const PROJECTS: readonly Project[] = [
   {
     name: 'SundayRun',
     badge: $localize`:@@proj.sundayrun.badge:Web · Community`,
-    description: $localize`:@@proj.sundayrun.desc:In real-world use: it runs the weekly park races for a community club in Taganrog — 300+ runners a year. The whole race happens inside the app. A built-in stopwatch times finishers on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the site in one atomic commit — official-format PDF protocol included, generated in the browser. The home page is the archive of every run published so far. Zoneless Angular, 100% test coverage.`,
+    description: $localize`:@@proj.sundayrun.desc:In real-world use: it runs the weekly park races for a community club in Taganrog — 300+ runners a year. The whole race happens inside the app. A built-in stopwatch times finishers on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the site in one atomic commit — official-format PDF protocol included, generated in the browser. Around it sits the archive of every run since 2019: records, ratings, year reviews, head-to-heads, the gap to the record and to the group leader. Runners load a GPX recording from their watch to see their own track and splits on the course map, and build a pace plan with target splits to share. Zoneless Angular, ~820 tests at 100% coverage.`,
     links: [
       { label: 'Live', href: 'https://asdalexey.github.io/sundayrun/ru/' },
       { label: 'GitHub', href: 'https://github.com/ASDAlexey/sundayrun' },
@@ -168,10 +176,10 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: 'Claude Code config & skills',
-    badge: $localize`:@@proj.claude.badge:Tooling · Open Source`,
-    description: $localize`:@@proj.claude.desc:Custom Claude Code skills, agents and hooks that encode project conventions, code generation and token-optimization — including an AI code-review skill built for large Angular MRs. The review skill is deliberately a second opinion, not an authority: it reports findings for me to verify, and I read the diff and chase down what looks wrong before anything is merged.`,
+    badge: $localize`:@@proj.claude.badge:Tooling · Personal`,
+    description: $localize`:@@proj.claude.desc:Claude Code commands, hooks and Rust tooling that encode my projects' conventions — grouped commits, pre-release audits, specs written to 100% coverage and zero surviving mutants, and a code-review skill for large Angular MRs. The largest piece merges the default branch into a feature branch and resolves the conflicts by each side's intent: ~5k lines of deterministic Bash checks and a zero-dependency Rust core catch the edit a clean auto-merge silently drops, and a hook blocks the commit until every check passes. Benchmarked by replaying real, human-resolved merges from production Angular monorepos: 83% of conflict blocks match the human's resolution, and the specs pass more often on its result than on the human's (68% vs 57%). It is a second opinion, not an authority — I read the diff before anything is merged.`,
     links: [],
-    tags: ['Claude Code', 'AI', 'Automation'],
+    tags: ['Claude Code', 'Rust', 'Bash', 'AI', 'Automation'],
     featured: false,
   },
 ];
@@ -193,7 +201,4 @@ export const TESTIMONIALS: readonly Testimonial[] = [
   },
 ];
 
-export const LOCALE_LABELS: Readonly<Record<LocaleCode, string>> = {
-  en: 'EN',
-  ru: 'RU',
-};
+export const LOCALE_LABELS: Readonly<Record<LocaleCode, string>> = { en: 'EN', ru: 'RU' };

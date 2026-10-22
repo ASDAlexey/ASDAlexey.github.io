@@ -1,32 +1,33 @@
 # CI/CD
 
-Пайплайн собран по образцу GitLab-пайплайнов `frontend-pipelines` (meta-frontend): одно место
+Пайплайн собран по образцу GitLab-пайплайнов, которые я строю для коммерческих проектов: одно место
 знает про рантайм и кэш, стадии лежат отдельными файлами, а корневой файл — это граф, который
 читается целиком за десять секунд.
 
 ```
-quality ─┐
-         ├→ build → lighthouse → deploy (только main)
-test ────┘
+quality ─────────────────────────────────────┐
+test: unit-tests ×4 ─┬→ coverage-check (merge) ├→ build → lighthouse → deploy (только main)
+                     └→ doctor-perf            │
+      mutation-tests ×2 ───────────────────────┘
 ```
 
 ## Файлы
 
-| Файл                                   | Что это                                                          |
-| -------------------------------------- | ---------------------------------------------------------------- |
-| `.github/workflows/ci.yml`             | Граф пайплайна: кто за кем, что запускается на PR, что на `main` |
-| `.github/workflows/quality.yml`        | Три параллельных job'а: линтеры + типы, jscpd, madge             |
-| `.github/workflows/test.yml`           | Vitest + гейт покрытия 100%                                      |
-| `.github/workflows/build.yml`          | Сборка обеих локалей, сборка корня сайта, бюджет веса, артефакты |
-| `.github/workflows/lighthouse.yml`     | Аудит обеих локалей на собранном артефакте                       |
-| `.github/workflows/deploy.yml`         | Публикация на GitHub Pages                                       |
-| `.github/actions/setup/`               | Composite action: Bun, кэш зависимостей, установка с ретраями    |
-| `.github/scripts/bun-install-retry.sh` | `bun install` с тремя попытками и таймаутом                      |
-| `lighthouserc.json`                    | Пороги Lighthouse                                                |
+| Файл                                   | Что это                                                                     |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| `.github/workflows/ci.yml`             | Граф пайплайна: кто за кем, что запускается на PR, что на `main`            |
+| `.github/workflows/quality.yml`        | Три параллельных job'а: линтеры + типы, jscpd, madge                        |
+| `.github/workflows/test.yml`           | 4 шарда Vitest → слияние покрытия и гейт 100%, doctor/perf, 2 шарда Stryker |
+| `.github/workflows/build.yml`          | Сборка обеих локалей, сборка корня сайта, бюджет веса, артефакты            |
+| `.github/workflows/lighthouse.yml`     | Аудит обеих локалей на собранном артефакте                                  |
+| `.github/workflows/deploy.yml`         | Публикация на GitHub Pages                                                  |
+| `.github/actions/setup/`               | Composite action: Bun, кэш зависимостей, установка с ретраями               |
+| `.github/scripts/bun-install-retry.sh` | `bun install` с тремя попытками и таймаутом                                 |
+| `lighthouserc.json`                    | Пороги Lighthouse                                                           |
 
 Соответствие с эталоном: `.github/actions/setup` — это `.bun-install` + `.use-bun-cache`,
 `quality.yml` — `code-quality` / `jscpd` / `detected-circular-dependencies`, `test.yml` —
-`unit-tests` + `coverage-check`, `concurrency` в `ci.yml` — `interruptible: true`.
+`unit-tests` (4 шарда) + `coverage-check` + `vitest-auto-spy-doctor-perf` + `mutation-tests` (2 шарда), `concurrency` в `ci.yml` — `interruptible: true`.
 
 ## Что проверяется
 
@@ -38,7 +39,11 @@ test ────┘
 | TypeScript                  | `bun run typecheck`       | не сходятся типы приложения или спеков                      |
 | jscpd                       | `bun run jscpd`           | дублирование в `src/` выше 1.5%                             |
 | madge                       | `bun run madge`           | появился цикл зависимостей                                  |
-| Vitest                      | `bun run test:ci`         | упал тест или покрытие ниже 100%                            |
+| Vitest (4 шарда)            | `bun run test:ci`         | упал тест в шарде                                           |
+| Покрытие (слитое)           | `tooling merge-coverage`  | покрытие шардов в сумме ниже 100%                           |
+| doctor                      | `vitest-auto-spy doctor`  | дефект набора тестов, который не роняет прогон              |
+| perf                        | `vitest-auto-spy perf`    | файл или тест дольше бюджета относительно медианы           |
+| Stryker (2 шарда)           | `bun run test:mutation`   | выжил хоть один мутант (break 100%)                         |
 | Сборка                      | `bun run build`           | не собирается или превышен бюджет `angular.json`            |
 | Вес деплоя                  | `bun run size`            | что-то потяжелело сверх бюджета                             |
 | Lighthouse                  | job `lighthouse`          | A11y / Best Practices / SEO не 100, TBT или CLS выше порога |

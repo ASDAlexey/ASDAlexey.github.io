@@ -1,129 +1,179 @@
 import { DOCUMENT } from '@angular/common';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createMock, mockValueProp, spyOnOwnMethod } from 'vitest-auto-spy';
+import { type ShallowRender, hostElement, renderShallow, stable } from 'vitest-auto-spy/angular';
+import { type AnimationFrameStub, stubAnimationFrame } from 'vitest-auto-spy/dom-stubs';
 
-import { CURSOR_DOTS, CURSOR_ON_CLASS, CURSOR_REST_PX } from './cursor.constant';
 import { Cursor } from './cursor';
+import { CURSOR_DOTS, CURSOR_ON_CLASS } from './cursor.constant';
 
-describe('Cursor', () => {
-  let fixture: ComponentFixture<Cursor>;
-  let frames: FrameRequestCallback[];
-  let root: HTMLElement;
+interface Media {
+  hover: boolean;
+  reduced: boolean;
+}
 
-  const create = (): void => {
-    fixture = TestBed.createComponent(Cursor);
-    fixture.detectChanges();
-    TestBed.tick();
+const FINE_POINTER: Media = { hover: true, reduced: false };
+
+describe(Cursor, () => {
+  let render: ShallowRender<Cursor>;
+  let frames: AnimationFrameStub;
+
+  const setMedia = ({ hover, reduced }: Media): void => {
+    mockValueProp(globalThis, 'matchMedia', (query: string) =>
+      createMock<MediaQueryList>({ matches: query.includes('hover') ? hover : reduced }),
+    );
+  };
+
+  const create = async (media: Media, beforeBind?: () => void): Promise<void> => {
+    setMedia(media);
+    render = renderShallow(Cursor, { detectChanges: false });
+
+    const host = hostElement(render.fixture);
+
+    host.append(
+      ...Array.from({ length: CURSOR_DOTS }, () =>
+        Object.assign(TestBed.inject(DOCUMENT).createElement('span'), { className: 'cursor__dot' }),
+      ),
+    );
+    beforeBind?.();
+    await stable(render.fixture);
+    frames = stubAnimationFrame({ mode: 'queued' });
   };
 
   const move = (clientX: number, clientY: number): void => {
-    root.dispatchEvent(new PointerEvent('pointermove', { clientX, clientY }));
+    TestBed.inject(DOCUMENT).documentElement.dispatchEvent(new PointerEvent('pointermove', { clientX, clientY }));
   };
 
-  // Zoneless change detection schedules through rAF too, so the queue holds more than this
-  // component's frames — drain all of them rather than counting them.
-  const flush = (): void => frames.splice(0).forEach((cb) => cb(0));
+  const leave = (): void => {
+    TestBed.inject(DOCUMENT).documentElement.dispatchEvent(new PointerEvent('pointerleave'));
+  };
 
-  const dots = (): HTMLElement[] => [...fixture.nativeElement.querySelectorAll('.cursor__dot')];
+  const trail = (): string[] =>
+    [...hostElement(render.fixture).querySelectorAll<HTMLElement>('.cursor__dot')].map((dot) => dot.style.getPropertyValue('translate'));
 
-  const at = (index: number): string => dots()[index].style.getPropertyValue('translate');
+  const isOn = (): boolean => hostElement(render.fixture).classList.contains(CURSOR_ON_CLASS);
 
-  beforeEach(() => {
-    frames = [];
-    // A mouse, and no reduced-motion preference — the one combination that binds a listener.
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('hover') }));
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
-    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+  describe('on a mouse without reduced motion', () => {
+    beforeEach(async () => {
+      await create(FINE_POINTER);
+    });
 
-    root = TestBed.inject(DOCUMENT).documentElement;
+    it('eases each circle towards the one ahead of it', () => {
+      move(400, 300);
+      frames.flush();
+      move(500, 400);
+      frames.flush();
+
+      expect(trail()).toStrictEqual([
+        '434.0px 334.0px',
+        '411.6px 311.6px',
+        '403.9px 303.9px',
+        '401.3px 301.3px',
+        '400.5px 300.5px',
+        '400.2px 300.2px',
+        '400.1px 300.1px',
+      ]);
+      expect(frames.pending).toBe(1);
+    });
+
+    it.each([
+      { direction: 'left', x: 300, y: 300 },
+      { direction: 'up', x: 400, y: 200 },
+    ])('keeps the loop alive after a move $direction', ({ x, y }) => {
+      move(400, 300);
+      frames.flush();
+      move(x, y);
+      frames.flush();
+
+      expect(frames.pending).toBe(1);
+    });
+
+    it.each([
+      { axis: 'x', x: 0.4, y: 0 },
+      { axis: 'y', x: 0, y: 0.4 },
+    ])('treats a gap of exactly the tolerance on  as caught up', ({ x, y }) => {
+      move(0, 0);
+      frames.flush();
+      move(x, y);
+      frames.flush();
+
+      expect(frames.pending).toBe(0);
+    });
+
+    it('books one frame for a burst of moves', () => {
+      move(120, 120);
+      frames.flush();
+      move(600, 400);
+      move(610, 405);
+
+      expect(frames.requestAnimationFrame).toHaveBeenCalledTimes(2);
+    });
+
+    it('cancels the booked frame and hides the trail when the pointer leaves', () => {
+      move(120, 120);
+      frames.flush();
+      move(600, 400);
+      leave();
+
+      expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(frames.lastHandle);
+      expect(isOn()).toBe(false);
+    });
+
+    it('leaves without cancelling when no frame is booked', () => {
+      move(120, 120);
+      frames.flush();
+      leave();
+
+      expect(frames.cancelAnimationFrame).not.toHaveBeenCalled();
+    });
+
+    it('teleports again when the pointer comes back', () => {
+      move(120, 120);
+      frames.flush();
+      move(600, 400);
+      leave();
+      move(900, 40);
+      frames.flush();
+
+      expect(isOn()).toBe(true);
+      expect(trail()).toStrictEqual(Array.from({ length: CURSOR_DOTS }, () => '900.0px 40.0px'));
+    });
+
+    it('stops following the pointer once destroyed', () => {
+      move(120, 120);
+      frames.flush();
+      move(600, 400);
+      render.fixture.destroy();
+
+      expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(frames.lastHandle);
+
+      move(700, 500);
+      leave();
+
+      expect(frames.requestAnimationFrame).toHaveBeenCalledTimes(2);
+      expect(isOn()).toBe(true);
+    });
   });
 
-  afterEach(() => {
-    fixture.destroy();
-    vi.unstubAllGlobals();
+  it('listens passively so scrolling never waits on the trail', async () => {
+    let addEventListener: ReturnType<typeof spyOnOwnMethod<HTMLElement, 'addEventListener'>> | undefined;
+
+    await create(FINE_POINTER, () => {
+      addEventListener = spyOnOwnMethod(TestBed.inject(DOCUMENT).documentElement, 'addEventListener');
+    });
+
+    expect(addEventListener?.mock.calls).toStrictEqual([
+      ['pointermove', expect.any(Function), { passive: true }],
+      ['pointerleave', expect.any(Function), { passive: true }],
+    ]);
   });
 
-  it('teleports the whole chain to the first move, then eases it and sleeps once caught up', () => {
-    create();
-
-    const host: HTMLElement = fixture.nativeElement;
-
-    expect(dots().length).toBe(CURSOR_DOTS);
-    expect(host.classList.contains(CURSOR_ON_CLASS)).toBe(false);
-
-    // The chain is parked at the origin, so the first move is a jump — easing it across from the
-    // corner would draw a stroke the visitor never made.
-    move(400, 300);
-    flush();
-
-    expect(host.classList.contains(CURSOR_ON_CLASS)).toBe(true);
-    expect(at(0)).toBe('400.0px 300.0px');
-    expect(at(CURSOR_DOTS - 1)).toBe('400.0px 300.0px');
-
-    // A second move is chased, not jumped to: the head closes a third of the gap, the tail less.
-    move(500, 300);
-    flush();
-
-    expect(at(0)).toBe('434.0px 300.0px');
-    expect(Number.parseFloat(at(1))).toBeLessThan(434);
-    expect(Number.parseFloat(at(CURSOR_DOTS - 1))).toBeGreaterThan(400);
-
-    // The loop keeps itself alive while anything is still moving…
-    expect(frames.length).toBeGreaterThan(0);
-
-    // …and stops once every circle has caught the one ahead of it.
-    for (let i = 0; i < 60 && frames.length; i += 1) {
-      flush();
-    }
-
-    // Asleep, with the tail inside the resting tolerance of the head rather than exactly on it —
-    // chasing the last fraction of a pixel is what the threshold exists to stop.
-    expect(frames.length).toBe(0);
-    expect(Math.abs(Number.parseFloat(at(CURSOR_DOTS - 1)) - 500)).toBeLessThanOrEqual(CURSOR_REST_PX);
-  });
-
-  it('takes the trail away with the pointer when it leaves the window', () => {
-    create();
-    move(120, 120);
-    flush();
-
-    // Leaving mid-flight, with a frame already booked: the booking is cancelled rather than left
-    // to fire against a trail that is on its way out.
-    move(600, 400);
-    // A burst books one frame, not one per event.
-    move(610, 405);
-
-    expect(frames.length).toBe(1);
-
-    root.dispatchEvent(new PointerEvent('pointerleave'));
-
-    expect(fixture.nativeElement.classList.contains(CURSOR_ON_CLASS)).toBe(false);
-
-    // Back in from a new corner: the chain jumps again rather than sliding in from where it was.
-    move(900, 40);
-    flush();
-
-    expect(at(CURSOR_DOTS - 1)).toBe('900.0px 40.0px');
-  });
-
-  it('never binds a listener without a fine pointer or under reduced motion', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(prefers-reduced-motion: reduce)' }));
-    create();
-
+  it('never follows the pointer under reduced motion', async () => {
+    await create({ hover: true, reduced: true });
     move(300, 300);
-    flush();
 
-    expect(fixture.nativeElement.classList.contains(CURSOR_ON_CLASS)).toBe(false);
-    expect(at(0)).toBe('');
-
-    fixture.destroy();
-
-    // No reduced-motion preference either, but a touch screen — still nothing to follow.
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    create();
-
-    move(300, 300);
-    flush();
-
-    expect(fixture.nativeElement.classList.contains(CURSOR_ON_CLASS)).toBe(false);
+    expect(isOn()).toBe(false);
+    expect(frames.requestAnimationFrame).not.toHaveBeenCalled();
   });
 });

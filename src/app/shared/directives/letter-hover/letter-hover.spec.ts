@@ -1,43 +1,50 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mockValueProp, narrow, spyOnOwnMethod } from 'vitest-auto-spy';
+import { createDirectiveHost, queryElement, stable } from 'vitest-auto-spy/angular';
+import { type AnimationFrameStub, type ElementRectRestore, stubAnimationFrame, stubElementRect } from 'vitest-auto-spy/dom-stubs';
 
-import { HOVER_LETTER_CLASS, HOVER_NEAR_VAR, HOVER_REACH_PX } from './letter-hover.constant';
 import { LetterHover } from './letter-hover';
+import { HOVER_LETTER_CLASS, HOVER_NEAR_VAR, HOVER_REACH_PX } from './letter-hover.constant';
 
-@Component({
-  selector: 'app-hover-host',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LetterHover],
-  template: `<span appLetterHover class="target">{{ text }}</span>`,
-})
-class HoverHost {
-  text = 'ab c';
-}
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
+const AT_REST = ['', '', '', ''];
 
-describe('LetterHover', () => {
-  let fixture: ComponentFixture<HoverHost>;
-  let frames: FrameRequestCallback[];
+const Host = createDirectiveHost({
+  template: '<span appLetterHover class="target">{{ text }}</span>',
+  scope: [LetterHover],
+  props: { text: 'ab c' },
+});
+
+const mediaMatching =
+  (...matched: string[]) =>
+  (query: string): Pick<MediaQueryList, 'matches'> => ({ matches: matched.includes(query) });
+
+describe(LetterHover, () => {
+  let fixture: ComponentFixture<{ text: string }>;
   let target: HTMLElement;
+  let frames: AnimationFrameStub;
 
-  const create = (): void => {
-    fixture = TestBed.createComponent(HoverHost);
-    fixture.detectChanges();
-    TestBed.tick();
-
-    target = fixture.nativeElement.querySelector('.target');
+  const create = (text = 'ab c'): void => {
+    fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.text = text;
+    target = queryElement(fixture, '.target');
   };
 
-  /** jsdom lays nothing out, so the glyph boxes a real browser would report are faked: one 10px
-      character every 10px from the left edge. The directive's job is the arithmetic on top. */
-  const layOut = (): void => {
-    chars().forEach((char, index) => {
-      char.getBoundingClientRect = (): DOMRect => new DOMRect(index * 10, 0, 10, 16);
-    });
+  const render = async (text?: string): Promise<void> => {
+    create(text);
+    await stable(fixture);
+
+    frames = stubAnimationFrame({ mode: 'queued' });
   };
 
   const chars = (): HTMLElement[] => [...target.querySelectorAll<HTMLElement>(`.${HOVER_LETTER_CLASS}`)];
 
-  const near = (index: number): string => chars()[index].style.getPropertyValue(HOVER_NEAR_VAR);
+  const nearness = (): string[] => chars().map((char) => char.style.getPropertyValue(HOVER_NEAR_VAR));
+
+  // One 10px glyph every 10px from the left edge, so the centres sit at 5, 15, 25 and 35.
+  const layOut = (): ElementRectRestore[] => chars().map((char, index) => stubElementRect(char, { x: index * 10, width: 10, height: 16 }));
 
   const enter = (): void => {
     target.dispatchEvent(new PointerEvent('pointerenter'));
@@ -51,109 +58,145 @@ describe('LetterHover', () => {
     target.dispatchEvent(new PointerEvent('pointerleave'));
   };
 
-  // Zoneless change detection schedules through rAF too — drain the whole queue.
-  const flush = (): void => frames.splice(0).forEach((cb) => cb(0));
-
   beforeEach(() => {
-    frames = [];
-    // A mouse, and no reduced-motion preference — the one combination that splits the text.
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('hover') }));
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
-    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    TestBed.configureTestingModule({ imports: [Host] });
+    mockValueProp(globalThis, 'matchMedia', mediaMatching(FINE_POINTER_QUERY));
   });
 
   afterEach(() => {
     fixture.destroy();
-    vi.unstubAllGlobals();
   });
 
-  it('splits the text into characters and labels the host for screen readers', () => {
-    create();
+  it('splits the text into one span per character and labels the host with the whole text', async () => {
+    await render();
 
-    // The space is a character of its own, so the wave crosses the gap like any other glyph.
-    expect(chars().map((char) => char.textContent)).toEqual(['a', 'b', ' ', 'c']);
+    expect(chars().map((char) => char.textContent)).toStrictEqual(['a', 'b', ' ', 'c']);
     expect(target.getAttribute('aria-label')).toBe('ab c');
-    expect(near(0)).toBe('');
+    expect(nearness()).toStrictEqual(AT_REST);
   });
 
-  it('falls off with distance from the cursor and settles when it leaves', () => {
-    create();
+  it('coalesces a burst of moves into one frame that applies the latest position, falling off with distance', async () => {
+    await render();
     layOut();
     enter();
-
-    // Dead on the first glyph's centre: full strength there, less on its neighbour, nothing on the
-    // characters further away than the wave reaches.
     move(5);
-    flush();
+    move(25);
 
-    expect(near(0)).toBe('1.000');
-    expect(Number.parseFloat(near(1))).toBeLessThan(1);
-    expect(Number.parseFloat(near(1))).toBeGreaterThan(0);
+    expect(frames.pending).toBe(1);
+    expect(nearness()).toStrictEqual(AT_REST);
 
-    move(5 + HOVER_REACH_PX);
-    flush();
+    frames.flush();
 
-    expect(near(0)).toBe('0.000');
+    expect(nearness()).toStrictEqual(['0.565', '0.783', '1.000', '0.783']);
 
+    move(5);
+
+    expect(frames.pending).toBe(1);
+
+    move(35 + HOVER_REACH_PX);
+    frames.flush();
+
+    expect(nearness()).toStrictEqual(['0.000', '0.000', '0.000', '0.000']);
+  });
+
+  it('settles every glyph on leave without cancelling a frame that already ran', async () => {
+    await render();
+    layOut();
+    enter();
+    move(5);
+    frames.flush();
     leave();
 
-    expect(near(0)).toBe('');
+    expect(nearness()).toStrictEqual(AT_REST);
+    expect(frames.cancelAnimationFrame).not.toHaveBeenCalled();
   });
 
-  it('coalesces a burst of moves into one write using the latest position', () => {
-    create();
-    layOut();
+  it('cancels the pending frame on leave and books a fresh one for the next move', async () => {
+    await render();
     enter();
+    move(5);
+    const booked = frames.lastHandle;
+    leave();
 
-    // Zoneless change detection books frames of its own, so count the delta rather than the queue.
-    const booked = frames.length;
+    expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(booked);
+    expect(frames.pending).toBe(0);
 
     move(5);
-    move(35);
 
-    expect(frames.length - booked).toBe(1);
-
-    flush();
-
-    // Only the last position was applied: the wave peaks on the character it ended on.
-    expect(near(3)).toBe('1.000');
-    expect(Number.parseFloat(near(0))).toBeLessThan(Number.parseFloat(near(2)));
+    expect(frames.pending).toBe(1);
   });
 
-  it('does nothing without a fine pointer, under reduced motion, or with no text', () => {
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(prefers-reduced-motion: reduce)' }));
-    create();
+  it('ignores a frame already in flight when the pointer left', async () => {
+    await render();
+    layOut();
+    enter();
+    move(5);
+    const [inFlight] = narrow.defined(frames.requestAnimationFrame.mock.lastCall);
+    leave();
+    inFlight(0);
 
-    expect(chars().length).toBe(0);
+    expect(nearness()).toStrictEqual(AT_REST);
+  });
+
+  it('cancels the pending frame and stops listening once destroyed', async () => {
+    await render();
+    enter();
+    move(5);
+    const booked = frames.lastHandle;
+    fixture.destroy();
+
+    expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(booked);
+
+    move(5);
+
+    expect(frames.pending).toBe(0);
+  });
+
+  it('neither measures nor settles the glyphs once destroyed', async () => {
+    await render();
+    layOut();
+    enter();
+    move(5);
+    frames.flush();
+    const [firstGlyph] = layOut();
+    fixture.destroy();
+    enter();
+    leave();
+
+    expect(firstGlyph.getBoundingClientRect).not.toHaveBeenCalled();
+    expect(nearness()).toStrictEqual(['1.000', '0.783', '0.565', '0.348']);
+  });
+
+  it('listens to the pointer passively', async () => {
+    create();
+    const listen = spyOnOwnMethod(target, 'addEventListener');
+    await stable(fixture);
+
+    expect(listen.mock.calls.map(([type, , options]) => [type, options])).toStrictEqual([
+      ['pointerenter', { passive: true }],
+      ['pointermove', { passive: true }],
+      ['pointerleave', { passive: true }],
+    ]);
+  });
+
+  it.each([
+    { environment: 'under reduced motion', matched: [FINE_POINTER_QUERY, REDUCED_MOTION_QUERY] },
+    { environment: 'without a fine pointer', matched: [] },
+  ])('leaves the text as it was $environment', async ({ matched }) => {
+    mockValueProp(globalThis, 'matchMedia', mediaMatching(...matched));
+    await render();
+    move(5);
+
+    expect(chars()).toHaveLength(0);
     expect(target.getAttribute('aria-label')).toBeNull();
-
-    fixture.destroy();
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    create();
-
-    expect(chars().length).toBe(0);
-
-    // A host with a pointer but nothing to split is left exactly as it was found.
-    fixture.destroy();
-    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('hover') }));
-    fixture = TestBed.createComponent(HoverHost);
-    fixture.componentInstance.text = '   ';
-    fixture.detectChanges();
-    TestBed.tick();
-
-    expect(fixture.nativeElement.querySelector('.target').getAttribute('aria-label')).toBeNull();
+    expect(target.textContent).toBe('ab c');
+    expect(frames.pending).toBe(0);
   });
 
-  it('ignores a frame that fires after the pointer has already left', () => {
-    create();
-    layOut();
-    enter();
-    move(5);
+  it('leaves a blank host unlabelled and unsplit', async () => {
+    await render('   ');
 
-    // The leave cancels the booking, but a frame already in flight must not repaint the line.
-    leave();
-    flush();
-
-    expect(near(0)).toBe('');
+    expect(chars()).toHaveLength(0);
+    expect(target.getAttribute('aria-label')).toBeNull();
   });
 });

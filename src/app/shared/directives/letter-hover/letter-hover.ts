@@ -1,8 +1,10 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
-import { HOVER_LETTER_CLASS, HOVER_NEAR_VAR, HOVER_REACH_PX } from './letter-hover.constant';
 import { prefersReducedMotion, supportsHover } from '@shared/utils/motion';
+
+import { HOVER_LETTER_CLASS, HOVER_NEAR_VAR, HOVER_REACH_PX } from './letter-hover.constant';
+import { type Glyph } from './letter-hover.interface';
 
 /**
  * Lifts the host's letters as the pointer passes over them — the one under the cursor rises
@@ -22,19 +24,12 @@ import { prefersReducedMotion, supportsHover } from '@shared/utils/motion';
  * pointer is on it, so re-reading the layout sixty times a second would buy nothing. Skipped
  * outright without a fine pointer or under reduced motion, and never runs on the server.
  */
-@Directive({
-  selector: '[appLetterHover]',
-  host: {
-    class: 'letter-hover',
-  },
-})
+@Directive({ selector: '[appLetterHover]', host: { class: 'letter-hover' } })
 export class LetterHover {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #document = inject(DOCUMENT);
   readonly #destroyRef = inject(DestroyRef);
 
-  #letters: readonly HTMLElement[] = [];
-  #centres: readonly number[] = [];
   #pending: number | null = null;
   #frame: number | null = null;
 
@@ -48,18 +43,19 @@ export class LetterHover {
     }
 
     const el = this.#host.nativeElement;
-    const text = el.textContent?.trim();
+    const text = el.textContent.trim();
 
     if (!text) {
       return;
     }
 
-    this.#split(el, text);
+    const glyphs = this.#split(el, text);
+
     el.setAttribute('aria-label', text);
 
-    const enter = (): void => this.#measure();
-    const move = (event: PointerEvent): void => this.#schedule(event);
-    const leave = (): void => this.#rest();
+    const enter = (): void => this.#measure(glyphs);
+    const move = (event: PointerEvent): void => this.#schedule(event, glyphs);
+    const leave = (): void => this.#rest(glyphs);
 
     el.addEventListener('pointerenter', enter, { passive: true });
     el.addEventListener('pointermove', move, { passive: true });
@@ -73,43 +69,43 @@ export class LetterHover {
     });
   }
 
-  /** One span per character, spaces included — a gap the wave crosses like any other glyph. */
-  #split(el: HTMLElement, text: string): void {
-    const fragment = this.#document.createDocumentFragment();
-    const letters: HTMLElement[] = [];
+  /**
+   * One span per character, spaces included — a gap the wave crosses like any other glyph. The
+   * centre stays unknown until the pointer enters and the line is measured.
+   */
+  #split(el: HTMLElement, text: string): Glyph[] {
+    const glyphs = [...text].map((char) => {
+      const letter = this.#document.createElement('span');
 
-    for (const char of text) {
-      const span = this.#document.createElement('span');
-
-      span.className = HOVER_LETTER_CLASS;
+      letter.className = HOVER_LETTER_CLASS;
       // A non-breaking space keeps the gap from collapsing once it is its own inline-block.
-      span.textContent = char === ' ' ? ' ' : char;
+      letter.textContent = char === ' ' ? ' ' : char;
 
-      fragment.append(span);
-      letters.push(span);
-    }
+      return { letter, centre: Number.NaN };
+    });
 
-    el.replaceChildren(fragment);
-    this.#letters = letters;
+    el.replaceChildren(...glyphs.map(({ letter }) => letter));
+
+    return glyphs;
   }
 
-  #measure(): void {
-    this.#centres = this.#letters.map((letter) => {
-      const rect = letter.getBoundingClientRect();
+  #measure(glyphs: readonly Glyph[]): void {
+    glyphs.forEach((glyph) => {
+      const rect = glyph.letter.getBoundingClientRect();
 
-      return rect.left + rect.width / 2;
+      glyph.centre = rect.left + rect.width / 2;
     });
   }
 
-  #schedule(event: PointerEvent): void {
+  #schedule(event: PointerEvent, glyphs: readonly Glyph[]): void {
     this.#pending = event.clientX;
 
     if (this.#frame === null) {
-      this.#frame = requestAnimationFrame(() => this.#apply());
+      this.#frame = requestAnimationFrame(() => this.#apply(glyphs));
     }
   }
 
-  #apply(): void {
+  #apply(glyphs: readonly Glyph[]): void {
     this.#frame = null;
 
     const x = this.#pending;
@@ -118,18 +114,18 @@ export class LetterHover {
       return;
     }
 
-    this.#letters.forEach((letter, index) => {
-      const distance = Math.abs(x - this.#centres[index]);
+    glyphs.forEach(({ letter, centre }) => {
+      const distance = Math.abs(x - centre);
       const near = Math.max(0, 1 - distance / HOVER_REACH_PX);
 
       letter.style.setProperty(HOVER_NEAR_VAR, near.toFixed(3));
     });
   }
 
-  #rest(): void {
+  #rest(glyphs: readonly Glyph[]): void {
     this.#cancel();
     this.#pending = null;
-    this.#letters.forEach((letter) => letter.style.removeProperty(HOVER_NEAR_VAR));
+    glyphs.forEach(({ letter }) => letter.style.removeProperty(HOVER_NEAR_VAR));
   }
 
   #cancel(): void {

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, input, signal, viewChild } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, Component, type ElementRef, input, signal, viewChild } from '@angular/core';
 
-import { GallerySlide } from '@core/models/portfolio.interface';
+import { type GallerySlide } from '@core/models/portfolio.interface';
+
 import { registerSwiper, swiperOf, toWebp } from './gallery-lightbox.util';
 
 /**
@@ -19,7 +20,6 @@ import { registerSwiper, swiperOf, toWebp } from './gallery-lightbox.util';
  */
 @Component({
   selector: 'app-gallery-lightbox',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './gallery-lightbox.html',
   styleUrl: './gallery-lightbox.scss',

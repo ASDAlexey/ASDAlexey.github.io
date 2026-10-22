@@ -1,7 +1,7 @@
 import { Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
 
 import { REVEAL_OBSERVER_OPTIONS } from './scroll-reveal.constant';
-import { RevealDirection } from './scroll-reveal.type';
+import { type RevealDirection } from './scroll-reveal.type';
 
 /**
  * Reveals an element as it scrolls into view and hides it again as it leaves,
@@ -16,13 +16,7 @@ import { RevealDirection } from './scroll-reveal.type';
  * `data-reveal` attribute the CSS reads to pick the travel offset; a bare
  * `appScrollReveal` defaults to rising from below.
  */
-@Directive({
-  selector: '[appScrollReveal]',
-  host: {
-    class: 'reveal',
-    '[attr.data-reveal]': 'direction()',
-  },
-})
+@Directive({ selector: '[appScrollReveal]', host: { class: 'reveal', '[attr.data-reveal]': 'direction()' } })
 export class ScrollReveal {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
 

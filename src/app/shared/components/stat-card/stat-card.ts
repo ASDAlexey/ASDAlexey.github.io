@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 
-import { Stat } from '@core/models/portfolio.interface';
+import { type Stat } from '@core/models/portfolio.interface';
 
 import { COUNT_UP_DURATION_MS, PERCENT_SUFFIX, RING_FULL, STAT_OBSERVER_OPTIONS } from './stat-card.constant';
 
@@ -17,12 +17,7 @@ import { COUNT_UP_DURATION_MS, PERCENT_SUFFIX, RING_FULL, STAT_OBSERVER_OPTIONS 
  * Percentage stats additionally get a ring that fills in step with the count,
  * driven off the same signal so the number and the arc can never disagree.
  */
-@Component({
-  selector: 'app-stat-card',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './stat-card.html',
-  styleUrl: './stat-card.scss',
-})
+@Component({ selector: 'app-stat-card', templateUrl: './stat-card.html', styleUrl: './stat-card.scss' })
 export class StatCard {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
 

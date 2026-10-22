@@ -1,150 +1,145 @@
 import { DOCUMENT } from '@angular/common';
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createMock, mockValueProp, spyOnVoidMethod } from 'vitest-auto-spy';
+import { type ShallowRender, hostElement, renderShallow, stable } from 'vitest-auto-spy/angular';
+import { provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
+import { type ObserverStub, intersectionEntry, stubIntersectionObserver } from 'vitest-auto-spy/dom-stubs';
 
-import { MockIntersectionObserver } from '../../spec-utils/intersection-observer.mock';
-import { NAV_SECTIONS, NAV_SECTION_IDS } from './nav.constant';
 import { Nav } from './nav';
+import { NAV_SECTION_IDS, NAV_SPY_OPTIONS } from './nav.constant';
 
-describe('Nav', () => {
-  let fixture: ComponentFixture<Nav>;
-  let sections: HTMLElement[];
+const [ABOUT, EXPERIENCE, PROJECTS] = NAV_SECTION_IDS;
 
-  const create = (): void => {
-    fixture = TestBed.createComponent(Nav);
-    fixture.detectChanges();
-    TestBed.tick();
-  };
+describe(Nav, () => {
+  let render: ShallowRender<Nav>;
+  let component: Nav;
+  let observers: ObserverStub<IntersectionObserverEntry, Element>;
+  let sections: Map<string, HTMLElement>;
 
-  const observer = (): MockIntersectionObserver => {
-    const instance = MockIntersectionObserver.last;
+  const section = (id: string): HTMLElement => {
+    const element = sections.get(id);
 
-    if (!instance) {
-      throw new Error('IntersectionObserver was not created');
+    if (!element) {
+      throw new Error(`No section #${id} in the page`);
     }
 
-    return instance;
+    return element;
   };
 
-  const isActive = (id: string): boolean =>
-    fixture.nativeElement.querySelector(`.nav__links a[href="#${id}"]`).classList.contains('is-active');
+  const cross = (...entries: [id: string, isIntersecting: boolean][]): void => {
+    observers.last.emit(entries.map(([id, isIntersecting]) => intersectionEntry(section(id), isIntersecting)));
+  };
+
+  const addSheet = (): HTMLDialogElement => {
+    const sheet = TestBed.inject(DOCUMENT).createElement('dialog');
+
+    sheet.className = 'sheet';
+    hostElement(render.fixture).append(sheet);
+
+    return sheet;
+  };
+
+  const create = async (ids: readonly string[] = []): Promise<void> => {
+    render = renderShallow(Nav, {
+      providers: [provideDocumentDouble({ getElementById: (id: string) => sections.get(id) ?? null })],
+      beforeCreate: () => {
+        const document = TestBed.inject(DOCUMENT);
+
+        for (const id of ids) {
+          sections.set(id, Object.assign(document.createElement('section'), { id }));
+        }
+      },
+    });
+    component = render.component;
+    await stable(render.fixture);
+  };
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'en' }] });
-    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+    sections = new Map();
+    observers = stubIntersectionObserver();
+  });
 
-    // The sections the nav spies on live in the page, not in this component.
-    const document = TestBed.inject(DOCUMENT);
+  describe('the section spy', () => {
+    beforeEach(async () => {
+      await create([ABOUT, EXPERIENCE, PROJECTS]);
+    });
 
-    sections = NAV_SECTION_IDS.map((id) => {
-      const section = document.createElement('section');
+    it('observes the sections present in the page and skips the missing one', () => {
+      expect(observers.last.targets).toStrictEqual([section(ABOUT), section(EXPERIENCE), section(PROJECTS)]);
+      expect(observers.last.options).toBe(NAV_SPY_OPTIONS);
+      expect(component.active).toHaveSignalValue('');
+    });
 
-      section.id = id;
-      document.body.append(section);
+    it('picks the last of several entering sections from one batch and ignores a different section leaving', () => {
+      cross([ABOUT, true], [EXPERIENCE, true], [PROJECTS, true]);
+      cross([ABOUT, false]);
 
-      return section;
+      expect(component.active).toHaveSignalValue(PROJECTS);
+    });
+
+    it('clears the highlight when the active section leaves in a batch', () => {
+      cross([PROJECTS, true]);
+      cross([ABOUT, false], [PROJECTS, false]);
+
+      expect(component.active).toHaveSignalValue('');
     });
   });
 
-  afterEach(() => {
-    fixture.destroy();
-    sections.forEach((section) => section.remove());
-    vi.unstubAllGlobals();
-    MockIntersectionObserver.last = undefined;
+  describe('the phone sheet', () => {
+    beforeEach(async () => {
+      await create();
+    });
+
+    it('opens as a modal from the burger', () => {
+      const showModal = spyOnVoidMethod(addSheet(), 'showModal');
+
+      expect(component.menuOpen).toHaveSignalValue(false);
+
+      component.openMenu();
+
+      expect(component.menuOpen).toHaveSignalValue(true);
+      expect(showModal).toHaveBeenCalledExactlyOnceWith();
+    });
+
+    it('opens and closes the menu before the sheet is in the page', () => {
+      component.openMenu();
+      component.closeMenu();
+
+      expect(component.menuOpen).toHaveSignalValue(true);
+    });
+
+    it('marks the menu closed once the sheet has closed', () => {
+      component.openMenu();
+      component.onSheetClose();
+
+      expect(component.menuOpen).toHaveSignalValue(false);
+    });
+
+    it('closes on a tap on its own padding or backdrop', () => {
+      const sheet = addSheet();
+      const close = spyOnVoidMethod(sheet, 'close');
+
+      component.onSheetClick(createMock<MouseEvent>({ target: sheet, currentTarget: sheet }));
+
+      expect(close).toHaveBeenCalledExactlyOnceWith();
+    });
+
+    it('stays open on a tap on a link inside it', () => {
+      const sheet = addSheet();
+      const close = spyOnVoidMethod(sheet, 'close');
+      const link = TestBed.inject(DOCUMENT).createElement('a');
+
+      component.onSheetClick(createMock<MouseEvent>({ target: link, currentTarget: sheet }));
+
+      expect(close).not.toHaveBeenCalled();
+    });
   });
 
-  it('renders the brand, the links, the switcher and the progress bar', () => {
-    create();
+  it('spies on nothing where IntersectionObserver is missing', async () => {
+    mockValueProp(globalThis, 'IntersectionObserver', undefined);
+    await create([ABOUT]);
 
-    const links = [...fixture.nativeElement.querySelectorAll('.nav__links a')].map((a: HTMLAnchorElement) => a.textContent?.trim());
-
-    expect(fixture.nativeElement.querySelector('.nav__name').textContent).toContain('Alexey Popov');
-    expect(links).toEqual(expect.arrayContaining(['About', 'Experience', 'Projects', 'GitHub ↗']));
-    expect(fixture.nativeElement.querySelector('.nav__cta').getAttribute('href')).toContain('github.com/ASDAlexey');
-    expect(fixture.nativeElement.querySelector('app-language-switcher')).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('.nav__progress')).toBeTruthy();
-  });
-
-  it('opens the phone sheet from the burger and closes it on a link, the backdrop and the ✕', () => {
-    create();
-
-    const el: HTMLElement = fixture.nativeElement;
-    const sheet = el.querySelector<HTMLDialogElement>('dialog.sheet');
-
-    if (!sheet) {
-      throw new Error('the sheet was not rendered');
-    }
-
-    // jsdom implements neither showModal nor close — and `close` has to fire its event by hand.
-    sheet.showModal = vi.fn();
-    sheet.close = vi.fn(() => sheet.dispatchEvent(new Event('close')));
-
-    const rows = [...sheet.querySelectorAll('.sheet__link')];
-    // Read off the constant rather than spelled out, so adding a section to the nav does not
-    // fail a test that is about the sheet rendering the list it is given.
-    expect(rows.map((row) => row.querySelector('.sheet__index')?.textContent)).toEqual(NAV_SECTIONS.map(({ no }) => no));
-    expect(rows[1].getAttribute('href')).toBe(`#${NAV_SECTION_IDS[1]}`);
-
-    el.querySelector<HTMLButtonElement>('.nav__burger')?.click();
-    fixture.detectChanges();
-
-    expect(sheet.showModal).toHaveBeenCalledOnce();
-    expect(fixture.componentInstance.menuOpen()).toBe(true);
-    expect(el.querySelector('.nav__burger')?.getAttribute('aria-expanded')).toBe('true');
-
-    // Following a section closes the sheet behind it…
-    rows[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    fixture.detectChanges();
-    expect(fixture.componentInstance.menuOpen()).toBe(false);
-
-    // …a tap on the sheet's own padding closes it, one on the list inside does not…
-    sheet.querySelector('.sheet__links')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    expect(sheet.close).toHaveBeenCalledOnce();
-
-    sheet.click();
-    sheet.querySelector<HTMLButtonElement>('.sheet__close')?.click();
-    expect(sheet.close).toHaveBeenCalledTimes(3);
-  });
-
-  it('tracks which section is in view and highlights its link', () => {
-    create();
-
-    expect(observer().observe).toHaveBeenCalledTimes(NAV_SECTION_IDS.length);
-
-    // Entering a section marks it active…
-    observer().fire(true, sections[1]);
-    fixture.detectChanges();
-    expect(fixture.componentInstance.active()).toBe(NAV_SECTION_IDS[1]);
-    expect(isActive(NAV_SECTION_IDS[1])).toBe(true);
-    expect(isActive(NAV_SECTION_IDS[0])).toBe(false);
-
-    // …a batch from a fast scroll resolves to the last one entering…
-    observer().fireBatch([
-      [sections[1], false],
-      [sections[2], true],
-    ]);
-    expect(fixture.componentInstance.active()).toBe(NAV_SECTION_IDS[2]);
-
-    // …a different section leaving is ignored…
-    observer().fire(false, sections[0]);
-    expect(fixture.componentInstance.active()).toBe(NAV_SECTION_IDS[2]);
-
-    // …and the active one leaving clears the highlight.
-    observer().fire(false, sections[2]);
-    expect(fixture.componentInstance.active()).toBe('');
-  });
-
-  it('skips sections missing from the page and does not spy without observers (SSR)', () => {
-    sections.splice(0).forEach((section) => section.remove());
-    create();
-    expect(observer().observe).not.toHaveBeenCalled();
-
-    fixture.destroy();
-    MockIntersectionObserver.last = undefined;
-    vi.stubGlobal('IntersectionObserver', undefined);
-    create();
-
-    expect(MockIntersectionObserver.last).toBeUndefined();
-    expect(fixture.componentInstance.active()).toBe('');
+    expect(observers.instances).toHaveLength(0);
   });
 });

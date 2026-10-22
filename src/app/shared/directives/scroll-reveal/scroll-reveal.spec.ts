@@ -1,109 +1,71 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mockValueProp } from 'vitest-auto-spy';
+import { createDirectiveHost, queryElement, stable } from 'vitest-auto-spy/angular';
+import { type ObserverStub, intersectionEntry, stubIntersectionObserver } from 'vitest-auto-spy/dom-stubs';
 
 import { ScrollReveal } from './scroll-reveal';
+import { REVEAL_OBSERVER_OPTIONS } from './scroll-reveal.constant';
 
-class MockIntersectionObserver implements IntersectionObserver {
-  readonly #callback: IntersectionObserverCallback;
-
-  static last: MockIntersectionObserver | undefined;
-
-  readonly root = null;
-  readonly rootMargin = '';
-  readonly scrollMargin = '';
-  readonly thresholds: readonly number[] = [];
-
-  readonly observe = vi.fn();
-  readonly unobserve = vi.fn();
-  readonly disconnect = vi.fn();
-  readonly takeRecords = vi.fn<() => IntersectionObserverEntry[]>(() => []);
-
-  constructor(callback: IntersectionObserverCallback) {
-    this.#callback = callback;
-    MockIntersectionObserver.last = this;
-  }
-
-  fire(isIntersecting: boolean): void {
-    const entry: IntersectionObserverEntry = {
-      isIntersecting,
-      intersectionRatio: isIntersecting ? 1 : 0,
-      boundingClientRect: new DOMRectReadOnly(),
-      intersectionRect: new DOMRectReadOnly(),
-      rootBounds: null,
-      target: globalThis.document.createElement('div'),
-      time: 0,
-    };
-
-    this.#callback([entry], this);
-  }
-}
-
-@Component({
-  selector: 'app-reveal-host',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScrollReveal],
+const Host = createDirectiveHost({
   template: `
-    <div class="target-directed" [appScrollReveal]="'left'"></div>
-    <div appScrollReveal class="target"></div>
+    <div appScrollReveal class="bare"></div>
+    <div class="directed" [appScrollReveal]="'left'"></div>
   `,
-})
-class RevealHost {}
+  scope: [ScrollReveal],
+});
 
-describe('ScrollReveal', () => {
-  let fixture: ComponentFixture<RevealHost>;
+describe(ScrollReveal, () => {
+  let fixture: ComponentFixture<unknown>;
+  let observers: ObserverStub<IntersectionObserverEntry, Element>;
+  let bare: HTMLElement;
 
-  beforeEach(() => vi.stubGlobal('IntersectionObserver', MockIntersectionObserver));
+  const render = async (): Promise<void> => {
+    fixture = TestBed.createComponent(Host);
+    await stable(fixture);
+
+    bare = queryElement(fixture, '.bare');
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ imports: [Host] });
+    observers = stubIntersectionObserver();
+  });
 
   afterEach(() => {
     fixture.destroy();
-    vi.unstubAllGlobals();
-    MockIntersectionObserver.last = undefined;
   });
 
-  it('adds the hidden class and toggles visibility as it enters and leaves view', () => {
-    fixture = TestBed.createComponent(RevealHost);
-    fixture.detectChanges();
-    TestBed.tick();
+  it('hides the host behind the reveal class, rising from below unless a direction is given, and observes it with the reveal options', async () => {
+    await render();
 
-    const target: HTMLElement = fixture.nativeElement.querySelector('.target');
-    const observer = MockIntersectionObserver.last;
-
-    if (!observer) {
-      throw new Error('IntersectionObserver was not created');
-    }
-
-    expect(target.classList.contains('reveal')).toBe(true);
-    expect(observer.observe).toHaveBeenCalledWith(target);
-
-    observer.fire(true);
-    expect(target.classList.contains('is-visible')).toBe(true);
-
-    observer.fire(false);
-    expect(target.classList.contains('is-visible')).toBe(false);
+    expect(bare.classList).toContain('reveal');
+    expect(bare.dataset['reveal']).toBe('up');
+    expect(queryElement(fixture, '.directed').dataset['reveal']).toBe('left');
+    expect(observers.instances.map(({ targets, options }) => ({ targets, options }))).toStrictEqual([
+      { targets: [bare], options: REVEAL_OBSERVER_OPTIONS },
+      { targets: [queryElement(fixture, '.directed')], options: REVEAL_OBSERVER_OPTIONS },
+    ]);
   });
 
-  it('defaults the direction attribute to up and honours an explicit direction', () => {
-    fixture = TestBed.createComponent(RevealHost);
-    fixture.detectChanges();
-    TestBed.tick();
+  it('shows the host as it enters view and hides it again as it leaves', async () => {
+    await render();
+    const [observer] = observers.instances;
 
-    const bare: HTMLElement = fixture.nativeElement.querySelector('.target');
-    const directed: HTMLElement = fixture.nativeElement.querySelector('.target-directed');
+    observer.emit([intersectionEntry(bare, true)]);
 
-    expect(bare.getAttribute('data-reveal')).toBe('up');
-    expect(directed.getAttribute('data-reveal')).toBe('left');
+    expect(bare.classList).toContain('is-visible');
+
+    observer.emit([intersectionEntry(bare, false)]);
+
+    expect(bare.classList).not.toContain('is-visible');
   });
 
-  it('does nothing when IntersectionObserver is unavailable (SSR)', () => {
-    vi.stubGlobal('IntersectionObserver', undefined);
+  it('observes nothing where IntersectionObserver does not exist (SSR)', async () => {
+    mockValueProp(globalThis, 'IntersectionObserver', undefined);
+    await render();
 
-    fixture = TestBed.createComponent(RevealHost);
-    fixture.detectChanges();
-    TestBed.tick();
-
-    const target: HTMLElement = fixture.nativeElement.querySelector('.target');
-
-    expect(MockIntersectionObserver.last).toBeUndefined();
-    expect(target.classList.contains('is-visible')).toBe(false);
+    expect(observers.instances).toHaveLength(0);
+    expect(bare.classList).not.toContain('is-visible');
   });
 });

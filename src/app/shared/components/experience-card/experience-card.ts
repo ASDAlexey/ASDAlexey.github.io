@@ -1,13 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
-import { Experience } from '@core/models/portfolio.interface';
+import { type Experience } from '@core/models/portfolio.interface';
 
-@Component({
-  selector: 'app-experience-card',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './experience-card.html',
-  styleUrl: './experience-card.scss',
-})
+@Component({ selector: 'app-experience-card', templateUrl: './experience-card.html', styleUrl: './experience-card.scss' })
 export class ExperienceCard {
   readonly experience = input.required<Experience>();
 

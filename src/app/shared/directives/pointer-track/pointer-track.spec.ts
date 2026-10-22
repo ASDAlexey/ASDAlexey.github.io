@@ -1,128 +1,151 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mockValueProp, narrow, spyOnOwnMethod } from 'vitest-auto-spy';
+import { createDirectiveHost, queryElement, stable } from 'vitest-auto-spy/angular';
+import { type AnimationFrameStub, stubAnimationFrame, stubElementRect } from 'vitest-auto-spy/dom-stubs';
 
-import { POINTER_VARS } from './pointer-track.constant';
 import { PointerTrack } from './pointer-track';
+import { POINTER_VARS } from './pointer-track.constant';
 
-@Component({
-  selector: 'app-pointer-host',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PointerTrack],
-  template: `<div appPointerTrack class="target"></div>`,
-})
-class PointerHost {}
+const Host = createDirectiveHost({ template: '<div appPointerTrack class="target"></div>', scope: [PointerTrack] });
 
-describe('PointerTrack', () => {
-  let fixture: ComponentFixture<PointerHost>;
-  let frames: FrameRequestCallback[];
+describe(PointerTrack, () => {
+  let fixture: ComponentFixture<unknown>;
   let target: HTMLElement;
+  let frames: AnimationFrameStub;
 
   const create = (): void => {
-    fixture = TestBed.createComponent(PointerHost);
-    fixture.detectChanges();
-    TestBed.tick();
+    fixture = TestBed.createComponent(Host);
+    target = queryElement(fixture, '.target');
+  };
 
-    target = fixture.nativeElement.querySelector('.target');
-    // jsdom lays nothing out, so the rect a real browser would report is faked
-    // — the directive's job is the arithmetic on top of it.
-    target.getBoundingClientRect = (): DOMRect => new DOMRect(100, 50, 200, 100);
+  const render = async (): Promise<void> => {
+    create();
+    await stable(fixture);
+
+    stubElementRect(target, { x: 100, y: 50, width: 200, height: 100 });
+    frames = stubAnimationFrame({ mode: 'queued' });
   };
 
   const move = (clientX: number, clientY: number): void => {
     target.dispatchEvent(new PointerEvent('pointermove', { clientX, clientY }));
   };
 
-  // Zoneless change detection schedules through rAF too, so the queue holds more
-  // than this directive's frames — drain all of them rather than counting them.
-  const flush = (): void => frames.splice(0).forEach((cb) => cb(0));
+  const leave = (): void => {
+    target.dispatchEvent(new PointerEvent('pointerleave'));
+  };
 
-  const read = (name: string): string => target.style.getPropertyValue(name);
+  const published = (): Record<keyof typeof POINTER_VARS, string> => ({
+    x: target.style.getPropertyValue(POINTER_VARS.x),
+    y: target.style.getPropertyValue(POINTER_VARS.y),
+    nx: target.style.getPropertyValue(POINTER_VARS.nx),
+    ny: target.style.getPropertyValue(POINTER_VARS.ny),
+    on: target.style.getPropertyValue(POINTER_VARS.on),
+  });
 
   beforeEach(() => {
-    frames = [];
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
-    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    TestBed.configureTestingModule({ imports: [Host] });
+    mockValueProp(globalThis, 'matchMedia', (): Pick<MediaQueryList, 'matches'> => ({ matches: false }));
   });
 
   afterEach(() => {
     fixture.destroy();
-    vi.unstubAllGlobals();
   });
 
-  it('publishes the pointer position as pixel and normalised custom properties', () => {
-    create();
-    move(200, 100);
-    flush();
+  it('publishes the rounded pixel and normalised position of the pointer on the next frame', async () => {
+    await render();
+    move(150.4, 74.6);
 
-    expect(read(POINTER_VARS.x)).toBe('100px');
-    expect(read(POINTER_VARS.y)).toBe('50px');
-    expect(read(POINTER_VARS.nx)).toBe('0.000');
-    expect(read(POINTER_VARS.ny)).toBe('0.000');
-    expect(read(POINTER_VARS.on)).toBe('1');
+    expect(target.style.getPropertyValue(POINTER_VARS.on)).toBe('');
+
+    frames.flush();
+
+    expect(published()).toStrictEqual({ x: '50px', y: '25px', nx: '-0.248', ny: '-0.254', on: '1' });
   });
 
-  it('normalises to -0.5…0.5 around the centre', () => {
-    create();
-    move(100, 50);
-    flush();
-
-    expect(read(POINTER_VARS.nx)).toBe('-0.500');
-    expect(read(POINTER_VARS.ny)).toBe('-0.500');
-  });
-
-  it('coalesces a burst of moves into one write using the latest position', () => {
-    create();
+  it('coalesces a burst of moves into one frame that applies the latest position', async () => {
+    await render();
     move(150, 75);
     move(300, 150);
-    flush();
 
-    expect(read(POINTER_VARS.x)).toBe('200px');
-    expect(read(POINTER_VARS.nx)).toBe('0.500');
-  });
+    expect(frames.pending).toBe(1);
 
-  it('recentres and switches off on leave, keeping the last position for the fade-out', () => {
-    create();
-    move(300, 150);
-    flush();
+    frames.flush();
 
-    target.dispatchEvent(new PointerEvent('pointerleave'));
+    expect(published().x).toBe('200px');
 
-    expect(read(POINTER_VARS.on)).toBe('0');
-    expect(read(POINTER_VARS.nx)).toBe('0');
-    expect(read(POINTER_VARS.ny)).toBe('0');
-    expect(read(POINTER_VARS.x)).toBe('200px');
-  });
-
-  it('drops a frame still pending when the pointer leaves', () => {
-    create();
-    move(300, 150);
-    target.dispatchEvent(new PointerEvent('pointerleave'));
-    flush();
-
-    // The queued frame must not resurrect the position it was scheduled with.
-    expect(read(POINTER_VARS.on)).toBe('0');
-    expect(read(POINTER_VARS.x)).toBe('');
-  });
-
-  it('stops listening once destroyed', () => {
-    create();
     move(200, 100);
-    flush();
+
+    expect(frames.pending).toBe(1);
+  });
+
+  it('recentres and switches off on leave, keeping the last position for the fade-out', async () => {
+    await render();
+    move(300, 150);
+    frames.flush();
+    leave();
+
+    expect(published()).toStrictEqual({ x: '200px', y: '100px', nx: '0', ny: '0', on: '0' });
+    expect(frames.cancelAnimationFrame).not.toHaveBeenCalled();
+  });
+
+  it('cancels the pending frame on leave and books a fresh one for the next move', async () => {
+    await render();
+    move(300, 150);
+    const booked = frames.lastHandle;
+    leave();
+
+    expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(booked);
+    expect(frames.pending).toBe(0);
+
+    move(200, 100);
+
+    expect(frames.pending).toBe(1);
+  });
+
+  it('ignores a frame already in flight when the pointer left', async () => {
+    await render();
+    move(300, 150);
+    const [inFlight] = narrow.defined(frames.requestAnimationFrame.mock.lastCall);
+    leave();
+    inFlight(0);
+
+    expect(published()).toStrictEqual({ x: '', y: '', nx: '0', ny: '0', on: '0' });
+  });
+
+  it('cancels the pending frame and stops listening once destroyed', async () => {
+    await render();
+    move(300, 150);
+    const booked = frames.lastHandle;
     fixture.destroy();
 
-    move(300, 150);
-    flush();
+    expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(booked);
 
-    expect(read(POINTER_VARS.x)).toBe('100px');
+    move(200, 100);
+    leave();
+
+    expect(frames.pending).toBe(0);
+    expect(published().on).toBe('');
   });
 
-  it('does nothing at all under reduced motion', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  it('listens to the pointer passively', async () => {
     create();
-    move(300, 150);
-    flush();
+    const listen = spyOnOwnMethod(target, 'addEventListener');
+    await stable(fixture);
 
-    expect(read(POINTER_VARS.on)).toBe('');
+    expect(listen.mock.calls.map(([type, , options]) => [type, options])).toStrictEqual([
+      ['pointermove', { passive: true }],
+      ['pointerleave', { passive: true }],
+    ]);
+  });
+
+  it('binds nothing under reduced motion', async () => {
+    mockValueProp(globalThis, 'matchMedia', (): Pick<MediaQueryList, 'matches'> => ({ matches: true }));
+    await render();
+    move(300, 150);
+    leave();
+
+    expect(frames.pending).toBe(0);
+    expect(published().on).toBe('');
   });
 });

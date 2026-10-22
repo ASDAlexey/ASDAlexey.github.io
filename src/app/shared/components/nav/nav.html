@@ -37,7 +37,7 @@
   <div aria-hidden="true" class="nav__progress"></div>
 </header>
 
-<dialog class="sheet" (click)="onSheetClick($event)" (close)="menuOpen.set(false)">
+<dialog class="sheet" (click)="onSheetClick($event)" (close)="onSheetClose()">
   <div class="sheet__head">
     <p class="sheet__title" i18n="@@nav.menu.title">Sections</p>
 

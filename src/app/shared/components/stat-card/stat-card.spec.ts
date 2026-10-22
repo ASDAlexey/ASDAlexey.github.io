@@ -1,127 +1,154 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createMock, mockValueProp } from 'vitest-auto-spy';
+import { type ShallowRender, hostElement, renderShallow, setInputs, stable } from 'vitest-auto-spy/angular';
+import {
+  type AnimationFrameStub,
+  type ObserverStub,
+  intersectionEntry,
+  stubAnimationFrame,
+  stubIntersectionObserver,
+} from 'vitest-auto-spy/dom-stubs';
+
+import { type Stat } from '@core/models/portfolio.interface';
 
 import { StatCard } from './stat-card';
-import { createIntersectionEntry, NUMERIC_STAT, TEXT_STAT } from './stat-card.mock';
+import { STAT_OBSERVER_OPTIONS } from './stat-card.constant';
+import { NUMERIC_STAT, TEXT_STAT } from './stat-card.mock';
 
-class MockIntersectionObserver implements IntersectionObserver {
-  readonly #callback: IntersectionObserverCallback;
+const ANIMATION_START_MS = 100;
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
-  static last: MockIntersectionObserver | undefined;
+describe(StatCard, () => {
+  let render: ShallowRender<StatCard>;
+  let observers: ObserverStub<IntersectionObserverEntry, Element>;
+  let frames: AnimationFrameStub;
 
-  readonly root = null;
-  readonly rootMargin = '';
-  readonly scrollMargin = '';
-  readonly thresholds: readonly number[] = [];
+  const reducedMotion = (reduced: boolean): void => {
+    mockValueProp(globalThis, 'matchMedia', (query: string) =>
+      createMock<MediaQueryList>({ matches: reduced && query === REDUCED_MOTION_QUERY }),
+    );
+  };
 
-  readonly observe = vi.fn<(target: Element) => void>((target) => {
-    this.#target = target;
-  });
+  const create = async (stat: Stat = NUMERIC_STAT): Promise<StatCard> => {
+    render = renderShallow(StatCard, { inputs: { stat } });
+    await stable(render.fixture);
+    frames = stubAnimationFrame({ mode: 'queued' });
 
-  readonly unobserve = vi.fn();
-  readonly disconnect = vi.fn();
-  readonly takeRecords = vi.fn<() => IntersectionObserverEntry[]>(() => []);
+    return render.component;
+  };
 
-  #target: Element | undefined;
-
-  constructor(callback: IntersectionObserverCallback) {
-    this.#callback = callback;
-    MockIntersectionObserver.last = this;
-  }
-
-  fire(isIntersecting: boolean): void {
-    if (!this.#target) {
-      throw new Error('fire() called before observe()');
-    }
-
-    this.#callback([createIntersectionEntry(this.#target, isIntersecting)], this);
-  }
-}
-
-describe('StatCard', () => {
-  let fixture: ComponentFixture<StatCard>;
-  let frames: FrameRequestCallback[];
-  let cancelSpy: ReturnType<typeof vi.fn>;
-
-  const create = (stat = NUMERIC_STAT): void => {
-    fixture = TestBed.createComponent(StatCard);
-    fixture.componentRef.setInput('stat', stat);
-    fixture.detectChanges();
-    TestBed.tick();
+  const cross = (isIntersecting: boolean): void => {
+    observers.last.emit([intersectionEntry(hostElement(render.fixture), isIntersecting)]);
   };
 
   beforeEach(() => {
-    frames = [];
-    cancelSpy = vi.fn();
-    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    vi.stubGlobal('performance', { now: () => 0 });
-    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
-    vi.stubGlobal('cancelAnimationFrame', cancelSpy);
+    reducedMotion(false);
+    observers = stubIntersectionObserver();
+    mockValueProp(performance, 'now', () => ANIMATION_START_MS);
   });
 
-  afterEach(() => {
-    fixture.destroy();
-    vi.unstubAllGlobals();
-    MockIntersectionObserver.last = undefined;
+  describe('a numeric stat', () => {
+    it('observes its host and starts at zero', async () => {
+      const component = await create();
+
+      expect(observers.last.targets).toStrictEqual([hostElement(render.fixture)]);
+      expect(observers.last.options).toBe(STAT_OBSERVER_OPTIONS);
+      expect(component.display).toHaveSignalValue('0');
+    });
+
+    it('counts up with an ease-out curve on entry', async () => {
+      const component = await create();
+
+      cross(true);
+      frames.flush(ANIMATION_START_MS + 800);
+
+      expect(component.display).toHaveSignalValue('12');
+      expect(frames.pending).toBe(1);
+    });
+
+    it('lands on the target and stops requesting frames', async () => {
+      const component = await create();
+
+      cross(true);
+      frames.flush(ANIMATION_START_MS + 1600);
+
+      expect(component.display).toHaveSignalValue('14');
+      expect(frames.pending).toBe(0);
+    });
+
+    it('cancels the run and resets to zero on exit, staying connected', async () => {
+      const component = await create();
+
+      cross(true);
+      frames.flush(ANIMATION_START_MS + 800);
+      cross(false);
+
+      expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(frames.lastHandle);
+      expect(component.display).toHaveSignalValue('0');
+      expect(observers.last.disconnected).toBe(false);
+    });
+
+    it('restarts a run already in flight on a repeated entry', async () => {
+      await create();
+
+      cross(true);
+
+      const firstRun = frames.lastHandle;
+
+      cross(true);
+
+      expect(frames.cancelAnimationFrame).toHaveBeenCalledExactlyOnceWith(firstRun);
+      expect(frames.pending).toBe(1);
+    });
+
+    it('animates when the platform has no matchMedia', async () => {
+      mockValueProp(globalThis, 'matchMedia', undefined);
+      await create();
+
+      expect(observers.instances).toHaveLength(1);
+    });
   });
 
-  // Zoneless CD also schedules via rAF, so drain every pending frame per tick.
-  const flush = (time: number): void => frames.splice(0).forEach((cb) => cb(time));
+  describe('without the animation', () => {
+    it('shows the final value at once without IntersectionObserver', async () => {
+      mockValueProp(globalThis, 'IntersectionObserver', undefined);
 
-  it('counts up on entry, resets on exit and replays on re-entry', () => {
-    create();
-    const observer = MockIntersectionObserver.last;
+      const component = await create();
 
-    if (!observer) {
-      throw new Error('IntersectionObserver was not created');
-    }
+      expect(component.display).toHaveSignalValue('14');
+    });
 
-    expect(observer.observe).toHaveBeenCalledWith(fixture.nativeElement);
-    expect(fixture.componentInstance.display()).toBe('0');
+    it('shows a symbol or blank space verbatim, without a ring even after a percentage sign, and never observes', async () => {
+      const component = await create({ ...TEXT_STAT, suffix: '%' });
 
-    // Enters view → counts part-way up.
-    observer.fire(true);
-    flush(800);
-    expect(fixture.componentInstance.display()).toBe('12');
+      expect(component.display).toHaveSignalValue(TEXT_STAT.value);
+      expect(component.hasRing).toHaveSignalValue(false);
 
-    // Leaves mid-animation → cancels the pending frame and resets to zero, yet
-    // never disconnects, so it stays ready to replay.
-    observer.fire(false);
-    expect(cancelSpy).toHaveBeenCalled();
-    expect(observer.disconnect).not.toHaveBeenCalled();
-    expect(fixture.componentInstance.display()).toBe('0');
+      await setInputs(render.fixture, { stat: { ...TEXT_STAT, value: '   ' } });
 
-    // Re-enters → replays from zero to the full target.
-    frames.length = 0;
-    observer.fire(true);
-    flush(1600);
-    fixture.detectChanges();
-
-    const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('.stat__num')?.textContent).toContain('14');
-    expect(el.querySelector('.stat__plus')?.textContent).toBe('+');
-    expect(el.querySelector('.stat__cap')?.textContent).toContain('years shipping');
+      expect(component.display).toHaveSignalValue('   ');
+      expect(observers.instances).toHaveLength(0);
+    });
   });
 
-  it('renders non-numeric values verbatim without observing or animating', () => {
-    create(TEXT_STAT);
+  describe('the ring', () => {
+    it('is skipped for a plain count and drawn for a range ending in a percentage', async () => {
+      const component = await create();
 
-    expect(fixture.componentInstance.display()).toBe('∞');
-    expect(MockIntersectionObserver.last).toBeUndefined();
-  });
+      expect(component.hasRing).toHaveSignalValue(false);
 
-  it('jumps straight to the final value for reduced motion or when observers are unavailable', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }));
-    create();
+      await setInputs(render.fixture, { stat: { ...NUMERIC_STAT, suffix: '–100%' } });
 
-    expect(fixture.componentInstance.display()).toBe('14');
-    expect(MockIntersectionObserver.last).toBeUndefined();
+      expect(component.hasRing).toHaveSignalValue(true);
+    });
 
-    fixture.destroy();
-    vi.stubGlobal('matchMedia', undefined);
-    vi.stubGlobal('IntersectionObserver', undefined);
-    create();
+    it('draws the ring for a percentage, offsetting the arc by the share still to go', async () => {
+      reducedMotion(true);
 
-    expect(fixture.componentInstance.display()).toBe('14');
+      const component = await create({ ...NUMERIC_STAT, value: '40', suffix: '%' });
+
+      expect(component.hasRing).toHaveSignalValue(true);
+      expect(component.ringOffset).toHaveSignalValue(0.6);
+    });
   });
 });

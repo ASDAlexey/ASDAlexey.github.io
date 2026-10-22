@@ -11,7 +11,4 @@ export const RING_FULL = 100;
  * IntersectionObserver options for the count-up — starts the animation as soon
  * as the card edges into view, matching the scroll-reveal timing.
  */
-export const STAT_OBSERVER_OPTIONS: IntersectionObserverInit = {
-  threshold: 0,
-  rootMargin: '0px 0px -10% 0px',
-};
+export const STAT_OBSERVER_OPTIONS: IntersectionObserverInit = { threshold: 0, rootMargin: '0px 0px -10% 0px' };

@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+
+import { prefersReducedMotion } from '@shared/utils/motion';
 
 import { KONAMI_LINE_MS, KONAMI_OUTPUT, KONAMI_SEQUENCE } from './konami.constant';
-import { prefersReducedMotion } from '@shared/utils/motion';
 
 /**
  * Easter egg: the Konami code opens a terminal that types out a `whoami`.
@@ -14,12 +15,7 @@ import { prefersReducedMotion } from '@shared/utils/motion';
  * Under reduced motion the output appears at once instead of typing itself out;
  * the egg still hatches, it just skips the theatre.
  */
-@Component({
-  selector: 'app-konami',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './konami.html',
-  styleUrl: './konami.scss',
-})
+@Component({ selector: 'app-konami', templateUrl: './konami.html', styleUrl: './konami.scss' })
 export class Konami {
   readonly #document = inject(DOCUMENT);
   readonly #destroyRef = inject(DestroyRef);
@@ -31,10 +27,10 @@ export class Konami {
   /** Lines revealed so far — the terminal types itself out one line per tick. */
   readonly lines = computed(() => KONAMI_OUTPUT.slice(0, this.#printed()));
 
-  /** Rolling buffer of the last keys pressed, trimmed to the sequence length. */
-  #buffer: string[] = [];
+  /** The last keys pressed, oldest first, one slot per key of the sequence; unused slots stay empty. */
+  #recent = this.#emptyWindow();
 
-  #timer: ReturnType<typeof setInterval> | null = null;
+  #timer?: ReturnType<typeof setInterval>;
 
   constructor() {
     afterNextRender(() => this.#listen());
@@ -64,12 +60,16 @@ export class Konami {
       return;
     }
 
-    this.#buffer = [...this.#buffer, event.key.toLowerCase()].slice(-KONAMI_SEQUENCE.length);
+    this.#recent = [...this.#recent.slice(1), event.key.toLowerCase()];
 
-    if (this.#buffer.every((key, index) => key === KONAMI_SEQUENCE[index]) && this.#buffer.length === KONAMI_SEQUENCE.length) {
-      this.#buffer = [];
+    if (this.#recent.every((key, index) => key === KONAMI_SEQUENCE[index])) {
+      this.#recent = this.#emptyWindow();
       this.#hatch();
     }
+  }
+
+  #emptyWindow(): (string | undefined)[] {
+    return Array.from<string | undefined>({ length: KONAMI_SEQUENCE.length });
   }
 
   #hatch(): void {
@@ -92,9 +92,7 @@ export class Konami {
   }
 
   #stopPrinting(): void {
-    if (this.#timer !== null) {
-      clearInterval(this.#timer);
-      this.#timer = null;
-    }
+    clearInterval(this.#timer);
+    this.#timer = undefined;
   }
 }

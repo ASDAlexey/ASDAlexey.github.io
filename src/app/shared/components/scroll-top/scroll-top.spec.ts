@@ -1,62 +1,63 @@
 import { DOCUMENT } from '@angular/common';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { type Mock, beforeEach, describe, expect, it, vi } from 'vitest';
+import { narrow } from 'vitest-auto-spy';
+import { mockValueProp, renderShallow } from 'vitest-auto-spy/angular';
+import { provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
 
 import { ScrollTop } from './scroll-top';
 import { SCROLL_TOP_THRESHOLD } from './scroll-top.constant';
 
-function getView(): Window {
-  const view = TestBed.inject(DOCUMENT).defaultView;
+describe(ScrollTop, () => {
+  let component: ScrollTop;
+  let doc: Document;
+  let scrollTo: Mock<(options?: ScrollToOptions) => void>;
 
-  if (!view) {
-    throw new Error('DOCUMENT has no defaultView');
-  }
+  const scroll = (scrollY: number): void => {
+    mockValueProp(narrow.defined(doc.defaultView), 'scrollY', scrollY);
+    component.onScroll();
+  };
 
-  return view;
-}
-
-describe('ScrollTop', () => {
-  let fixture: ComponentFixture<ScrollTop>;
-  let view: Window;
-
-  function setScrollY(value: number): void {
-    Object.defineProperty(view, 'scrollY', { value, configurable: true });
-  }
-
-  afterEach(() => {
-    setScrollY(0);
-    fixture.destroy();
-    vi.restoreAllMocks();
+  beforeEach(() => {
+    scrollTo = vi.fn<(options?: ScrollToOptions) => void>();
+    component = renderShallow(ScrollTop, { providers: [provideDocumentDouble({ defaultView: {} })] }).component;
+    doc = TestBed.inject(DOCUMENT);
+    mockValueProp(narrow.defined(doc.defaultView), 'scrollTo', scrollTo);
   });
 
-  it('toggles visibility on scroll and scrolls to top on click', () => {
-    fixture = TestBed.createComponent(ScrollTop);
-    view = getView();
-    fixture.detectChanges();
+  it('starts hidden', () => {
+    expect(component.visible).toHaveSignalValue(false);
+  });
 
-    const scrollTo = vi.spyOn(view, 'scrollTo').mockImplementation(() => undefined);
+  it.each([
+    { scrollY: SCROLL_TOP_THRESHOLD, visible: false },
+    { scrollY: SCROLL_TOP_THRESHOLD + 1, visible: true },
+  ])('sets visible to $visible at scrollY $scrollY', ({ scrollY, visible }) => {
+    scroll(scrollY);
 
-    setScrollY(SCROLL_TOP_THRESHOLD - 1);
-    view.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
-    expect(fixture.componentInstance.visible()).toBe(false);
-    expect(fixture.nativeElement.querySelector('.scroll-top')).toBeNull();
+    expect(component.visible).toHaveSignalValue(visible);
+  });
 
-    setScrollY(SCROLL_TOP_THRESHOLD + 1);
-    view.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
-    expect(fixture.componentInstance.visible()).toBe(true);
+  it('hides the button when there is no window', () => {
+    scroll(SCROLL_TOP_THRESHOLD + 1);
+    mockValueProp(doc, 'defaultView', null);
+    component.onScroll();
 
-    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.scroll-top');
-    button.click();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    expect(component.visible).toHaveSignalValue(false);
+  });
 
-    // Without a window (e.g. during SSR) the component stays inert instead of throwing.
-    scrollTo.mockClear();
-    vi.spyOn(TestBed.inject(DOCUMENT), 'defaultView', 'get').mockReturnValue(null);
-    button.click();
-    view.dispatchEvent(new Event('scroll'));
-    fixture.detectChanges();
+  it('scrolls the window smoothly to the top', () => {
+    component.scrollToTop();
+
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 0, behavior: 'smooth' });
+  });
+
+  it('does nothing on scroll-to-top without a window', () => {
+    mockValueProp(doc, 'defaultView', null);
+
+    expect(() => {
+      component.scrollToTop();
+    }).not.toThrow();
     expect(scrollTo).not.toHaveBeenCalled();
-    expect(fixture.componentInstance.visible()).toBe(false);
   });
 });

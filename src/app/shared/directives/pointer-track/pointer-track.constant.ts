@@ -7,10 +7,4 @@
  * switch styles fade with, so leaving the element eases the effect out instead
  * of snapping it off.
  */
-export const POINTER_VARS = {
-  x: '--pt-x',
-  y: '--pt-y',
-  nx: '--pt-nx',
-  ny: '--pt-ny',
-  on: '--pt-on',
-} as const;
+export const POINTER_VARS = { x: '--pt-x', y: '--pt-y', nx: '--pt-nx', ny: '--pt-ny', on: '--pt-on' } as const;

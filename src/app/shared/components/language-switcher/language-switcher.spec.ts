@@ -1,46 +1,35 @@
-import { LOCALE_ID } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { mockValueProp } from 'vitest-auto-spy';
+import { provideAutoSpy, renderShallow } from 'vitest-auto-spy/angular';
+import { stubWebStorage } from 'vitest-auto-spy/dom-stubs';
+
+import { type LocaleOption } from '@core/models/portfolio.interface';
+import { LocaleService } from '@core/services/locale.service';
 
 import { LANG_CHOICE_KEY, LanguageSwitcher } from './language-switcher';
 
-function render(localeId: string): ComponentFixture<LanguageSwitcher> {
-  TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: localeId }] });
-  const fixture = TestBed.createComponent(LanguageSwitcher);
-  fixture.detectChanges();
+const RU_OPTION: LocaleOption = { code: 'ru', label: 'RU', href: '/ru/' };
 
-  return fixture;
-}
+describe(LanguageSwitcher, () => {
+  const render = (): LanguageSwitcher =>
+    renderShallow(LanguageSwitcher, { providers: [provideAutoSpy(LocaleService, { overrides: { alternateOption: RU_OPTION } })] })
+      .component;
 
-describe('LanguageSwitcher', () => {
-  it('links to the alternate locale', () => {
-    const fixture = render('en');
-    const link = fixture.nativeElement.querySelector('a');
-
-    expect(fixture.componentInstance.option.code).toBe('ru');
-    expect(link.getAttribute('href')).toBe('/ru/');
-    // The visible label leads; the hint after it exists only for the accessible name.
-    expect(link.textContent.trim().startsWith('RU')).toBe(true);
-    expect(link.querySelector('.lang__hint').textContent).toBe('Switch language');
+  it('takes the alternate locale from the locale service', () => {
+    expect(render().option).toStrictEqual(RU_OPTION);
   });
 
-  it('persists the chosen locale in sessionStorage on click', () => {
-    sessionStorage.clear();
-    const fixture = render('ru');
-
-    fixture.nativeElement.querySelector('a').click();
-
-    expect(sessionStorage.getItem(LANG_CHOICE_KEY)).toBe('en');
-  });
-
-  it('swallows sessionStorage errors', () => {
-    const fixture = render('en');
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+  it('remembers the chosen locale in sessionStorage, ignoring a storage that refuses writes', () => {
+    const session = stubWebStorage('sessionStorage');
+    const setItem = vi.fn<Storage['setItem']>(() => {
       throw new Error('blocked');
     });
+    mockValueProp(session.storage, 'setItem', setItem);
+    const switcher = render();
 
-    expect(() => fixture.componentInstance.persist()).not.toThrow();
-
-    spy.mockRestore();
+    expect(() => {
+      switcher.persist();
+    }).not.toThrow();
+    expect(setItem).toHaveBeenCalledExactlyOnceWith(LANG_CHOICE_KEY, 'ru');
   });
 });

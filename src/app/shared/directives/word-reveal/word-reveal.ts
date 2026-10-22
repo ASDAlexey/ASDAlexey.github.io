@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
-import { SPOKEN_CLASS, WORD_CLASS, WORD_MAX_DELAY_S, WORD_OBSERVER_OPTIONS, WORD_STEP_S } from './word-reveal.constant';
 import { prefersReducedMotion } from '@shared/utils/motion';
+
+import { SPOKEN_CLASS, WORD_CLASS, WORD_MAX_DELAY_S, WORD_OBSERVER_OPTIONS, WORD_STEP_S } from './word-reveal.constant';
 
 /**
  * Fades the host's text in word by word, as if it were being spoken.
@@ -15,12 +16,7 @@ import { prefersReducedMotion } from '@shared/utils/motion';
  *
  * The observer stays connected, so the line replays whichever way you scroll.
  */
-@Directive({
-  selector: '[appWordReveal]',
-  host: {
-    class: 'word-reveal',
-  },
-})
+@Directive({ selector: '[appWordReveal]', host: { class: 'word-reveal' } })
 export class WordReveal {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #document = inject(DOCUMENT);
@@ -54,17 +50,13 @@ export class WordReveal {
    * delay. Returns false for an empty host, leaving it untouched.
    */
   #split(el: HTMLElement): boolean {
-    const text = el.textContent;
+    const text = el.textContent.trim();
 
     if (!text) {
       return false;
     }
 
-    const words = text.trim().split(/\s+/).filter(Boolean);
-
-    if (!words.length) {
-      return false;
-    }
+    const words = text.split(/\s+/);
 
     const fragment = this.#document.createDocumentFragment();
 

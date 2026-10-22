@@ -14,7 +14,4 @@ export const WORD_MAX_DELAY_S = 1.2;
  * IntersectionObserver options for the cascade — matches the site's other
  * reveals, so a quote starts speaking on the same beat as the card around it.
  */
-export const WORD_OBSERVER_OPTIONS: IntersectionObserverInit = {
-  threshold: 0,
-  rootMargin: '0px 0px -12% 0px',
-};
+export const WORD_OBSERVER_OPTIONS: IntersectionObserverInit = { threshold: 0, rootMargin: '0px 0px -12% 0px' };

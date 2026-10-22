@@ -1,4 +1,4 @@
-import { GallerySlide, Project } from '@core/models/portfolio.interface';
+import { type GallerySlide, type Project } from '@core/models/portfolio.interface';
 
 export const PHONE_SLIDE: GallerySlide = {
   id: '1-stopwatch',
@@ -15,6 +15,15 @@ export const DESK_SLIDE: GallerySlide = {
   thumb: '/my-projects/sportdiary/ru/dashboard-thumb.avif',
   width: 1200,
   height: 620,
+  vector: false,
+};
+
+export const SQUARE_SLIDE: GallerySlide = {
+  id: 'square',
+  src: '/my-projects/sportdiary/ru/square.avif',
+  thumb: '/my-projects/sportdiary/ru/square-thumb.avif',
+  width: 800,
+  height: 800,
   vector: false,
 };
 

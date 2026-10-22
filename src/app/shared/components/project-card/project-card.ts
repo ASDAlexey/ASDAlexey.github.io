@@ -1,19 +1,13 @@
-import { ChangeDetectionStrategy, Component, ComponentRef, computed, inject, input, ViewContainerRef } from '@angular/core';
+import { Component, type ComponentRef, ViewContainerRef, computed, inject, input } from '@angular/core';
+
+import { type Project } from '@core/models/portfolio.interface';
+import { ProjectGalleryService } from '@core/services/project-gallery.service';
 
 import type { GalleryLightbox } from '@shared/components/gallery-lightbox/gallery-lightbox';
 import { toWebp } from '@shared/components/gallery-lightbox/gallery-lightbox.util';
 import { PointerTrack } from '@shared/directives/pointer-track/pointer-track';
 
-import { Project } from '@core/models/portfolio.interface';
-import { ProjectGalleryService } from '@core/services/project-gallery.service';
-
-@Component({
-  selector: 'app-project-card',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PointerTrack],
-  templateUrl: './project-card.html',
-  styleUrl: './project-card.scss',
-})
+@Component({ selector: 'app-project-card', imports: [PointerTrack], templateUrl: './project-card.html', styleUrl: './project-card.scss' })
 export class ProjectCard {
   readonly #gallery = inject(ProjectGalleryService);
   readonly #view = inject(ViewContainerRef);
@@ -38,7 +32,7 @@ export class ProjectCard {
   readonly portrait = computed(() => {
     const cover = this.cover();
 
-    return !!cover && cover.height > cover.width;
+    return cover !== undefined && cover.height > cover.width;
   });
 
   readonly toWebp = toWebp;

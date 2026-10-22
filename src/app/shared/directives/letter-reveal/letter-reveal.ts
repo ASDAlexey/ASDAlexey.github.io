@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
-import { LETTER_CLASS, LETTER_LEAD_S, LETTER_STEP_S, LETTER_WORD_CLASS } from './letter-reveal.constant';
 import { prefersReducedMotion } from '@shared/utils/motion';
+
+import { LETTER_CLASS, LETTER_LEAD_S, LETTER_STEP_S, LETTER_WORD_CLASS } from './letter-reveal.constant';
 
 /**
  * Assembles the host's text letter by letter — each character lifts out of a
@@ -19,12 +20,7 @@ import { prefersReducedMotion } from '@shared/utils/motion';
  * reflow or shimmer mid-animation. Runs once, never on the server, and is
  * skipped entirely under reduced-motion.
  */
-@Directive({
-  selector: '[appLetterReveal]',
-  host: {
-    class: 'letter-reveal',
-  },
-})
+@Directive({ selector: '[appLetterReveal]', host: { class: 'letter-reveal' } })
 export class LetterReveal {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #document = inject(DOCUMENT);
@@ -40,7 +36,7 @@ export class LetterReveal {
     }
 
     const el = this.#host.nativeElement;
-    const text = el.textContent?.trim();
+    const text = el.textContent.trim();
 
     if (!text) {
       return;
@@ -53,14 +49,14 @@ export class LetterReveal {
 
     el.setAttribute('aria-label', text);
 
-    // The tail letter is the one that finishes last, so its `animationend` is
-    // the whole run's end — that is where the element gets its text node back.
+    // The tail letter finishes last, so its `animationend` ends the run and gives the text node back.
+    // Restoring detaches the span, so the listener cannot fire twice and needs no `once`.
     const restore = (): void => {
       el.removeAttribute('aria-label');
       el.replaceChildren(text);
     };
 
-    last.addEventListener('animationend', restore, { once: true });
+    last.addEventListener('animationend', restore);
     this.#destroyRef.onDestroy(() => last.removeEventListener('animationend', restore));
   }
 
@@ -72,9 +68,8 @@ export class LetterReveal {
    * them, exactly as it would in the plain text node.
    */
   #split(el: HTMLElement, text: string): HTMLElement[] {
-    const words = text.split(/\s+/).filter(Boolean);
+    const words = text.split(/\s+/);
     const fragment = this.#document.createDocumentFragment();
-    const letters: HTMLElement[] = [];
 
     let beats = 0;
 
@@ -91,7 +86,6 @@ export class LetterReveal {
         charEl.style.animationDelay = `${(LETTER_LEAD_S + beats * LETTER_STEP_S).toFixed(3)}s`;
 
         wordEl.append(charEl);
-        letters.push(charEl);
         beats += 1;
       }
 
@@ -108,6 +102,6 @@ export class LetterReveal {
 
     el.replaceChildren(fragment);
 
-    return letters;
+    return [...el.querySelectorAll<HTMLElement>(`.${LETTER_CLASS}`)];
   }
 }

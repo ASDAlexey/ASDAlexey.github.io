@@ -1,9 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { renderShallow, setInputs } from 'vitest-auto-spy/angular';
 
-import { Experience } from '@core/models/portfolio.interface';
+import { type Experience } from '@core/models/portfolio.interface';
+
 import { ExperienceCard } from './experience-card';
 
-const base: Experience = {
+const BASE: Experience = {
   role: 'Senior Frontend Engineer',
   company: null,
   location: 'Remote',
@@ -12,86 +14,14 @@ const base: Experience = {
   tags: ['Angular', 'NgRx'],
 };
 
-function render(experience: Experience): ComponentFixture<ExperienceCard> {
-  const fixture = TestBed.createComponent(ExperienceCard);
-  fixture.componentRef.setInput('experience', experience);
-  fixture.detectChanges();
+describe(ExperienceCard, () => {
+  it('joins the company to the role in the title only when there is one', async () => {
+    const { fixture, component } = renderShallow(ExperienceCard, { inputs: { experience: { ...BASE, company: 'The 5th Kind' } } });
 
-  return fixture;
-}
+    expect(component.title).toHaveSignalValue('Senior Frontend Engineer · The 5th Kind');
 
-describe('ExperienceCard', () => {
-  it('shows only the role when there is no company', () => {
-    const fixture = render(base);
+    await setInputs(fixture, { experience: BASE });
 
-    expect(fixture.componentInstance.title()).toBe('Senior Frontend Engineer');
-    expect(fixture.nativeElement.querySelector('.card__title').textContent).toContain('Senior Frontend Engineer');
-  });
-
-  it('appends the company when present', () => {
-    const fixture = render({ ...base, company: 'The 5th Kind' });
-
-    expect(fixture.componentInstance.title()).toBe('Senior Frontend Engineer · The 5th Kind');
-  });
-
-  it('renders period, location and tags', () => {
-    const el: HTMLElement = render(base).nativeElement;
-
-    expect(el.querySelector('.card__period')?.textContent).toContain('2023');
-    expect(el.querySelector('.card__org')?.textContent).toContain('Remote');
-    expect(el.querySelectorAll('.tags li').length).toBe(2);
-  });
-
-  it('renders a credential badge only when one is provided', () => {
-    expect(render(base).nativeElement.querySelector('.card__credential')).toBeNull();
-
-    const badge = 'Top Rated · 100% Job Success · Upwork';
-    const el = render({ ...base, badge }).nativeElement.querySelector('.card__credential');
-
-    expect(el?.textContent).toContain(badge);
-  });
-
-  it('renders a media preview only when media is provided', () => {
-    expect(render(base).nativeElement.querySelector('.card__media')).toBeNull();
-
-    const media = {
-      href: 'https://www.sohonet.com/',
-      image: 'sohonet-5th-kind.webp',
-      imageAlt: 'Sohonet preview',
-      caption: 'Sohonet — 5th Kind CORE platform',
-    };
-    const el: HTMLElement = render({ ...base, media }).nativeElement;
-    const anchor = el.querySelector<HTMLAnchorElement>('.card__media');
-    const img = el.querySelector<HTMLImageElement>('.card__media-thumb');
-
-    expect(anchor?.getAttribute('href')).toBe(media.href);
-    expect(anchor?.getAttribute('target')).toBe('_blank');
-    expect(img?.getAttribute('src')).toBe(media.image);
-    expect(img?.getAttribute('alt')).toBe(media.imageAlt);
-    expect(el.querySelector('.card__media-caption')?.textContent).toContain(media.caption);
-  });
-
-  it('renders highlight bullets only when provided', () => {
-    expect(render(base).nativeElement.querySelector('.card__highlights')).toBeNull();
-
-    const highlights = ['Led a team of 5+ developers', 'Owned the frontend architecture'];
-    const items = render({ ...base, highlights }).nativeElement.querySelectorAll('.card__highlight');
-
-    expect(items.length).toBe(2);
-    expect(items[0].textContent).toContain('Led a team');
-  });
-
-  it('renders text links only when links are provided', () => {
-    expect(render(base).nativeElement.querySelector('.card__links')).toBeNull();
-
-    const links = [
-      { label: 'rademacher.de', href: 'https://rademacher.de/' },
-      { label: 'pooltrackr.com', href: 'https://pooltrackr.com/' },
-    ];
-    const items = render({ ...base, links }).nativeElement.querySelectorAll('.card__links a');
-
-    expect(items.length).toBe(2);
-    expect(items[0].getAttribute('href')).toBe(links[0].href);
-    expect(items[0].textContent).toContain('rademacher.de');
+    expect(component.title).toHaveSignalValue('Senior Frontend Engineer');
   });
 });

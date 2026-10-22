@@ -1,16 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
+import { type LocaleOption } from '@core/models/portfolio.interface';
 import { LocaleService } from '@core/services/locale.service';
-import { LocaleOption } from '@core/models/portfolio.interface';
 
 export const LANG_CHOICE_KEY = 'portfolio-lang';
 
-@Component({
-  selector: 'app-language-switcher',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './language-switcher.html',
-  styleUrl: './language-switcher.scss',
-})
+@Component({ selector: 'app-language-switcher', templateUrl: './language-switcher.html', styleUrl: './language-switcher.scss' })
 export class LanguageSwitcher {
   readonly #locale = inject(LocaleService);
 

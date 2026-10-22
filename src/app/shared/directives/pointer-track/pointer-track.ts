@@ -1,7 +1,8 @@
 import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
-import { POINTER_VARS } from './pointer-track.constant';
 import { prefersReducedMotion } from '@shared/utils/motion';
+
+import { POINTER_VARS } from './pointer-track.constant';
 
 /**
  * Publishes the pointer's position inside the host as CSS custom properties, so
@@ -19,12 +20,7 @@ import { prefersReducedMotion } from '@shared/utils/motion';
  * outright for visitors who prefer reduced motion — leaving the variables at
  * their CSS defaults, which every consumer styles as the resting state.
  */
-@Directive({
-  selector: '[appPointerTrack]',
-  host: {
-    class: 'pointer-track',
-  },
-})
+@Directive({ selector: '[appPointerTrack]', host: { class: 'pointer-track' } })
 export class PointerTrack {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #destroyRef = inject(DestroyRef);

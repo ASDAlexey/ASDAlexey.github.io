@@ -1,99 +1,98 @@
 import { DOCUMENT } from '@angular/common';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createMock, mockValueProp } from 'vitest-auto-spy';
+import { type ShallowRender, renderShallow, stable } from 'vitest-auto-spy/angular';
+import { advanceTimers, setupFakeTimers } from 'vitest-auto-spy/setup';
 
-import { KONAMI_LINE_MS, KONAMI_OUTPUT, KONAMI_SEQUENCE } from './konami.constant';
 import { Konami } from './konami';
+import { KONAMI_LINE_MS, KONAMI_OUTPUT } from './konami.constant';
 
-describe('Konami', () => {
-  let fixture: ComponentFixture<Konami>;
-  let document: Document;
+const KONAMI_KEYS = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'B', 'A'];
 
-  const create = (): void => {
-    fixture = TestBed.createComponent(Konami);
-    fixture.detectChanges();
-    TestBed.tick();
+describe(Konami, () => {
+  let render: ShallowRender<Konami>;
+  let component: Konami;
+
+  const reducedMotion = (reduced: boolean): void => {
+    mockValueProp(globalThis, 'matchMedia', () => createMock<MediaQueryList>({ matches: reduced }));
   };
 
   const press = (...keys: string[]): void => {
-    keys.forEach((key) => document.dispatchEvent(new KeyboardEvent('keydown', { key })));
+    const document = TestBed.inject(DOCUMENT);
+
+    for (const key of keys) {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    }
   };
 
-  const enterCode = (): void => press(...KONAMI_SEQUENCE);
+  setupFakeTimers();
 
-  /** Runs the printer to completion and repaints. */
-  const printAll = (): void => {
-    vi.advanceTimersByTime(KONAMI_LINE_MS * (KONAMI_OUTPUT.length + 1));
-    fixture.detectChanges();
-  };
-
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    document = TestBed.inject(DOCUMENT);
+  beforeEach(async () => {
+    reducedMotion(false);
+    render = renderShallow(Konami);
+    component = render.component;
+    await stable(render.fixture);
   });
 
-  afterEach(() => {
-    fixture.destroy();
-    vi.useRealTimers();
-    vi.unstubAllGlobals();
+  it('stays shut on a sequence with the last key wrong', () => {
+    press(...KONAMI_KEYS.slice(0, -1), 'x');
+
+    expect(component.open).toHaveSignalValue(false);
   });
 
-  it('stays shut until the full sequence lands, then types the output out', () => {
-    create();
+  it('types the output out one line per tick and then stops the printer', async () => {
+    press(...KONAMI_KEYS);
+    await advanceTimers(KONAMI_LINE_MS * 2);
 
-    // A wrong key resets the run — the buffer only ever holds the last N keys.
-    press('arrowup', 'arrowup', 'x');
-    expect(fixture.componentInstance.open()).toBe(false);
+    expect(component.lines).toHaveSignalValue(KONAMI_OUTPUT.slice(0, 2));
 
-    enterCode();
-    expect(fixture.componentInstance.open()).toBe(true);
-    expect(fixture.componentInstance.lines()).toEqual([]);
+    await advanceTimers(KONAMI_LINE_MS * (KONAMI_OUTPUT.length - 2));
 
-    vi.advanceTimersByTime(KONAMI_LINE_MS * 2);
-    expect(fixture.componentInstance.lines()).toEqual(KONAMI_OUTPUT.slice(0, 2));
-
-    printAll();
-    expect(fixture.componentInstance.lines()).toEqual([...KONAMI_OUTPUT]);
-    expect(fixture.nativeElement.querySelectorAll('.egg__line')).toHaveLength(KONAMI_OUTPUT.length);
-  });
-
-  it('closes on Escape and on the close button, and ignores the code while open', () => {
-    create();
-    enterCode();
-    printAll();
-
-    // Keys other than Escape do nothing while the terminal is up.
-    press('a');
-    expect(fixture.componentInstance.open()).toBe(true);
-
-    press('Escape');
-    fixture.detectChanges();
-    expect(fixture.componentInstance.open()).toBe(false);
-    expect(fixture.nativeElement.querySelector('.egg')).toBeNull();
-
-    // It can be summoned again, and dismissed with the button this time.
-    enterCode();
-    printAll();
-    fixture.nativeElement.querySelector('.egg__close').click();
-    expect(fixture.componentInstance.open()).toBe(false);
+    expect(component.lines).toHaveSignalValue(KONAMI_OUTPUT);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('prints everything at once under reduced motion', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }));
-    create();
-    enterCode();
+    reducedMotion(true);
+    press(...KONAMI_KEYS);
 
-    expect(fixture.componentInstance.lines()).toEqual([...KONAMI_OUTPUT]);
+    expect(component.lines).toHaveSignalValue(KONAMI_OUTPUT);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('stops listening and stops printing once destroyed', () => {
-    create();
-    enterCode();
-    fixture.destroy();
+  it('opens on the sequence typed after stray keys and then ignores every key but Escape', () => {
+    press('x', 'ArrowUp', ...KONAMI_KEYS, 'a');
 
-    expect(() => vi.advanceTimersByTime(KONAMI_LINE_MS * KONAMI_OUTPUT.length)).not.toThrow();
+    expect(component.open).toHaveSignalValue(true);
 
-    press(...KONAMI_SEQUENCE);
-    expect(fixture.componentInstance.open()).toBe(true);
+    press('Escape');
+
+    expect(component.open).toHaveSignalValue(false);
+  });
+
+  it('stops the printer when closed mid-output and can be summoned again', async () => {
+    press(...KONAMI_KEYS);
+    await advanceTimers(KONAMI_LINE_MS);
+    component.close();
+
+    expect(vi.getTimerCount()).toBe(0);
+
+    press(...KONAMI_KEYS);
+
+    expect(component.open).toHaveSignalValue(true);
+    expect(component.lines).toHaveSignalValue([]);
+  });
+
+  it('stops listening and printing once destroyed', async () => {
+    press(...KONAMI_KEYS);
+    await advanceTimers(KONAMI_LINE_MS);
+    render.fixture.destroy();
+
+    expect(vi.getTimerCount()).toBe(0);
+
+    press('Escape');
+
+    expect(component.open).toHaveSignalValue(true);
   });
 });

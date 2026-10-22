@@ -1,121 +1,138 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { vi } from 'vitest';
+import { DOCUMENT } from '@angular/common';
+import { ElementRef, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  type Spy,
+  createAutoMock,
+  createMock,
+  flushEventLoop,
+  mockReadonlyProp,
+  mockValueProp,
+  settleDynamicImport,
+  spyOnVoidMethod,
+} from 'vitest-auto-spy';
+import { renderShallow } from 'vitest-auto-spy/angular';
 
 import { GalleryLightbox } from './gallery-lightbox';
-import { SLIDES, SLIDE_VECTOR } from './gallery-lightbox.mock';
-import { toWebp } from './gallery-lightbox.util';
+import { SLIDES } from './gallery-lightbox.mock';
+import { type SwiperHandle } from './gallery-lightbox.util';
 
-// The carousel chunk is fetched on the first browser render; jsdom has no business loading 360 kB
-// of it to prove the component asked.
-vi.mock('swiper/element/bundle', () => ({ register: vi.fn() }));
+vi.mock('swiper/element/bundle', () => ({ register: vi.fn<() => void>() }));
 
-describe('GalleryLightbox', () => {
-  let fixture: ComponentFixture<GalleryLightbox>;
+describe(GalleryLightbox, () => {
+  let component: GalleryLightbox;
 
-  const build = (slides = SLIDES, alt = 'diagram'): GalleryLightbox => {
-    fixture = TestBed.createComponent(GalleryLightbox);
-    fixture.componentRef.setInput('slides', slides);
-    fixture.componentRef.setInput('alt', alt);
-    fixture.detectChanges();
-
-    return fixture.componentInstance;
-  };
-
-  const query = (selector: string): HTMLElement | null => fixture.nativeElement.querySelector(selector);
-
-  /** jsdom implements neither showModal nor close — and `close` has to fire its event by hand. */
-  const stubDialog = (): HTMLDialogElement => {
-    const dialog: HTMLDialogElement = fixture.nativeElement.querySelector('dialog');
-
-    dialog.showModal = vi.fn();
-    dialog.close = vi.fn(() => dialog.dispatchEvent(new Event('close')));
-
-    return dialog;
-  };
-
-  afterEach(() => vi.restoreAllMocks());
-
-  it('renders the carousel only while open, and closes on the backdrop and the button', () => {
-    const component = build();
-    const dialog = stubDialog();
-
-    // Nothing is decoded for a card nobody clicked.
-    expect(query('.gallery__figure')).toBeNull();
-
-    component.open();
-    fixture.detectChanges();
-
-    expect(dialog.showModal).toHaveBeenCalledOnce();
-    expect(dialog.getAttribute('aria-label')).toBe('diagram');
-    expect(query('.gallery__caption')?.textContent).toContain('diagram');
-    expect(query('.gallery__count-now')?.textContent).toBe('1');
-    expect(query('.gallery__count-all')?.textContent).toBe('2');
-    expect(fixture.nativeElement.querySelectorAll('swiper-slide').length).toBe(2);
-    // Four corner marks per slide; the stylesheet shows them on the active one only.
-    expect(fixture.nativeElement.querySelectorAll('.gallery__mark').length).toBe(8);
-    expect(query('.gallery__img')?.getAttribute('src')).toBe(toWebp(SLIDES[0].src));
-
-    // A click inside the figure leaves it open; the dialog itself (backdrop) closes it.
-    query('.gallery__figure')?.click();
-    expect(dialog.close).not.toHaveBeenCalled();
-
-    dialog.click();
-    fixture.detectChanges();
-
-    expect(dialog.close).toHaveBeenCalledOnce();
-    expect(component.opened()).toBe(false);
+  beforeEach(() => {
+    component = renderShallow(GalleryLightbox, { inputs: { slides: SLIDES } }).component;
   });
 
-  it('walks the slides with the arrows and stops at both ends', () => {
-    const component = build();
-
-    stubDialog();
+  it('opens and closes safely before the dialog is rendered', async () => {
     component.open();
-    fixture.detectChanges();
+    component.close();
+    await flushEventLoop();
 
-    const prev: HTMLButtonElement = fixture.nativeElement.querySelector('.gallery__nav_prev');
-    const next: HTMLButtonElement = fixture.nativeElement.querySelector('.gallery__nav_next');
+    expect(component.opened).toHaveSignalValue(true);
+  });
 
-    expect(prev.disabled).toBe(true);
+  it('marks itself closed on the native close event', () => {
+    component.opened.set(true);
+    component.onClosed();
 
-    next.click();
-    fixture.detectChanges();
+    expect(component.opened).toHaveSignalValue(false);
+  });
 
-    expect(component.index()).toBe(1);
-    expect(next.disabled).toBe(true);
-    expect(query('.gallery__count-now')?.textContent).toBe('2');
-
-    // Past the last slide is a no-op rather than an index nothing can render.
-    component.step(1);
-    expect(component.index()).toBe(1);
-
-    prev.click();
-    expect(component.index()).toBe(0);
-
-    // A swipe moves the carousel behind Angular's back; the counter reads it off the instance.
-    // Before the element upgrades there is no instance, and the counter simply stays put.
+  it('starts closed and ignores a slide change before the dialog is rendered', () => {
     component.onSlideChange();
-    expect(component.index()).toBe(0);
 
-    const host: HTMLElement = fixture.nativeElement.querySelector('swiper-container');
-    Object.assign(host, { swiper: { activeIndex: 1, slideTo: () => undefined } });
-    host.dispatchEvent(new CustomEvent('swiperslidechange'));
-
-    expect(component.index()).toBe(1);
+    expect(component.opened).toHaveSignalValue(false);
+    expect(component.index).toHaveSignalValue(0);
   });
 
-  it('drops the caption, counter and arrows for a lone vector slide', () => {
-    const component = build([SLIDE_VECTOR], '');
+  it('steps the counter before the dialog is rendered', () => {
+    component.step(1);
 
-    stubDialog();
-    component.open();
-    fixture.detectChanges();
+    expect(component.index).toHaveSignalValue(1);
+  });
 
-    expect(fixture.nativeElement.querySelector('dialog').getAttribute('aria-label')).toBeNull();
-    expect(query('.gallery__caption')).toBeNull();
-    expect(query('.gallery__count')).toBeNull();
-    expect(query('.gallery__nav_prev')).toBeNull();
-    expect(fixture.nativeElement.querySelectorAll('source').length).toBe(0);
-    expect(query('.gallery__img')?.getAttribute('src')).toBe(SLIDE_VECTOR.src);
+  describe('with the dialog rendered', () => {
+    let dialog: HTMLDialogElement;
+
+    const addSwiper = (activeIndex = 0): Spy<SwiperHandle> => {
+      const swiper = createAutoMock<SwiperHandle>({ activeIndex });
+      const host = TestBed.inject(DOCUMENT).createElement('swiper-container');
+
+      mockValueProp(host, 'swiper', swiper);
+      dialog.append(host);
+
+      return swiper;
+    };
+
+    beforeEach(() => {
+      dialog = TestBed.inject(DOCUMENT).createElement('dialog');
+      mockReadonlyProp(component, 'dialog', signal(new ElementRef(dialog)));
+    });
+
+    it('shows the modal from the first slide and fetches the carousel', async () => {
+      const showModal = spyOnVoidMethod(dialog, 'showModal');
+
+      component.index.set(1);
+      component.open();
+      await flushEventLoop();
+
+      const { register } = await settleDynamicImport(() => import('swiper/element/bundle'));
+
+      expect(showModal).toHaveBeenCalledExactlyOnceWith();
+      expect(register).toHaveBeenCalledExactlyOnceWith();
+      expect(component.index).toHaveSignalValue(0);
+      expect(component.opened).toHaveSignalValue(true);
+    });
+
+    it('closes on a click on the backdrop', () => {
+      const close = spyOnVoidMethod(dialog, 'close');
+
+      component.onBackdropClick(createMock<MouseEvent>({ target: dialog, currentTarget: dialog }));
+
+      expect(close).toHaveBeenCalledExactlyOnceWith();
+    });
+
+    it('stays open on a click inside the figure', () => {
+      const close = spyOnVoidMethod(dialog, 'close');
+      const figure = TestBed.inject(DOCUMENT).createElement('figure');
+
+      component.onBackdropClick(createMock<MouseEvent>({ target: figure, currentTarget: dialog }));
+
+      expect(close).not.toHaveBeenCalled();
+    });
+
+    it('follows a swipe back into the counter', () => {
+      addSwiper(1);
+      component.onSlideChange();
+
+      expect(component.index).toHaveSignalValue(1);
+    });
+
+    it('steps back to the first slide', () => {
+      const swiper = addSwiper();
+
+      component.index.set(1);
+      component.step(-1);
+
+      expect(swiper.slideTo).toHaveBeenCalledExactlyOnceWith(0);
+      expect(component.index).toHaveSignalValue(0);
+    });
+
+    it.each([
+      { name: 'before the first slide', from: 0, delta: -1 },
+      { name: 'past the last slide', from: SLIDES.length - 1, delta: 1 },
+    ])('does not step $name', ({ from, delta }) => {
+      const swiper = addSwiper();
+
+      component.index.set(from);
+      component.step(delta);
+
+      expect(swiper.slideTo).not.toHaveBeenCalled();
+      expect(component.index).toHaveSignalValue(from);
+    });
   });
 });

@@ -1,96 +1,97 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mockValueProp, narrow } from 'vitest-auto-spy';
+import { createDirectiveHost, queryElement, stable } from 'vitest-auto-spy/angular';
 
-import { LETTER_CLASS, LETTER_LEAD_S, LETTER_STEP_S, LETTER_WORD_CLASS } from './letter-reveal.constant';
 import { LetterReveal } from './letter-reveal';
+import { LETTER_CLASS, LETTER_LEAD_S, LETTER_STEP_S, LETTER_WORD_CLASS } from './letter-reveal.constant';
 
 const TEXT = 'Alexey Popov';
 
-@Component({
-  selector: 'app-letter-host',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LetterReveal],
-  template: `<h1 appLetterReveal class="target">{{ text }}</h1>`,
-})
-class LetterHost {
-  text = TEXT;
-}
+const Host = createDirectiveHost({
+  template: '<h1 appLetterReveal class="target">{{ text }}</h1>',
+  scope: [LetterReveal],
+  props: { text: TEXT },
+});
 
-describe('LetterReveal', () => {
-  let fixture: ComponentFixture<LetterHost>;
+// The space costs a beat of its own, so the second word starts one step later than its index says.
+const BEATS = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11];
+
+describe(LetterReveal, () => {
+  let fixture: ComponentFixture<{ text: string }>;
   let target: HTMLElement;
 
-  const create = (text = TEXT): void => {
-    fixture = TestBed.createComponent(LetterHost);
+  const render = async (text = TEXT): Promise<void> => {
+    fixture = TestBed.createComponent(Host);
     fixture.componentInstance.text = text;
-    fixture.detectChanges();
-    TestBed.tick();
+    await stable(fixture);
 
-    target = fixture.nativeElement.querySelector('.target');
+    target = queryElement(fixture, '.target');
   };
 
-  const chars = (): HTMLElement[] => [...target.querySelectorAll<HTMLElement>(`.${LETTER_CLASS}`)];
+  const letters = (): HTMLElement[] => [...target.querySelectorAll<HTMLElement>(`.${LETTER_CLASS}`)];
 
-  const delayOf = (char: HTMLElement): number => parseFloat(char.style.animationDelay);
+  const landLastLetter = (): void => {
+    narrow.defined(letters().at(-1)).dispatchEvent(new Event('animationend'));
+  };
 
   beforeEach(() => {
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    TestBed.configureTestingModule({ imports: [Host] });
+    mockValueProp(globalThis, 'matchMedia', (): Pick<MediaQueryList, 'matches'> => ({ matches: false }));
   });
 
   afterEach(() => {
     fixture.destroy();
-    vi.unstubAllGlobals();
   });
 
-  it('splits into delayed letters inside unbreakable words, then restores the text', () => {
-    create();
+  it('spells the text out in letters grouped into unbreakable words, dropping the whitespace around and between them', async () => {
+    await render(' Alexey \n\t Popov ');
 
-    const letters = chars();
-    const words = target.querySelectorAll(`.${LETTER_WORD_CLASS}`);
-
-    expect(words).toHaveLength(2);
-    expect(letters).toHaveLength(TEXT.replace(' ', '').length);
+    expect([...target.querySelectorAll(`.${LETTER_WORD_CLASS}`)].map((word) => word.textContent)).toStrictEqual(['Alexey', 'Popov']);
+    expect(letters().map((letter) => letter.textContent)).toStrictEqual(['A', 'l', 'e', 'x', 'e', 'y', 'P', 'o', 'p', 'o', 'v']);
     expect(target.textContent).toBe(TEXT);
+    expect(target.getAttribute('aria-label')).toBe('Alexey \n\t Popov');
+  });
 
-    // The name stays readable as one label while it is spelled out in spans.
-    expect(target.getAttribute('aria-label')).toBe(TEXT);
+  it('delays each letter by one step per beat after the lead', async () => {
+    await render();
 
-    // The wave crosses the space at the pace it crosses the letters, so the
-    // first letter of the second word sits one extra beat behind the sixth.
-    expect(delayOf(letters[0])).toBeCloseTo(LETTER_LEAD_S, 3);
-    expect(delayOf(letters[1])).toBeCloseTo(LETTER_LEAD_S + LETTER_STEP_S, 3);
-    expect(delayOf(letters[6])).toBeCloseTo(LETTER_LEAD_S + 7 * LETTER_STEP_S, 3);
+    expect(letters().map((letter) => letter.style.animationDelay)).toStrictEqual(
+      BEATS.map((beat) => `${(LETTER_LEAD_S + beat * LETTER_STEP_S).toFixed(3)}s`),
+    );
+  });
 
-    // The tail letter finishes last, so its end is the whole run's end.
-    letters.at(-1)?.dispatchEvent(new Event('animationend'));
+  it('gives the host its plain text node back once the last letter lands', async () => {
+    await render();
+    landLastLetter();
 
-    expect(target.querySelector(`.${LETTER_CLASS}`)).toBeNull();
+    expect(target.childNodes).toHaveLength(1);
+    expect(target.textContent).toBe(TEXT);
     expect(target.hasAttribute('aria-label')).toBe(false);
-    expect(target.textContent).toBe(TEXT);
   });
 
-  it('leaves the text alone under reduced motion, and for an empty host', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true }));
-    create();
-
-    expect(chars()).toHaveLength(0);
-    expect(target.textContent).toBe(TEXT);
-
+  it('stops waiting for the last letter once destroyed', async () => {
+    await render();
+    const spelled = letters().length;
     fixture.destroy();
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    create('   ');
+    landLastLetter();
 
-    expect(chars()).toHaveLength(0);
+    expect(letters()).toHaveLength(spelled);
+    expect(target.getAttribute('aria-label')).toBe(TEXT);
   });
 
-  it('stops listening when destroyed mid-run', () => {
-    create();
+  it('leaves the text alone under reduced motion', async () => {
+    mockValueProp(globalThis, 'matchMedia', (): Pick<MediaQueryList, 'matches'> => ({ matches: true }));
+    await render();
 
-    const last = chars().at(-1);
+    expect(letters()).toHaveLength(0);
+    expect(target.hasAttribute('aria-label')).toBe(false);
+  });
 
-    fixture.destroy();
+  it('leaves a blank host alone', async () => {
+    await render('   ');
 
-    expect(() => last?.dispatchEvent(new Event('animationend'))).not.toThrow();
-    expect(target.querySelectorAll(`.${LETTER_CLASS}`).length).toBeGreaterThan(0);
+    expect(letters()).toHaveLength(0);
+    expect(target.hasAttribute('aria-label')).toBe(false);
   });
 });

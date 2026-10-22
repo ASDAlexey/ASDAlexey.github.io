@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+
+import { prefersReducedMotion, supportsHover } from '@shared/utils/motion';
 
 import { CURSOR_EASE, CURSOR_INDICES, CURSOR_ON_CLASS, CURSOR_REST_PX } from './cursor.constant';
-import { prefersReducedMotion, supportsHover } from '@shared/utils/motion';
 
 /**
  * A comet trail that follows the pointer across the whole page.
@@ -25,27 +26,17 @@ import { prefersReducedMotion, supportsHover } from '@shared/utils/motion';
  * signal — this application is zoneless, and sixty change-detection passes a second to move seven
  * dots would be sixty too many.
  */
-@Component({
-  selector: 'app-cursor',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './cursor.html',
-  styleUrl: './cursor.scss',
-})
+@Component({ selector: 'app-cursor', templateUrl: './cursor.html', styleUrl: './cursor.scss' })
 export class Cursor {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #document = inject(DOCUMENT);
   readonly #destroyRef = inject(DestroyRef);
 
-  /** Where the pointer was when it last reported in — the whole chain's target. */
-  readonly #pointer = { x: 0, y: 0 };
-
-  readonly #points = CURSOR_INDICES.map(() => ({ x: 0, y: 0 }));
-
   readonly indices = CURSOR_INDICES;
 
-  #dots: readonly HTMLElement[] = [];
+  /** The pointer followed by one point per circle, each chasing the one before; empty while asleep. */
+  #chain: { x: number; y: number }[] = [];
   #frame: number | null = null;
-  #awake = false;
 
   constructor() {
     afterNextRender(() => this.#bind());
@@ -56,10 +47,9 @@ export class Cursor {
       return;
     }
 
-    this.#dots = [...this.#host.nativeElement.querySelectorAll<HTMLElement>('.cursor__dot')];
-
+    const dots = [...this.#host.nativeElement.querySelectorAll<HTMLElement>('.cursor__dot')];
     const root = this.#document.documentElement;
-    const move = (event: PointerEvent): void => this.#onMove(event);
+    const move = (event: PointerEvent): void => this.#onMove(event, dots);
     const leave = (): void => this.#onLeave();
 
     root.addEventListener('pointermove', move, { passive: true });
@@ -73,42 +63,43 @@ export class Cursor {
   }
 
   /**
-   * The first move is a teleport, not a journey: the chain is parked at the origin until then, and
-   * easing it across from the corner would draw a stroke the visitor never made.
+   * The first move is a teleport, not a journey: the chain does not exist until then, and easing it
+   * in from anywhere would draw a stroke the visitor never made.
    */
-  #onMove(event: PointerEvent): void {
-    this.#pointer.x = event.clientX;
-    this.#pointer.y = event.clientY;
+  #onMove(event: PointerEvent, dots: readonly HTMLElement[]): void {
+    const pointer = { x: event.clientX, y: event.clientY };
 
-    if (!this.#awake) {
-      this.#awake = true;
-      this.#points.forEach((point) => Object.assign(point, this.#pointer));
+    if (this.#chain.length) {
+      this.#chain[0] = pointer;
+    } else {
+      this.#chain = [pointer, ...CURSOR_INDICES.map(() => ({ ...pointer }))];
       this.#host.nativeElement.classList.add(CURSOR_ON_CLASS);
     }
 
-    this.#schedule();
+    this.#schedule(dots);
   }
 
   /** Pointer off the window — the trail goes with it rather than hanging in the last corner. */
   #onLeave(): void {
-    this.#awake = false;
+    this.#chain = [];
     this.#cancel();
     this.#host.nativeElement.classList.remove(CURSOR_ON_CLASS);
   }
 
-  #schedule(): void {
+  #schedule(dots: readonly HTMLElement[]): void {
     if (this.#frame === null) {
-      this.#frame = requestAnimationFrame(() => this.#step());
+      this.#frame = requestAnimationFrame(() => this.#step(dots));
     }
   }
 
-  #step(): void {
+  #step(dots: readonly HTMLElement[]): void {
     this.#frame = null;
 
-    let target = this.#pointer;
     let moving = false;
 
-    this.#points.forEach((point, index) => {
+    dots.forEach((dot, index) => {
+      const target = this.#chain[index];
+      const point = this.#chain[index + 1];
       const dx = target.x - point.x;
       const dy = target.y - point.y;
 
@@ -119,12 +110,11 @@ export class Cursor {
         moving = true;
       }
 
-      this.#dots[index].style.setProperty('translate', `${point.x.toFixed(1)}px ${point.y.toFixed(1)}px`);
-      target = point;
+      dot.style.setProperty('translate', `${point.x.toFixed(1)}px ${point.y.toFixed(1)}px`);
     });
 
     if (moving) {
-      this.#schedule();
+      this.#schedule(dots);
     }
   }
 

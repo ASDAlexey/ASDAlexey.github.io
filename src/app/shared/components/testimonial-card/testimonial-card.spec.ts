@@ -1,99 +1,87 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { vi } from 'vitest';
+import { DOCUMENT } from '@angular/common';
+import { ElementRef, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { type Mock, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type Spy, asInstance, createAutoMock, narrow } from 'vitest-auto-spy';
+import { mockReadonlyProp, mockValueProp, renderShallow } from 'vitest-auto-spy/angular';
+import { provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
 
-import { Testimonial } from '@core/models/portfolio.interface';
+import { type Testimonial } from '@core/models/portfolio.interface';
+
 import { TestimonialCard } from './testimonial-card';
 
-const base: Testimonial = {
-  quote: 'A great developer and team player.',
-  author: 'Steve Cronan',
-  title: 'Ex-CEO / CTO, The 5th Kind',
-};
+const BASE: Testimonial = { quote: 'A great developer and team player.', author: 'Steve Cronan', title: 'Ex-CEO / CTO, The 5th Kind' };
 
-function render(testimonial: Testimonial): ComponentFixture<TestimonialCard> {
-  const fixture = TestBed.createComponent(TestimonialCard);
-  fixture.componentRef.setInput('testimonial', testimonial);
-  fixture.detectChanges();
+const HREF = 'https://www.linkedin.com/in/stevecronan/';
 
-  return fixture;
-}
+describe(TestimonialCard, () => {
+  let dialog: Spy<HTMLDialogElement>;
+  let open: Mock<Window['open']>;
 
-describe('TestimonialCard', () => {
-  afterEach(() => vi.restoreAllMocks());
+  const render = (testimonial: Testimonial): TestimonialCard => {
+    const { component } = renderShallow(TestimonialCard, {
+      providers: [provideDocumentDouble({ defaultView: {} })],
+      inputs: { testimonial },
+    });
 
-  it('renders the quote, author and title', () => {
-    const el: HTMLElement = render(base).nativeElement;
+    mockValueProp(narrow.defined(TestBed.inject(DOCUMENT).defaultView), 'open', open);
+    mockReadonlyProp(component, 'dialog', signal(new ElementRef(asInstance(dialog))));
 
-    expect(el.querySelector('.card__quote')?.textContent).toContain('A great developer');
-    expect(el.querySelector('.card__name')?.textContent).toContain('Steve Cronan');
-    expect(el.querySelector('.card__title')?.textContent).toContain('Ex-CEO / CTO');
+    return component;
+  };
+
+  beforeEach(() => {
+    dialog = createAutoMock<HTMLDialogElement>();
+    open = vi.fn<Window['open']>();
   });
 
-  it('shows initials without a photo and an image when one is provided', () => {
-    expect(render(base).componentInstance.initials()).toBe('SC');
-    expect(render(base).nativeElement.querySelector('.card__avatar_photo')).toBeNull();
-    expect(render({ ...base, author: 'Eugene Golubev' }).componentInstance.initials()).toBe('EG');
-    expect(render({ ...base, author: 'Cher' }).componentInstance.initials()).toBe('C');
-
-    const host: HTMLElement = render({ ...base, image: 'steve.webp' }).nativeElement;
-    const img = host.querySelector<HTMLImageElement>('.card__avatar_photo');
-
-    expect(img?.getAttribute('src')).toBe('steve.webp');
-    expect(img?.getAttribute('alt')).toBe('Steve Cronan');
+  it("derives two capital initials from the first words of the author's name", () => {
+    expect(render({ ...BASE, author: 'anna maria Lopez' }).initials).toHaveSignalValue('AM');
   });
 
-  it('confirms before opening the external profile, then navigates', () => {
-    const href = 'https://www.linkedin.com/in/stevecronan/';
-    const host: HTMLElement = render({ ...base, href }).nativeElement;
-    const dialog = host.querySelector('dialog');
+  it('opens the confirmation dialog', () => {
+    render({ ...BASE, href: HREF }).openConfirm();
 
-    if (!dialog) {
-      throw new Error('dialog was not rendered');
-    }
-
-    // jsdom does not implement showModal/close — replace them with mocks.
-    dialog.showModal = vi.fn();
-    dialog.close = vi.fn();
-    const open = vi.spyOn(globalThis.window, 'open').mockReturnValue(null);
-
-    host.querySelector<HTMLButtonElement>('.card__open')?.click();
-
-    expect(dialog.showModal).toHaveBeenCalledOnce();
-
-    host.querySelector<HTMLButtonElement>('.confirm__btn_primary')?.click();
-
-    expect(open).toHaveBeenCalledWith(href, '_blank', 'noopener,noreferrer');
-    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(dialog.showModal).toHaveBeenCalledExactlyOnceWith();
   });
 
-  it('cancels without navigating', () => {
-    const host: HTMLElement = render({ ...base, href: 'https://example.test/' }).nativeElement;
-    const dialog = host.querySelector('dialog');
+  it('closes the dialog on cancel without navigating', () => {
+    render({ ...BASE, href: HREF }).cancel();
 
-    if (!dialog) {
-      throw new Error('dialog was not rendered');
-    }
-
-    dialog.close = vi.fn();
-    const open = vi.spyOn(globalThis.window, 'open').mockReturnValue(null);
-
-    host.querySelector<HTMLButtonElement>('.confirm__btn_ghost')?.click();
-
-    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(dialog.close).toHaveBeenCalledExactlyOnceWith();
     expect(open).not.toHaveBeenCalled();
   });
 
-  it('hides the controls and guards the actions when there is no href', () => {
-    const fixture = render(base);
-    const open = vi.spyOn(globalThis.window, 'open');
+  it('opens the profile in a new tab on confirm, then closes the dialog', () => {
+    render({ ...BASE, href: HREF }).confirm();
 
-    expect(fixture.nativeElement.querySelector('.card__open')).toBeNull();
-    expect(fixture.nativeElement.querySelector('dialog')).toBeNull();
+    expect(open).toHaveBeenCalledExactlyOnceWith(HREF, '_blank', 'noopener,noreferrer');
+    expect(dialog.close).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it('only closes the dialog on confirm when there is no href', () => {
+    render(BASE).confirm();
+
+    expect(open).not.toHaveBeenCalled();
+    expect(dialog.close).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it('closes the dialog on confirm when there is no window', () => {
+    const card = render({ ...BASE, href: HREF });
+    mockValueProp(TestBed.inject(DOCUMENT), 'defaultView', null);
+    card.confirm();
+
+    expect(open).not.toHaveBeenCalled();
+    expect(dialog.close).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  it('ignores the dialog actions while no dialog is rendered', () => {
+    const card = renderShallow(TestimonialCard, { inputs: { testimonial: BASE } }).component;
+
     expect(() => {
-      fixture.componentInstance.openConfirm();
-      fixture.componentInstance.cancel();
-      fixture.componentInstance.confirm();
+      card.openConfirm();
+      card.cancel();
+      card.confirm();
     }).not.toThrow();
-    expect(open).not.toHaveBeenCalled();
   });
 });

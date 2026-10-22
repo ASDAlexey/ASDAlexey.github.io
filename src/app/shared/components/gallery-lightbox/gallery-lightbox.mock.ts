@@ -1,4 +1,4 @@
-import { GallerySlide } from '@core/models/portfolio.interface';
+import { type GallerySlide } from '@core/models/portfolio.interface';
 
 export const SLIDE_ONE: GallerySlide = {
   id: '1',

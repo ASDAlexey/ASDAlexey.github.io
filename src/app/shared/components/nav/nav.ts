@@ -1,17 +1,12 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, signal } from '@angular/core';
+
+import { PROFILE } from '@shared/data/portfolio.data';
 
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { NAV_SECTIONS, NAV_SECTION_IDS, NAV_SPY_OPTIONS } from './nav.constant';
-import { PROFILE } from '@shared/data/portfolio.data';
 
-@Component({
-  selector: 'app-nav',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LanguageSwitcher],
-  templateUrl: './nav.html',
-  styleUrl: './nav.scss',
-})
+@Component({ selector: 'app-nav', imports: [LanguageSwitcher], templateUrl: './nav.html', styleUrl: './nav.scss' })
 export class Nav {
   readonly #document = inject(DOCUMENT);
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -40,6 +35,10 @@ export class Nav {
 
   closeMenu(): void {
     this.#sheet()?.close();
+  }
+
+  onSheetClose(): void {
+    this.menuOpen.set(false);
   }
 
   /** A tap on the sheet's own padding, or on the backdrop, closes it — the links do not. */
