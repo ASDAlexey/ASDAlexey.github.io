@@ -1,14 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  computed,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 
 import { CURVE_TENSION, MIN_PATH_HEIGHT, PATH_LEFT, PATH_RIGHT, PATH_WIDTH, STOP_FLARE_SPAN } from './career-path.constant';
 
@@ -27,12 +17,7 @@ import { CURVE_TENSION, MIN_PATH_HEIGHT, PATH_LEFT, PATH_RIGHT, PATH_WIDTH, STOP
  * per frame. Browsers without scroll-driven animations get the finished line and
  * no dot (see the stylesheet), which is the same thing reduced-motion gets.
  */
-@Component({
-  selector: 'app-career-path',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './career-path.html',
-  styleUrl: './career-path.scss',
-})
+@Component({ selector: 'app-career-path', templateUrl: './career-path.html', styleUrl: './career-path.scss' })
 export class CareerPath {
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly #destroyRef = inject(DestroyRef);
@@ -58,7 +43,7 @@ export class CareerPath {
     const height = this.#height();
     const count = this.count();
 
-    if (height < MIN_PATH_HEIGHT || count < 1) {
+    if (height < MIN_PATH_HEIGHT) {
       return [];
     }
 

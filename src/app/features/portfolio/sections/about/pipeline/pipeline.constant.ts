@@ -1,4 +1,4 @@
-import { PipelineStage } from './pipeline.type';
+import { type PipelineStage } from './pipeline.type';
 
 /**
  * The stages of the GitLab pipelines described in the copy above, in order.

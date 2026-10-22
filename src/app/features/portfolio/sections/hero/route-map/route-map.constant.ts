@@ -1,14 +1,13 @@
-import { RouteLeg } from './route-map.type';
+import { type RouteLeg } from './route-map.type';
 
 /** SVG user-space size the legs' coordinates are authored against. */
 export const ROUTE_MAP_VIEWBOX = '0 0 460 196';
 
 /** Where every route starts: the home base the hub marker pulses on. */
-export const ROUTE_HUB = {
-  x: 225,
-  y: 128,
-  label: $localize`:@@hero.map.hub:Taganrog`,
-} as const;
+export const ROUTE_HUB = { x: 225, y: 128, label: $localize`:@@hero.map.hub:Taganrog` } as const;
+
+/** How far below the hub marker its caption sits, in SVG user units. */
+export const HUB_LABEL_OFFSET = 18;
 
 /**
  * Countries the work has gone to, laid out roughly by real bearing from the hub
@@ -36,16 +35,7 @@ export const ROUTE_LEGS: readonly RouteLeg[] = [
     label: $localize`:@@hero.map.us:USA`,
     primary: false,
     delay: '0s',
-    cities: [
-      {
-        x: 26,
-        y: 92,
-        labelX: 4,
-        labelY: 106,
-        anchor: 'start',
-        label: $localize`:@@hero.map.us.la:Los Angeles`,
-      },
-    ],
+    cities: [{ x: 26, y: 92, labelX: 4, labelY: 106, anchor: 'start', label: $localize`:@@hero.map.us.la:Los Angeles` }],
   },
   {
     id: 'de',
@@ -101,15 +91,6 @@ export const ROUTE_LEGS: readonly RouteLeg[] = [
     label: $localize`:@@hero.map.au:Australia`,
     primary: true,
     delay: '-4.4s',
-    cities: [
-      {
-        x: 386,
-        y: 180,
-        labelX: 396,
-        labelY: 188,
-        anchor: 'start',
-        label: $localize`:@@hero.map.au.syd:Sydney`,
-      },
-    ],
+    cities: [{ x: 386, y: 180, labelX: 396, labelY: 188, anchor: 'start', label: $localize`:@@hero.map.au.syd:Sydney` }],
   },
 ];

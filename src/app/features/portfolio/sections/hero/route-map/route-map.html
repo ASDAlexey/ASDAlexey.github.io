@@ -34,10 +34,10 @@
     <text class="map__label map__label_country" [attr.text-anchor]="leg.anchor" [attr.x]="leg.labelX" [attr.y]="leg.labelY">
       {{ leg.label }}
     </text>
-    <circle class="map__runner" r="2.4" [style.animation-delay]="leg.delay" [style.offset-path]="offsetPath(leg.d)" />
+    <circle class="map__runner" r="2.4" [style.animation-delay]="leg.delay" [style.offset-path]="leg.offsetPath" />
   }
 
   <circle class="map__pulse" r="5" [attr.cx]="hub.x" [attr.cy]="hub.y" />
   <circle class="map__hub" r="3.8" [attr.cx]="hub.x" [attr.cy]="hub.y" />
-  <text class="map__label map__label_hub" text-anchor="middle" [attr.x]="hub.x" [attr.y]="hub.y + 18">{{ hub.label }}</text>
+  <text class="map__label map__label_hub" text-anchor="middle" [attr.x]="hub.x" [attr.y]="hubLabelY">{{ hub.label }}</text>
 </svg>

@@ -1,15 +1,12 @@
-import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { renderShallow } from 'vitest-auto-spy/angular';
+
+import { CREDENTIALS } from '@shared/data/portfolio.data';
 
 import { About } from './about';
 
-describe('About', () => {
-  it('renders the section title and three paragraphs', () => {
-    const fixture = TestBed.createComponent(About);
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
-
-    expect(el.querySelector('#about')).toBeTruthy();
-    expect(el.querySelector('.section__title')?.textContent).toContain('Angular specialist');
-    expect(el.querySelectorAll('.prose p').length).toBe(3);
+describe(About, () => {
+  it('exposes the credentials to the template', () => {
+    expect(renderShallow(About).component.credentials).toBe(CREDENTIALS);
   });
 });

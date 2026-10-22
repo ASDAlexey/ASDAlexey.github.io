@@ -1,6 +1,6 @@
 <section class="section" id="recommendations">
   <div class="container">
-    <p class="section__eyebrow" [appScrollReveal]="'left'">
+    <p appScrollReveal="left" class="section__eyebrow">
       <span class="section__num">04</span>&nbsp;—&nbsp;<span i18n="@@nav.recommendations">Recommendations</span>
     </p>
     <h2 appScrollReveal class="section__title" i18n="@@recommendations.title">What the people I worked with say</h2>
@@ -11,7 +11,7 @@
       }
     </div>
 
-    <a class="more" rel="noreferrer" target="_blank" [appScrollReveal]="'scale'" [href]="recommendationsUrl">
+    <a appScrollReveal="scale" class="more" rel="noreferrer" target="_blank" [href]="recommendationsUrl">
       <app-icon name="linkedin" [size]="18" />
       <span i18n="@@recommendations.more">See all recommendations on LinkedIn</span>
       <span aria-hidden="true" class="more__arrow">↗</span>

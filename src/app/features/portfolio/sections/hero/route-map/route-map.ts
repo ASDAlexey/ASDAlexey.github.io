@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { ROUTE_HUB, ROUTE_LEGS, ROUTE_MAP_VIEWBOX } from './route-map.constant';
+import { HUB_LABEL_OFFSET, ROUTE_HUB, ROUTE_LEGS, ROUTE_MAP_VIEWBOX } from './route-map.constant';
 
 /**
  * Decorative "remote-first" map: a pulsing home marker with arcs reaching the
@@ -11,19 +11,12 @@ import { ROUTE_HUB, ROUTE_LEGS, ROUTE_MAP_VIEWBOX } from './route-map.constant';
  * JavaScript and nothing to tear down. Hidden from assistive tech: the same
  * facts are already stated in the hero's location line next to it.
  */
-@Component({
-  selector: 'app-route-map',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './route-map.html',
-  styleUrl: './route-map.scss',
-})
+@Component({ selector: 'app-route-map', templateUrl: './route-map.html', styleUrl: './route-map.scss' })
 export class RouteMap {
   readonly viewBox = ROUTE_MAP_VIEWBOX;
   readonly hub = ROUTE_HUB;
-  readonly legs = ROUTE_LEGS;
+  readonly hubLabelY = ROUTE_HUB.y + HUB_LABEL_OFFSET;
 
-  /** `offset-path` value for a leg — the arc's own geometry, handed to CSS. */
-  offsetPath(d: string): string {
-    return `path('${d}')`;
-  }
+  /** Each leg carries its `offset-path` value — the arc's own geometry, handed to CSS. */
+  readonly legs = ROUTE_LEGS.map((leg) => ({ ...leg, offsetPath: `path('${leg.d}')` }));
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 import { PIPELINE_STAGES } from './pipeline.constant';
 
@@ -14,12 +14,7 @@ import { PIPELINE_STAGES } from './pipeline.constant';
  * Decorative and hidden from assistive tech: the stage names carry no
  * information the surrounding paragraph does not already state.
  */
-@Component({
-  selector: 'app-pipeline',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './pipeline.html',
-  styleUrl: './pipeline.scss',
-})
+@Component({ selector: 'app-pipeline', templateUrl: './pipeline.html', styleUrl: './pipeline.scss' })
 export class Pipeline {
   readonly stages = PIPELINE_STAGES;
 }

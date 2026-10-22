@@ -1,23 +1,7 @@
 @use 'styles/section' as s;
 @use 'styles/typography' as t;
 
-.section {
-  @include s.section;
-  @include s.section-divider;
-  @include s.section-alt;
-}
-
-.section__eyebrow {
-  @include s.section-eyebrow;
-}
-
-.section__num {
-  color: var(--accent-light);
-}
-
-.section__title {
-  @include s.section-title;
-}
+@include s.alt-section-header;
 
 .card-grid {
   display: grid;

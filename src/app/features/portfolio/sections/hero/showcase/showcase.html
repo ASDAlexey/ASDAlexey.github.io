@@ -1,14 +1,12 @@
 <!-- Decorative IDE "command center" mock — reinforces the copy above; hidden from AT.
      The content is illustrative source code, not user-facing copy, so it is not localised. -->
-<!-- eslint-disable @angular-eslint/template/i18n -->
-
 <div aria-hidden="true" class="showcase" (pointerleave)="onPointerLeave()" (pointermove)="onPointerMove($event)">
   <div class="showcase__stage" [style.transform]="stageTransform()">
     @for (chip of chips; track chip.label) {
-      <span class="chip chip--{{ chip.tone }} chip--{{ chip.pos }}"> <span class="chip__dot"></span>{{ chip.label }} </span>
+      <span [class]="'chip ' + chip.modifiers"> <span class="chip__dot"></span>{{ chip.label }} </span>
     }
 
-    @if (!touched() && active() !== 'spec') {
+    @if (cueVisible()) {
       <span class="cue">
         <svg
           class="cue__hand"
@@ -34,14 +32,14 @@
       <div class="panel__bar">
         <span class="panel__lights"><i></i><i></i><i></i></span>
         <span class="tabs">
-          @for (file of files; track file.key) {
+          @for (tab of tabs(); track tab.key) {
             <span
               class="tabs__tab"
-              [class.tabs__tab--hint]="!touched() && active() !== file.key"
-              [class.tabs__tab--lead]="!touched() && file.key === 'spec' && active() !== 'spec'"
-              [class.tabs__tab--on]="active() === file.key"
-              (click)="select(file.key)"
-              >{{ file.name }}</span
+              [class.tabs__tab--hint]="tab.hint"
+              [class.tabs__tab--lead]="tab.lead"
+              [class.tabs__tab--on]="tab.on"
+              (click)="select(tab.key)"
+              >{{ tab.name }}</span
             >
           }
         </span>

@@ -1,11 +1,8 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "compilerOptions": {
-    "outDir": "./out-tsc/spec",
-    "types": ["vitest/globals", "@angular/localize", "node"]
-  },
+  "compilerOptions": { "outDir": "./out-tsc/spec", "types": ["vitest/globals", "@angular/localize", "node"] },
   "extends": "./tsconfig.json",
-  "files": ["src/test-providers.ts"],
+  "files": ["src/test-providers.ts", "src/test-setup.ts"],
   "include": ["src/**/*.d.ts", "src/**/*.mock.ts", "src/**/*.spec.ts"]
 }

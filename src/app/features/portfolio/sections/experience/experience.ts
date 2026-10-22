@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { ExperienceCard } from '@shared/components/experience-card/experience-card';
+import { EXPERIENCES } from '@shared/data/portfolio.data';
+import { ScrollReveal } from '@shared/directives/scroll-reveal/scroll-reveal';
 
 import { CareerPath } from './career-path/career-path';
-import { EXPERIENCES } from '@shared/data/portfolio.data';
-import { ExperienceCard } from '@shared/components/experience-card/experience-card';
-import { ScrollReveal } from '@shared/directives/scroll-reveal/scroll-reveal';
 
 @Component({
   selector: 'app-experience',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ExperienceCard, ScrollReveal, CareerPath],
   templateUrl: './experience.html',
   styleUrl: './experience.scss',

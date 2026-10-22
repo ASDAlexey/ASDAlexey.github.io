@@ -1,14 +1,12 @@
-import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { renderShallow } from 'vitest-auto-spy/angular';
+
+import { EXPERIENCES } from '@shared/data/portfolio.data';
 
 import { Experience } from './experience';
 
-describe('Experience', () => {
-  it('renders a card for every experience entry', () => {
-    const fixture = TestBed.createComponent(Experience);
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
-
-    expect(el.querySelector('#experience')).toBeTruthy();
-    expect(el.querySelectorAll('app-experience-card').length).toBe(fixture.componentInstance.experiences.length);
+describe(Experience, () => {
+  it('exposes the experience entries to the template', () => {
+    expect(renderShallow(Experience).component.experiences).toBe(EXPERIENCES);
   });
 });

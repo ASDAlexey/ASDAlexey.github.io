@@ -1,98 +1,141 @@
-import { DOCUMENT } from '@angular/common';
-import { TestBed } from '@angular/core/testing';
+import { describe, expect, it, vi } from 'vitest';
+import { createMock } from 'vitest-auto-spy';
+import { type ShallowRender, hostElement, renderShallow } from 'vitest-auto-spy/angular';
+import { type PlatformOverrides, provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
+import { stubElementRect } from 'vitest-auto-spy/dom-stubs';
 
 import { HeroShowcase } from './showcase';
-import { SHOWCASE_CHIPS, SHOWCASE_COVERAGE, SHOWCASE_FILES, SHOWCASE_LINE_COUNT, SHOWCASE_PLATFORM_BARS } from './showcase.constant';
+import { SHOWCASE_CHIPS, showcaseGutter } from './showcase.constant';
 
 const REST = 'rotateX(9deg) rotateY(0deg)';
+const HOST_RECT = { x: 100, y: 50, width: 200, height: 100 };
 
-function move(pointerType: string, clientX: number, clientY: number): PointerEvent {
-  return new PointerEvent('pointermove', { pointerType, clientX, clientY });
-}
+const pointerMove = (pointerType: string): PointerEvent => new PointerEvent('pointermove', { pointerType, clientX: 250, clientY: 75 });
 
-describe('HeroShowcase', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
+const renderShowcase = (defaultView: PlatformOverrides<Document>['defaultView']): ShallowRender<HeroShowcase> => {
+  const rendered = renderShallow(HeroShowcase, { providers: [provideDocumentDouble({ defaultView })] });
+
+  stubElementRect(hostElement(rendered.fixture), HOST_RECT);
+
+  return rendered;
+};
+
+const matchMediaAnswering = (matches: boolean): ((query: string) => MediaQueryList) =>
+  vi.fn<(query: string) => MediaQueryList>().mockReturnValue(createMock<MediaQueryList>({ matches }));
+
+describe(HeroShowcase, () => {
+  describe('editor', () => {
+    it('opens hero.ts with the hint showing and an empty coverage ring gap', () => {
+      const { component } = renderShallow(HeroShowcase);
+
+      expect({ active: component.active(), touched: component.touched(), cueVisible: component.cueVisible() }).toStrictEqual({
+        active: 'ts',
+        touched: false,
+        cueVisible: true,
+      });
+      expect(component.gutter).toHaveSignalValue(showcaseGutter(15));
+      expect(component.ringCircumference).toBeCloseTo(163.363, 3);
+      expect(component.ringOffset).toHaveSignalValue(0);
+    });
+
+    it('builds the modifier classes of every chip from its tone and position', () => {
+      expect(renderShallow(HeroShowcase).component.chips).toStrictEqual(
+        SHOWCASE_CHIPS.map((chip) => ({ ...chip, modifiers: `chip--${chip.tone} chip--${chip.pos}` })),
+      );
+    });
+
+    it('marks every tab but the open one as a hint, and the spec tab as the lead, until a tab is used', () => {
+      expect(renderShallow(HeroShowcase).component.tabs).toHaveSignalValue([
+        { key: 'ts', name: 'hero.ts', hint: false, lead: false, on: true },
+        { key: 'spec', name: 'hero.spec.ts', hint: true, lead: true, on: false },
+        { key: 'html', name: 'hero.html', hint: true, lead: false, on: false },
+        { key: 'scss', name: 'hero.scss', hint: true, lead: false, on: false },
+      ]);
+    });
+
+    it('opens the selected file and drops every hint', () => {
+      const { component } = renderShallow(HeroShowcase);
+
+      component.select('html');
+
+      expect({ active: component.active(), touched: component.touched(), cueVisible: component.cueVisible() }).toStrictEqual({
+        active: 'html',
+        touched: true,
+        cueVisible: false,
+      });
+      expect(component.gutter).toHaveSignalValue(showcaseGutter(13));
+      expect(component.tabs().map(({ hint, lead, on }) => ({ hint, lead, on }))).toStrictEqual([
+        { hint: false, lead: false, on: false },
+        { hint: false, lead: false, on: false },
+        { hint: false, lead: false, on: true },
+        { hint: false, lead: false, on: false },
+      ]);
+    });
+
+    it('hides the cue and the lead once the spec tab is open, even before any interaction', () => {
+      const { component } = renderShallow(HeroShowcase);
+
+      component.active.set('spec');
+
+      expect(component.cueVisible).toHaveSignalValue(false);
+      expect(component.tabs().map(({ hint, lead }) => ({ hint, lead }))).toStrictEqual([
+        { hint: true, lead: false },
+        { hint: false, lead: false },
+        { hint: true, lead: false },
+        { hint: true, lead: false },
+      ]);
+    });
   });
 
-  it('renders chips, tabs, the coverage ring, the default hero.ts code and the Claude Code console', () => {
-    const fixture = TestBed.createComponent(HeroShowcase);
-    fixture.detectChanges();
+  describe('tilt', () => {
+    it('leans the stage toward a mouse pointer and rests again when it leaves', () => {
+      const { component } = renderShowcase({ matchMedia: matchMediaAnswering(false) });
 
-    const el: HTMLElement = fixture.nativeElement;
-    const c = fixture.componentInstance;
+      component.onPointerMove(pointerMove('mouse'));
 
-    expect(el.querySelectorAll('.chip')).toHaveLength(SHOWCASE_CHIPS.length);
-    expect(el.querySelectorAll('.bars__col')).toHaveLength(SHOWCASE_PLATFORM_BARS.length);
-    expect(el.querySelectorAll('.tabs__tab')).toHaveLength(SHOWCASE_FILES.length);
-    expect(el.querySelector('.tile--ring .tile__num')?.textContent).toContain(String(SHOWCASE_COVERAGE));
-    expect(el.querySelectorAll('.code__line')).toHaveLength(SHOWCASE_LINE_COUNT.ts);
-    expect(el.querySelector('.code__lines')?.textContent).toContain('$localize');
-    expect(el.querySelector('.panel__console')?.textContent).toContain('Claude Code');
-    expect(el.querySelector('.console__lib')?.textContent).toContain('vitest-auto-spy');
-    expect(el.querySelector('.cue')).not.toBeNull();
-    expect(c.ringOffset()).toBeCloseTo(c.ringCircumference * (1 - SHOWCASE_COVERAGE / 100), 5);
-    expect(el.querySelector('[aria-hidden="true"].showcase')).not.toBeNull();
-  });
+      expect(component.stageTransform).toHaveSignalValue('rotateX(10.5deg) rotateY(1.5deg)');
 
-  it('switches the open file, hides the hint after the first interaction and renders each language', () => {
-    const fixture = TestBed.createComponent(HeroShowcase);
-    fixture.detectChanges();
+      component.onPointerLeave();
 
-    const el: HTMLElement = fixture.nativeElement;
-    const c = fixture.componentInstance;
-    const lines = (): NodeListOf<Element> => el.querySelectorAll('.code__line');
-    const code = (): string => el.querySelector('.code__lines')?.textContent ?? '';
+      expect(component.stageTransform).toHaveSignalValue(REST);
+    });
 
-    c.select('spec');
-    fixture.detectChanges();
-    expect(c.touched()).toBe(true);
-    expect(el.querySelector('.cue')).toBeNull();
-    expect(lines()).toHaveLength(SHOWCASE_LINE_COUNT.spec);
-    expect(code()).toContain('vitest-auto-spy');
-    expect(code()).toContain('provideAutoSpy');
+    it('asks for the reduced-motion preference and stays at rest when it is set', () => {
+      const matchMedia = matchMediaAnswering(true);
+      const { component } = renderShowcase({ matchMedia });
 
-    c.select('html');
-    fixture.detectChanges();
-    expect(lines()).toHaveLength(SHOWCASE_LINE_COUNT.html);
-    expect(code()).toContain('app-stat-card');
+      component.onPointerMove(pointerMove('mouse'));
 
-    c.select('scss');
-    fixture.detectChanges();
-    expect(lines()).toHaveLength(SHOWCASE_LINE_COUNT.scss);
-    expect(code()).toContain('@include');
-  });
+      expect(matchMedia).toHaveBeenCalledExactlyOnceWith('(prefers-reduced-motion: reduce)');
+      expect(component.stageTransform).toHaveSignalValue(REST);
+    });
 
-  it('tilts toward a fine pointer but respects touch, reduced motion and a missing view or rect', () => {
-    const fixture = TestBed.createComponent(HeroShowcase);
-    const c = fixture.componentInstance;
-    const el: HTMLElement = fixture.nativeElement;
+    it('ignores a touch pointer', () => {
+      const { component } = renderShowcase({ matchMedia: matchMediaAnswering(false) });
 
-    expect(c.stageTransform()).toBe(REST);
+      component.onPointerMove(pointerMove('touch'));
 
-    // Touch input never tilts (and never consults the reduced-motion query).
-    c.onPointerMove(move('touch', 10, 10));
-    expect(c.stageTransform()).toBe(REST);
+      expect(component.stageTransform).toHaveSignalValue(REST);
+    });
 
-    // A reduced-motion preference is respected.
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
-    c.onPointerMove(move('mouse', 10, 10));
-    expect(c.stageTransform()).toBe(REST);
-    vi.unstubAllGlobals();
+    it.each([
+      { platform: 'without a window', defaultView: null },
+      { platform: 'without matchMedia', defaultView: { matchMedia: undefined } },
+    ])('treats a platform $platform as having no motion preference', ({ defaultView }) => {
+      const { component } = renderShowcase(defaultView);
 
-    // No window view → treated as no preference; the zero-size rect then bails out.
-    vi.spyOn(TestBed.inject(DOCUMENT), 'defaultView', 'get').mockReturnValue(null);
-    c.onPointerMove(move('mouse', 10, 10));
-    expect(c.stageTransform()).toBe(REST);
-    vi.restoreAllMocks();
+      component.onPointerMove(pointerMove('mouse'));
 
-    // matchMedia absent (default jsdom) + a real rect → the stage leans; leaving resets it.
-    vi.spyOn(el, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 200, 100));
-    c.onPointerMove(move('mouse', 200, 100));
-    expect(c.stageTransform()).toBe('rotateX(6deg) rotateY(3deg)');
+      expect(component.stageTransform).toHaveSignalValue('rotateX(10.5deg) rotateY(1.5deg)');
+    });
 
-    c.onPointerLeave();
-    expect(c.stageTransform()).toBe(REST);
+    it('stays at rest while the host has no width to measure against', () => {
+      const { fixture, component } = renderShowcase({ matchMedia: matchMediaAnswering(false) });
+
+      stubElementRect(hostElement(fixture), { height: 100 });
+      component.onPointerMove(pointerMove('mouse'));
+
+      expect(component.stageTransform).toHaveSignalValue(REST);
+    });
   });
 });

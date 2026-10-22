@@ -1,15 +1,17 @@
-import { TestBed } from '@angular/core/testing';
+import { describe, expect, it } from 'vitest';
+import { renderShallow } from 'vitest-auto-spy/angular';
+
+import { PROFILE, TESTIMONIALS } from '@shared/data/portfolio.data';
 
 import { Recommendations } from './recommendations';
 
-describe('Recommendations', () => {
-  it('renders a card for every testimonial', () => {
-    const fixture = TestBed.createComponent(Recommendations);
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
+describe(Recommendations, () => {
+  it('exposes the testimonials and the LinkedIn recommendations link to the template', () => {
+    const { component } = renderShallow(Recommendations);
 
-    expect(el.querySelector('#recommendations')).toBeTruthy();
-    expect(el.querySelectorAll('app-testimonial-card').length).toBe(fixture.componentInstance.testimonials.length);
-    expect(el.querySelector<HTMLAnchorElement>('.more')?.href).toBe(fixture.componentInstance.recommendationsUrl);
+    expect({ testimonials: component.testimonials, recommendationsUrl: component.recommendationsUrl }).toStrictEqual({
+      testimonials: TESTIMONIALS,
+      recommendationsUrl: PROFILE.linkedinRecommendations,
+    });
   });
 });

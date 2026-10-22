@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 
 import {
   SHOWCASE_CHIPS,
@@ -20,7 +20,6 @@ const MAX_TILT = 6;
 
 @Component({
   selector: 'app-hero-showcase',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   // The code mock renders token spans separated by literal spaces; without this,
   // Angular strips the inter-element whitespace and glues the tokens together.
   preserveWhitespaces: true,
@@ -34,10 +33,9 @@ export class HeroShowcase {
   // Parallax tilt driven by the cursor; resets to the resting pose on leave.
   readonly #tilt = signal({ rx: BASE_TILT_X, ry: 0 });
 
-  readonly chips = SHOWCASE_CHIPS;
+  readonly chips = SHOWCASE_CHIPS.map((chip) => ({ ...chip, modifiers: `chip--${chip.tone} chip--${chip.pos}` }));
   readonly bars = SHOWCASE_PLATFORM_BARS;
   readonly coverage = SHOWCASE_COVERAGE;
-  readonly files = SHOWCASE_FILES;
 
   // Which editor tab is open; drives the code block and the gutter length.
   readonly active = signal<ShowcaseFile>('ts');
@@ -46,22 +44,30 @@ export class HeroShowcase {
   // The "tabs are clickable" hint shows until the first tab interaction.
   readonly touched = signal(false);
 
-  // Assigned in the constructor rather than inline so the ring's geometry is
-  // computed once from the shared radius constant.
-  readonly ringCircumference: number;
+  readonly cueVisible = computed(() => !this.touched() && this.active() !== 'spec');
+
+  readonly tabs = computed(() => {
+    const active = this.active();
+    const idle = !this.touched();
+
+    return SHOWCASE_FILES.map((file) => ({
+      ...file,
+      hint: idle && active !== file.key,
+      lead: idle && file.key === 'spec' && active !== 'spec',
+      on: active === file.key,
+    }));
+  });
+
+  readonly ringCircumference = 2 * Math.PI * RING_RADIUS;
 
   // Portion of the ring left empty — animates in via the CSS transition on the circle.
-  readonly ringOffset = computed(() => this.ringCircumference * (1 - this.coverage / 100));
+  readonly ringOffset = signal(this.ringCircumference * (1 - this.coverage / 100)).asReadonly();
 
   readonly stageTransform = computed(() => {
     const { rx, ry } = this.#tilt();
 
     return `rotateX(${rx}deg) rotateY(${ry}deg)`;
   });
-
-  constructor() {
-    this.ringCircumference = 2 * Math.PI * RING_RADIUS;
-  }
 
   onPointerMove(event: PointerEvent): void {
     // Fine-pointer only, and never fight a reduced-motion preference.

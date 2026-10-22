@@ -1,0 +1,14 @@
+<p class="ask-ai">
+  <span i18n="@@hero.ai.lead">Hiring? Ask your AI assistant about me —</span>
+  <button class="ask-ai__action" type="button" (click)="copyPrompt()">
+    <span aria-live="polite">
+      @if (copied()) {
+        <span i18n="@@hero.ai.copied">prompt copied</span>
+      } @else {
+        <span i18n="@@hero.ai.copy">copy the prompt</span>
+      }
+    </span>
+  </button>
+  <span aria-hidden="true">·</span>
+  <a class="ask-ai__action" i18n="@@hero.ai.llms" rel="noreferrer" target="_blank" [href]="llmsUrl">llms.txt</a>
+</p>

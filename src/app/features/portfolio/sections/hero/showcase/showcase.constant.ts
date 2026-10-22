@@ -47,11 +47,6 @@ export const SHOWCASE_FILES: readonly ShowcaseTab[] = [
 ];
 
 // Line count per file, used to render the gutter for the active tab.
-export const SHOWCASE_LINE_COUNT: Readonly<Record<ShowcaseFile, number>> = {
-  ts: 15,
-  html: 13,
-  scss: 15,
-  spec: 17,
-};
+export const SHOWCASE_LINE_COUNT: Readonly<Record<ShowcaseFile, number>> = { ts: 15, html: 13, scss: 15, spec: 17 };
 
 export const showcaseGutter = (lines: number): readonly number[] => Array.from({ length: lines }, (_, i) => i + 1);
