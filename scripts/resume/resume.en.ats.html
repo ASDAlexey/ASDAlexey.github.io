@@ -109,8 +109,9 @@
       <p>
         I built a frontend team from one engineer to nine across three directions, have run 70+ technical interviews, and own frontend
         architecture, code review and CI/CD. I took a project from zero tests to ~10,400 unit tests at 89% coverage gated in CI, and defects
-        reaching production fell from 10–12 a sprint to 2–3. I drive AI-assisted development — custom Claude Code skills and agents,
-        including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.
+        reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source
+        library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including
+        an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.
       </p>
 
       <h2>Key Experience</h2>
@@ -128,8 +129,9 @@
           faster; OnPush and immutability applied across whole codebases.
         </li>
         <li>
-          Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; GitLab CI/CD built from scratch
-          with test sharding, affected-only builds and quality gates.
+          Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; two monorepos moved from Jest
+          to Vitest; Stryker mutation testing sharded in CI with an incremental cache; GitLab CI/CD built from scratch with test sharding,
+          affected-only builds and quality gates.
         </li>
         <li>
           Teams and releases — a frontend team grown from one engineer to nine across three directions over 70+ interviews, and the release
@@ -153,8 +155,8 @@
         flags, OOP, data structures and algorithmic complexity, frontend security (OWASP, CSP, role-based access), scalability
       </div>
       <div class="skill">
-        <b>Testing:</b> TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit, integration and e2e tests, auto-mocking, 89–100% coverage,
-        duplication and circular-dependency gates
+        <b>Testing:</b> TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit, integration and e2e tests, mutation testing (Stryker),
+        auto-mocking, Jest → Vitest migration, sharded test runs, 89–100% coverage, duplication and circular-dependency gates
       </div>
       <div class="skill">
         <b>DevOps:</b> GitLab (expert level): CI/CD from scratch, GitLab Runners, reusable pipeline templates, affected-only builds,
@@ -230,9 +232,10 @@
       </div>
       <div class="proj">
         <b>vitest-auto-spy</b> — TypeScript · Open Source · npm<br />Typed auto-mocking for Vitest — the spiritual successor to
-        jest-auto-spies. One API, three runtimes (Vitest, Bun, Node.js) behind a swappable MockAdapter. Typed spies from a class or from a
-        type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS. Zero dependencies, 100% coverage. →
-        github.com/ASDAlexey/vitest-auto-spy
+        jest-auto-spies. One API, four runners (Vitest, Bun, Node.js, Rstest) behind a swappable MockAdapter. Typed spies from a class or
+        from a type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS; a doctor / perf CLI that gates CI and
+        57 ESLint rules. Zero dependencies, 100% coverage, ~91% Stryker mutation score. In production across commercial Angular monorepos
+        (2,000+ spec files), ~28k npm downloads a month. → github.com/ASDAlexey/vitest-auto-spy
       </div>
       <div class="proj">
         <b>Bonds Tracker</b> — Angular 22 · Tauri 2 · Rust · SQLite<br />Personal bonds-portfolio tracker across multiple T-Bank Invest
@@ -243,8 +246,9 @@
         <b>SundayRun</b> — Angular 22 · offline-first PWA · Bun · Vitest<br />In real-world use: it runs the weekly park races for a
         community club in Taganrog — 300+ runners a year. The whole race happens inside the app: a built-in stopwatch times finishers
         on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the
-        site in one atomic commit — official-format PDF protocol included, generated in the browser. Zoneless Angular, 100% test coverage. →
-        asdalexey.github.io/sundayrun
+        site in one atomic commit — official-format PDF protocol included, generated in the browser. Around it: an archive of every run
+        since 2019 with records, ratings and head-to-heads, GPX tracks from runners’ watches on the course map, and a shareable pace plan.
+        Zoneless Angular, ~820 tests at 100% coverage. → asdalexey.github.io/sundayrun
       </div>
       <div class="proj">
         <b>Sportdiary</b> — Ionic · Angular · Node.js · iOS / Android<br />Full-stack running tracker for iOS &amp; Android, built solo end
@@ -252,9 +256,11 @@
         social feed. Node.js backend self-hosted on my own VPS; ran in production for over a year.
       </div>
       <div class="proj">
-        <b>Claude Code config &amp; skills</b> — AI · Automation<br />Custom Claude Code skills, agents and hooks that encode project
-        conventions, code generation and token-optimization — including an AI code-review workflow built for large Angular MRs. Treated as a
-        second opinion, not an authority: it reports findings, I read the diff and verify them before anything merges.
+        <b>Claude Code config &amp; skills</b> — Claude Code · Rust · Bash<br />Claude Code commands, hooks and Rust tooling for grouped
+        commits, pre-release audits, specs to 100% coverage and zero surviving mutants, and code review of large Angular MRs. The largest
+        piece merges the default branch in and resolves conflicts by each side’s intent, with deterministic checks that catch edits a clean
+        auto-merge silently drops and a hook that blocks the commit until they pass. On replayed human-resolved merges from production
+        monorepos, 83% of conflict blocks match the human’s resolution. Treated as a second opinion: I read the diff before anything merges.
       </div>
 
       <h2>Education</h2>
