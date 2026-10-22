@@ -3,9 +3,10 @@ name: CI / Deploy
 # The pipeline graph. Every stage lives in its own reusable workflow, the way the
 # GitLab pipelines this is modelled on keep job templates in `common.yml`:
 #
-#   quality ─┐
-#            ├→ build → lighthouse → deploy (main only)
-#   test ────┘
+#   quality ────────────────────────────┐
+#   test: unit-tests ×4 ─┬→ coverage-check ├→ build → lighthouse → deploy (main only)
+#                        └→ doctor-perf    │
+#         mutation-tests ×2 ────────────────┘
 #
 # Pull requests run everything except the deploy, against the same artifact.
 
