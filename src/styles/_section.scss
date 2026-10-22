@@ -45,3 +45,24 @@
   max-width: 30ch;
   margin-bottom: 32px;
 }
+
+// The header every alternating section opens with: tinted band, divider, eyebrow, number and title.
+@mixin alt-section-header {
+  .section {
+    @include section;
+    @include section-divider;
+    @include section-alt;
+  }
+
+  .section__eyebrow {
+    @include section-eyebrow;
+  }
+
+  .section__num {
+    color: var(--accent-light);
+  }
+
+  .section__title {
+    @include section-title;
+  }
+}
