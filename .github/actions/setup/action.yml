@@ -21,6 +21,12 @@ inputs:
 runs:
   using: composite
   steps:
+    # The Angular CLI runs on Node, not Bun; 24 is the newest LTS Angular 22 supports.
+    - name: Install Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
     - name: Install Bun
       uses: oven-sh/setup-bun@v2
       with:
