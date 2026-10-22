@@ -67,3 +67,5 @@ Thumbs.db
 # CI report output
 /jscpd-report
 /.lighthouseci
+/reports
+/.stryker-tmp
