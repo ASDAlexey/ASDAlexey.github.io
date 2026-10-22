@@ -1,31 +1,17 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
-  "cli": {
-    "packageManager": "bun"
-  },
+  "cli": { "packageManager": "bun", "cache": { "environment": "all" } },
   "newProjectRoot": "projects",
   "projects": {
     "ngportfolio": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
+      "schematics": { "@schematics/angular:component": { "style": "scss" } },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
       "i18n": {
-        "sourceLocale": {
-          "code": "en",
-          "subPath": "en"
-        },
-        "locales": {
-          "ru": {
-            "translation": "src/locale/messages.ru.xlf",
-            "subPath": "ru"
-          }
-        }
+        "sourceLocale": { "code": "en", "subPath": "en" },
+        "locales": { "ru": { "translation": "src/locale/messages.ru.xlf", "subPath": "ru" } }
       },
       "architect": {
         "build": {
@@ -35,37 +21,19 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "localize": true,
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public",
-                "ignore": ["**/.DS_Store"]
-              }
-            ],
+            "assets": [{ "glob": "**/*", "input": "public", "ignore": ["**/.DS_Store"] }],
             "styles": ["src/styles.scss"],
-            "stylePreprocessorOptions": {
-              "includePaths": ["src"]
-            },
+            "stylePreprocessorOptions": { "includePaths": ["src"] },
             "polyfills": ["@angular/localize/init"],
             "server": "src/main.server.ts",
             "outputMode": "static",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            "ssr": { "entry": "src/server.ts" }
           },
           "configurations": {
             "production": {
               "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "10kB",
-                  "maximumError": "14kB"
-                }
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "10kB", "maximumError": "14kB" }
               ],
               "outputHashing": "all"
             },
@@ -74,49 +42,25 @@
               "extractLicenses": false,
               "sourceMap": true,
               "assets": [
-                {
-                  "glob": "**/*",
-                  "input": "public",
-                  "ignore": ["**/.DS_Store"]
-                },
-                {
-                  "glob": "**/*",
-                  "input": "static",
-                  "ignore": ["**/.DS_Store"]
-                }
+                { "glob": "**/*", "input": "public", "ignore": ["**/.DS_Store"] },
+                { "glob": "**/*", "input": "static", "ignore": ["**/.DS_Store"] }
               ]
             },
-            "ru": {
-              "localize": ["ru"]
-            },
-            "test": {
-              "localize": ["en"],
-              "optimization": false,
-              "sourceMap": true,
-              "outputHashing": "none",
-              "extractLicenses": false
-            }
+            "ru": { "localize": ["ru"] },
+            "test": { "localize": ["en"], "optimization": false, "sourceMap": true, "outputHashing": "none", "extractLicenses": false }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "ngportfolio:build:production"
-            },
-            "development": {
-              "buildTarget": "ngportfolio:build:development"
-            },
-            "ru": {
-              "buildTarget": "ngportfolio:build:development,ru"
-            }
+            "production": { "buildTarget": "ngportfolio:build:production" },
+            "development": { "buildTarget": "ngportfolio:build:development" },
+            "ru": { "buildTarget": "ngportfolio:build:development,ru" }
           },
           "defaultConfiguration": "development"
         },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
+        "extract-i18n": { "builder": "@angular/build:extract-i18n" },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
@@ -124,9 +68,9 @@
             "buildTarget": "ngportfolio:build:test",
             "runner": "vitest",
             "providersFile": "src/test-providers.ts",
-            "runnerConfig": "vitest-base.config.ts",
+            "runnerConfig": "vitest.config.ts",
             "coverage": true,
-            "coverageReporters": ["text", "text-summary", "html", "json-summary"],
+            "coverageReporters": ["text", "text-summary", "html", "json-summary", "json"],
             "coverageExclude": [
               "**/*.spec.ts",
               "**/*.html",
@@ -142,8 +86,10 @@
               "**/portfolio.ts",
               "**/main.ts",
               "**/test-providers.ts",
-              "**/portfolio.data.ts"
-            ]
+              "**/portfolio.data.ts",
+              "**/test-setup.ts"
+            ],
+            "setupFiles": ["src/test-setup.ts"]
           }
         }
       }
