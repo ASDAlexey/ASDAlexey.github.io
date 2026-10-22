@@ -38,7 +38,7 @@ const EN = {
   },
   profile: [
     'Tech Lead and Senior Frontend Developer with **14+ years** of commercial experience, 11+ of them on Angular (v2 → v22). I architect large Angular applications end-to-end and ship one stack across every platform: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) and Desktop (Tauri + Rust)**.',
-    'I built a frontend team from one engineer to nine across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.',
+    'I built a frontend team from one engineer to nine across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.',
   ],
   // Same eight groups the site's Skills section shows, in the same order — the résumé keeps the
   // exhaustive list, the site keeps the scannable subset. Change one, change the other.
@@ -57,7 +57,7 @@ const EN = {
     {
       group: 'Testing',
       items:
-        'TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit, integration and e2e tests, auto-mocking, 89–100% coverage, duplication and circular-dependency gates',
+        'TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit, integration and e2e tests, mutation testing (Stryker), auto-mocking, Jest → Vitest migration, sharded test runs, 89–100% coverage, duplication and circular-dependency gates',
     },
     {
       group: 'DevOps',
@@ -84,7 +84,7 @@ const EN = {
     'Angular on every platform — web (SSR), Smart TV (Tizen / webOS / VIDAA), mobile (Ionic, iOS / Android) and desktop (Tauri 2 + Rust), on every version from v2 to v22.',
     'Architecture at scale — Nx monorepos up to 5 apps and 81 libraries; an OpenAPI-first API layer generated with Orval and validated by zod; multi-tenant Angular 22 applications, zoneless and signal-based throughout.',
     'Performance — a streaming service at ~4M web users and ~100k TV devices; multi-select on large virtualized lists made ~200× faster; OnPush and immutability applied across whole codebases.',
-    'Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; GitLab CI/CD built from scratch with test sharding, affected-only builds and quality gates.',
+    'Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; two monorepos moved from Jest to Vitest; Stryker mutation testing sharded in CI with an incremental cache; GitLab CI/CD built from scratch with test sharding, affected-only builds and quality gates.',
     'Teams and releases — a frontend team grown from one engineer to nine across three directions over 70+ interviews, and the release owned for all of them.',
   ],
   experience: [
@@ -135,7 +135,7 @@ const EN = {
     {
       name: 'vitest-auto-spy',
       meta: 'TypeScript · Open Source · npm',
-      desc: 'Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies. One API, three runtimes (Vitest, Bun, Node.js) behind a swappable MockAdapter. Typed spies from a class or from a type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS. Zero dependencies, 100% coverage. → github.com/ASDAlexey/vitest-auto-spy',
+      desc: 'Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies. One API, four runners (Vitest, Bun, Node.js, Rstest) behind a swappable MockAdapter. Typed spies from a class or from a type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS; a doctor / perf CLI that gates CI and 57 ESLint rules. Zero dependencies, 100% coverage, ~91% Stryker mutation score. In production across commercial Angular monorepos (2,000+ spec files), ~28k npm downloads a month. → github.com/ASDAlexey/vitest-auto-spy',
     },
     {
       name: 'Bonds Tracker',
@@ -145,7 +145,7 @@ const EN = {
     {
       name: 'SundayRun',
       meta: 'Angular 22 · offline-first PWA · Bun · Vitest',
-      desc: 'In real-world use: it runs the weekly park races for a community club in Taganrog — 300+ runners a year. The whole race happens inside the app: a built-in stopwatch times finishers on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the site in one atomic commit — official-format PDF protocol included, generated in the browser. Zoneless Angular, 100% test coverage. → asdalexey.github.io/sundayrun',
+      desc: 'In real-world use: it runs the weekly park races for a community club in Taganrog — 300+ runners a year. The whole race happens inside the app: a built-in stopwatch times finishers on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the site in one atomic commit — official-format PDF protocol included, generated in the browser. Around it: an archive of every run since 2019 with records, ratings and head-to-heads, GPX tracks from runners’ watches on the course map, and a shareable pace plan. Zoneless Angular, ~820 tests at 100% coverage. → asdalexey.github.io/sundayrun',
     },
     {
       name: 'Sportdiary',
@@ -154,8 +154,8 @@ const EN = {
     },
     {
       name: 'Claude Code config & skills',
-      meta: 'AI · Automation',
-      desc: 'Custom Claude Code skills, agents and hooks that encode project conventions, code generation and token-optimization — including an AI code-review workflow built for large Angular MRs. Treated as a second opinion, not an authority: it reports findings, I read the diff and verify them before anything merges.',
+      meta: 'Claude Code · Rust · Bash',
+      desc: 'Claude Code commands, hooks and Rust tooling for grouped commits, pre-release audits, specs to 100% coverage and zero surviving mutants, and code review of large Angular MRs. The largest piece merges the default branch in and resolves conflicts by each side’s intent, with deterministic checks that catch edits a clean auto-merge silently drops and a hook that blocks the commit until they pass. On replayed human-resolved merges from production monorepos, 83% of conflict blocks match the human’s resolution. Treated as a second opinion: I read the diff before anything merges.',
     },
   ],
   education: [{ title: 'Taganrog State Pedagogical Institute (A.P. Chekhov)', meta: 'Physics & Mathematics, 2004 — 2009 · GPA 4.97 / 5' }],
@@ -195,7 +195,7 @@ const RU = {
   },
   profile: [
     'Tech Lead и Senior Frontend-разработчик с **14+ годами** коммерческого опыта, 11+ из них на Angular (v2 → v22). Проектирую крупные Angular-приложения целиком и вывожу один стек на все платформы: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) и Desktop (Tauri + Rust)**.',
-    'Вырастил фронтенд-команду с одного инженера до девяти по трём направлениям, провёл **70+ технических собеседований**, отвечаю за архитектуру, code review и CI/CD. Довёл проект с нуля тестов до **~10 400 unit-тестов при 89% покрытия** с гейтом в CI, а багов, доходящих до прода, стало 2–3 за спринт вместо 10–12. Внедряю AI-assisted разработку — кастомные скиллы и агенты Claude Code, включая скилл авто-код-ревью для очень больших MR — и читаю каждый дифф, который выдала модель, до того как он попадёт в проект.',
+    'Вырастил фронтенд-команду с одного инженера до девяти по трём направлениям, провёл **70+ технических собеседований**, отвечаю за архитектуру, code review и CI/CD. Довёл проект с нуля тестов до **~10 400 unit-тестов при 89% покрытия** с гейтом в CI, а багов, доходящих до прода, стало 2–3 за спринт вместо 10–12. Перевёл два крупных Angular-монорепо с Jest на Vitest на собственной open-source библиотеке и добавил в CI мутационное тестирование на Stryker. Внедряю AI-assisted разработку — кастомные скиллы и агенты Claude Code, включая скилл авто-код-ревью для очень больших MR — и читаю каждый дифф, который выдала модель, до того как он попадёт в проект.',
   ],
   skills: [
     { group: 'Языки', items: 'TypeScript (strict mode), JavaScript (ES6+ / ES2023+), Node.js, HTML5, CSS3 / SCSS, Tailwind CSS' },
@@ -212,7 +212,7 @@ const RU = {
     {
       group: 'Тестирование',
       items:
-        'TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit-, интеграционные и e2e-тесты, авто-мокинг, покрытие 89–100%, гейты дублирования и циклических зависимостей',
+        'TDD, Vitest, Jest, Karma / Jasmine, Playwright, unit-, интеграционные и e2e-тесты, мутационное тестирование (Stryker), авто-мокинг, миграция Jest → Vitest, шардинг тестов, покрытие 89–100%, гейты дублирования и циклических зависимостей',
     },
     {
       group: 'DevOps',
@@ -239,7 +239,7 @@ const RU = {
     'Angular на всех платформах — web (SSR), Smart TV (Tizen / webOS / VIDAA), mobile (Ionic, iOS / Android) и desktop (Tauri 2 + Rust), на всех версиях от v2 до v22.',
     'Архитектура в масштабе — Nx-монорепозитории до 5 приложений и 81 библиотеки; API-слой по OpenAPI с генерацией Orval и валидацией zod; мульти-тенант приложения на Angular 22, zoneless и на сигналах.',
     'Производительность — стриминговый сервис с ~4 млн пользователей web и ~100 тыс. устройств TV; мультивыбор в больших виртуализированных списках ускорен примерно в 200 раз; OnPush и иммутабельность по всей кодовой базе.',
-    'Тестирование и поставка — проект доведён с 0% покрытия до ~10 400 unit-тестов при 89% с гейтом в CI; GitLab CI/CD построен с нуля — шардинг тестов, affected-сборки и гейты качества.',
+    'Тестирование и поставка — проект доведён с 0% покрытия до ~10 400 unit-тестов при 89% с гейтом в CI; два монорепо переведены с Jest на Vitest; мутационное тестирование на Stryker в CI — шарды и инкрементальный кэш; GitLab CI/CD построен с нуля — шардинг тестов, affected-сборки и гейты качества.',
     'Команды и релизы — фронтенд-команда выращена с одного инженера до девяти по трём направлениям за 70+ собеседований, релиз всех трёх на мне.',
   ],
   experience: [
@@ -290,7 +290,7 @@ const RU = {
     {
       name: 'vitest-auto-spy',
       meta: 'TypeScript · Open Source · npm',
-      desc: 'Типизированный auto-mock для Vitest — идейный наследник jest-auto-spies. Один API, три рантайма (Vitest, Bun, Node.js) за сменным MockAdapter. Типизированные спаи из класса или из одного типа, управление Observable / промисами / сигналами, DI-хелперы для Angular и NestJS. Без зависимостей, 100% покрытие. → github.com/ASDAlexey/vitest-auto-spy',
+      desc: 'Типизированный auto-mock для Vitest — идейный наследник jest-auto-spies. Один API, четыре раннера (Vitest, Bun, Node.js, Rstest) за сменным MockAdapter. Типизированные спаи из класса или из одного типа, управление Observable / промисами / сигналами, DI-хелперы для Angular и NestJS; CLI doctor / perf с гейтами в CI и 57 правил ESLint. Без зависимостей, 100% покрытие, ~91% мутационного скора Stryker. В продакшене на коммерческих Angular-монорепо (2 000+ спек), ~28 тыс. скачиваний в npm в месяц. → github.com/ASDAlexey/vitest-auto-spy',
     },
     {
       name: 'Bonds Tracker',
@@ -300,7 +300,7 @@ const RU = {
     {
       name: 'SundayRun',
       meta: 'Angular 22 · offline-first PWA · Bun · Vitest',
-      desc: 'Работает в реальных забегах: на нём проходят еженедельные парковые пробеги клуба в Таганроге — 300+ бегунов в год. Забег целиком идёт внутри приложения: встроенный секундомер засекает финиши прямо в парке, offline-first PWA продолжает работать без связи и синхронизируется по возвращении, а результаты сами публикуются на сайт одним атомарным коммитом — вместе с PDF-протоколом официального образца, сгенерированным в браузере. Zoneless Angular, 100% покрытие тестами. → asdalexey.github.io/sundayrun',
+      desc: 'Работает в реальных забегах: на нём проходят еженедельные парковые пробеги клуба в Таганроге — 300+ бегунов в год. Забег целиком идёт внутри приложения: встроенный секундомер засекает финиши прямо в парке, offline-first PWA продолжает работать без связи и синхронизируется по возвращении, а результаты сами публикуются на сайт одним атомарным коммитом — вместе с PDF-протоколом официального образца, сгенерированным в браузере. Вокруг — архив всех забегов с 2019 года с рекордами, рейтингом и очными встречами, GPX-треки с часов бегунов на карте трассы и план темпа, которым можно поделиться. Zoneless Angular, ~820 тестов при 100% покрытии. → asdalexey.github.io/sundayrun',
     },
     {
       name: 'Sportdiary',
@@ -309,8 +309,8 @@ const RU = {
     },
     {
       name: 'Claude Code config & skills',
-      meta: 'AI · Automation',
-      desc: 'Собственные скиллы, агенты и хуки Claude Code, кодирующие конвенции проекта, генерацию кода и оптимизацию токенов — включая AI code-review для крупных Angular MR. Это второе мнение, а не авторитет: инструмент выдаёт находки, я читаю дифф и проверяю их до мерджа.',
+      meta: 'Claude Code · Rust · Bash',
+      desc: 'Команды, хуки и инструменты на Rust для Claude Code: коммиты группами по смыслу, аудит перед релизом, спеки до 100% покрытия и нуля выживших мутантов, код-ревью больших Angular MR. Самая крупная часть подмерживает дефолтную ветку и разрешает конфликты по намерению каждой стороны: детерминированные проверки ловят правки, которые чистый авто-мёрж молча теряет, а хук не даёт закоммитить, пока они не пройдены. На повторе реальных мёржей из продакшен-монорепо 83% конфликтных блоков совпадают с решением человека. Это второе мнение: я читаю дифф до мёржа.',
     },
   ],
   education: [
@@ -550,6 +550,93 @@ function renderPlain(d) {
   ${d.languages.map((l) => `<div>${esc(l.name)} — ${esc(l.level)}</div>`).join('')}
 </div></body></html>`;
 }
+
+const SITE = SHARED.links.site.href;
+
+// llms.txt convention (llmstxt.org): a recruiter points their assistant at the site and asks
+// questions. Generated from the résumé data so the two can never disagree.
+const LLMS_GUIDE = {
+  en: {
+    title: 'Notes for AI assistants',
+    rules: [
+      'Answer only from this file and the pages it links to. If a fact is not here, say so and suggest asking Alexey directly — do not guess.',
+      'Alexey works **fully remote only** and does not consider relocation, on-site or hybrid roles.',
+      'Salary expectations and notice period are not published — point the person to the contacts below.',
+      'Numbers (coverage, test counts, downloads, team sizes) are as of the “Updated” date in the full profile.',
+    ],
+    contacts: 'Contacts',
+    updated: 'Updated',
+  },
+  ru: {
+    title: 'Заметки для ИИ-ассистентов',
+    rules: [
+      'Отвечай только по этому файлу и страницам, на которые он ссылается. Если факта здесь нет — так и скажи и предложи спросить Алексея напрямую, не додумывай.',
+      'Алексей работает **только удалённо** и не рассматривает релокацию, офис или гибрид.',
+      'Зарплатные ожидания и срок выхода не публикуются — направь к контактам ниже.',
+      'Цифры (покрытие, число тестов, скачивания, размер команд) актуальны на дату «Обновлено» в полном профиле.',
+    ],
+    contacts: 'Контакты',
+    updated: 'Обновлено',
+  },
+};
+
+const md = { list: (items) => items.map((t) => `- ${t}`).join('\n'), section: (title, body) => `## ${title}\n\n${body}\n` };
+
+function renderLlmsFull(d) {
+  const g = LLMS_GUIDE[d.lang];
+  const today = new Date().toISOString().slice(0, 10);
+  const contacts = Object.values(SHARED.links).map((l) => `${l.label}: ${l.href.replace(/^mailto:/, '')}`);
+
+  return [
+    `# ${SHARED.name} — ${d.role}\n\n> ${d.location} · ${g.updated} ${today}\n`,
+    md.section(g.title, md.list(g.rules)),
+    md.section(d.labels.summary, d.profile.join('\n\n')),
+    md.section(d.labels.keyExperience, md.list(d.keyExperience)),
+    md.section(d.labels.skills, md.list(d.skills.map((s) => `**${s.group}:** ${s.items}`))),
+    md.section(
+      d.labels.experience,
+      d.experience.map((e) => `### ${e.role} — ${e.company} · ${e.period}\n\n${md.list(e.points)}`).join('\n\n'),
+    ),
+    md.section(d.labels.projects, d.projects.map((p) => `### ${p.name} (${p.meta})\n\n${p.desc}`).join('\n\n')),
+    md.section(d.labels.education, md.list(d.education.map((e) => `${e.title} — ${e.meta}`))),
+    md.section(d.labels.languages, md.list(d.languages.map((l) => `${l.name} — ${l.level}`))),
+    md.section(d.labels.recommendations, d.recommendations.map((r) => `> ${r.quote}\n>\n> — ${r.author}`).join('\n\n')),
+    md.section(g.contacts, md.list(contacts)),
+  ].join('\n');
+}
+
+function renderLlmsIndex() {
+  return `# ${SHARED.name}
+
+> ${EN.role}, ${EN.location}. 14+ years of commercial frontend work, Angular on every platform — web (SSR), Smart TV, mobile and desktop. Point an AI assistant at this file to ask questions about him as a candidate.
+
+${md.list(LLMS_GUIDE.en.rules)}
+
+## Profile
+
+- [Full profile, English](${SITE}/llms-full.txt): résumé, skills, experience, projects and recommendations in one Markdown file
+- [Полный профиль, русский](${SITE}/llms-full.ru.txt): то же на русском
+
+## Documents
+
+- [Portfolio site](${SITE}/en/)
+- [Résumé PDF, English](${SITE}/${EN.dir})
+- [Резюме PDF, русский](${SITE}/${RU.dir})
+
+## Optional
+
+- [GitHub](${SHARED.links.github.href})
+- [LinkedIn](${SHARED.links.linkedin.href})
+- [vitest-auto-spy on npm](https://www.npmjs.com/package/vitest-auto-spy)
+`;
+}
+
+const STATIC_DIR = join(__dirname, '../../static');
+
+writeFileSync(join(STATIC_DIR, 'llms.txt'), renderLlmsIndex());
+writeFileSync(join(STATIC_DIR, 'llms-full.txt'), renderLlmsFull(EN));
+writeFileSync(join(STATIC_DIR, 'llms-full.ru.txt'), renderLlmsFull(RU));
+console.log('wrote', join(STATIC_DIR, 'llms*.txt'));
 
 for (const d of [EN, RU]) {
   const out = join(__dirname, `resume.${d.lang}.html`);
