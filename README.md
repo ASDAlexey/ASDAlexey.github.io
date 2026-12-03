@@ -15,7 +15,7 @@ Smart TV, Mobile (Ionic) and Desktop (Tauri + Rust). Taganrog, Russia · UTC+3 �
 | 🌐 **Portfolio site**       | [asdalexey.github.io/en](https://asdalexey.github.io/en/) · [русская версия](https://asdalexey.github.io/ru/)                                                                                                   |
 | 📄 **Résumé (PDF)**         | [English](https://asdalexey.github.io/Alexey-Popov-Resume.pdf) · [Русский](https://asdalexey.github.io/Alexey-Popov-Resume-ru.pdf)                                                                              |
 | 🧠 **Ask your AI about me** | point any assistant at [`llms.txt`](https://asdalexey.github.io/llms.txt) — the full profile in one file ([EN](https://asdalexey.github.io/llms-full.txt) · [RU](https://asdalexey.github.io/llms-full.ru.txt)) |
-| 💬 **Contact**              | [Telegram @ASDAlexey](https://t.me/ASDAlexey) · [LinkedIn](https://www.linkedin.com/in/alexey-popov-7988a874/) · ASDAlexey@yandex.ru                                                                            |
+| 💬 **Contact**              | [Telegram @ASDAlexey](https://t.me/ASDAlexey) · [LinkedIn](https://www.linkedin.com/in/alexey-popov-7988a874/) · [TenChat](https://tenchat.ru/asdalexey) · ASDAlexey@yandex.ru                                  |
 
 ---
 
