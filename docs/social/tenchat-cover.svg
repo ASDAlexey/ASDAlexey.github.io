@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 800 200" role="img" aria-labelledby="title">
+  <title id="title">Alexey Popov — Senior Frontend Developer, Tech Lead</title>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#111c16"/>
+      <stop offset=".48" stop-color="#0a0e0d"/>
+      <stop offset="1" stop-color="#101914"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#368c56" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#368c56" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#458361"/>
+      <stop offset=".54" stop-color="#254936"/>
+      <stop offset="1" stop-color="#3c7454"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-.15" y="-.7" width="1.3" height="2.4">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <rect width="800" height="200" fill="url(#background)"/>
+  <ellipse cx="556" cy="177" rx="303" ry="76" fill="url(#glow)"/>
+  <g font-family="Menlo, monospace">
+    <g fill="#70a785" opacity=".17" font-size="10">
+      <text x="17" y="27">import {</text>
+      <text x="29" y="46">Store,</text>
+      <text x="29" y="65">signal,</text>
+      <text x="17" y="84">} from '@ngrx/store';</text>
+      <text x="17" y="123">// performance</text>
+      <text x="17" y="142">computed()</text>
+      <text x="17" y="161">inject()</text>
+      <text x="17" y="180">effect(() =&gt; {})</text>
+      <text x="17" y="199">OnPush</text>
+      <text x="707" y="87">@Component({</text>
+      <text x="624" y="106">selector: 'app-dashboard',</text>
+      <text x="671" y="125">templateUrl: './…',</text>
+    </g>
+    <rect x="207.5" y="46.5" width="324" height="107" rx="10" fill="#0a100d" fill-opacity=".42" stroke="url(#frame)"/>
+    <text x="227" y="73" fill="#eff5ef" font-size="19" font-weight="700">Alexey Popov</text>
+    <text x="227" y="91" fill="#91c5a4" font-size="10.5">Angular · NgRx · Performance · CI/CD · 14+ yrs</text>
+    <text x="622" y="114" text-anchor="end" fill="#f0f6f1" font-size="24" font-weight="700">Senior Frontend Developer</text>
+    <text x="622" y="140" text-anchor="end" fill="#65cc82" opacity=".55" filter="url(#soft-glow)" font-size="31" font-weight="700" aria-hidden="true">Tech Lead</text>
+    <text x="622" y="140" text-anchor="end" fill="#69cc84" font-size="31" font-weight="700">Tech Lead</text>
+    <text x="622" y="175" text-anchor="end" fill="#739782" opacity=".65" font-size="9">› await pipeline.run({ onPush: true })</text>
+  </g>
+</svg>
