@@ -1,5 +1,10 @@
 @use 'styles/typography' as t;
 
+// The host is created next to the project card, inside the card grid; it must not take a grid cell.
+:host {
+  display: contents;
+}
+
 // Native <dialog> stretched to fill the viewport so any click outside the figure (and on the
 // ::backdrop) lands on the dialog itself and closes it. The visible dark wash lives on ::backdrop;
 // the dialog box stays transparent.

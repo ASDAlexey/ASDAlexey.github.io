@@ -150,7 +150,7 @@ export const PROJECTS: readonly Project[] = [
     tags: ['Vitest', 'Stryker', 'Bun', 'Node.js', 'TypeScript', 'RxJS'],
     featured: true,
     gallery: 'vitest-auto-spy',
-    imageAlt: $localize`:@@proj.vas.img.alt:vitest-auto-spy — one API, three runtimes diagram`,
+    imageAlt: $localize`:@@proj.vas.img.alt:vitest-auto-spy — from a class to a passing test: create a spy, set its answer, check the call`,
   },
   {
     name: 'SundayRun',
