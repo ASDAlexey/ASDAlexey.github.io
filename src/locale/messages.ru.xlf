@@ -347,8 +347,8 @@
         <target>Типобезопасный авто-мокинг для Vitest — идейный наследник jest-auto-spies и прямая замена ему и jasmine-auto-spies. Один API, четыре раннера: одни и те же хелперы работают в Vitest, Bun (bun:test), Node.js (node:test) и Rstest через сменный MockAdapter. Полностью типизированные спаи из класса (createSpyFromClass) или из одного лишь TypeScript-типа (createAutoMock, на Proxy — без инстанцирования класса), управление с учётом возвращаемого типа для промисов, Observable и сигналов, calledWith-диспетчинг и DI-хелперы для Angular, NestJS, React, Vue и Svelte. В комплекте CLI — doctor находит дефекты тестов, которые никогда не роняют прогон, perf показывает, куда уходит процессорное время тестов, и валит CI на медленном файле, — а также 57 правил ESLint и AGENTS.md для ИИ-агентов. Ноль зависимостей, 100% покрытие и ~91% мутационного скора Stryker с еженедельной перепроверкой. Работает в продакшене на коммерческих Angular-монорепо — 2 000+ спек переведены на него с Jest — и набирает ~28 тыс. скачиваний в npm в месяц.</target>
       </trans-unit>
       <trans-unit id="proj.vas.img.alt" datatype="html">
-        <source>vitest-auto-spy — one API, three runtimes diagram</source>
-        <target>vitest-auto-spy — схема «один API, три рантайма»</target>
+        <source>vitest-auto-spy — from a class to a passing test: create a spy, set its answer, check the call</source>
+        <target>vitest-auto-spy — от класса до зелёного теста: создать шпиона, задать ответ, проверить вызов</target>
       </trans-unit>
       <trans-unit id="proj.sundayrun.badge" datatype="html">
         <source>Web · Community</source>
