@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 
-import { ASK_AI_PROMPT, COPIED_RESET_MS, LLMS_INDEX_URL } from './ask-ai.constant';
+import { ASK_AI_PROMPT, ASK_AI_QUESTIONS, COPIED_RESET_MS, LLMS_INDEX_URL, LLMS_PROFILE_URL } from './ask-ai.constant';
 
 // Deliberately rxjs-free: it is the only initial-bundle code that would pull rxjs into main.js.
 @Component({ selector: 'app-ask-ai', templateUrl: './ask-ai.html', styleUrl: './ask-ai.scss' })
@@ -11,6 +11,9 @@ export class AskAi {
 
   readonly copied = signal(false);
   readonly llmsUrl = LLMS_INDEX_URL;
+  readonly profileUrl = LLMS_PROFILE_URL;
+  readonly prompt = ASK_AI_PROMPT;
+  readonly questions = ASK_AI_QUESTIONS;
   #resetTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {

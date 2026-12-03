@@ -1,14 +1,59 @@
-<p class="ask-ai">
-  <span i18n="@@hero.ai.lead">Hiring? Ask your AI assistant about me —</span>
-  <button class="ask-ai__action" type="button" (click)="copyPrompt()">
-    <span aria-live="polite">
-      @if (copied()) {
-        <span i18n="@@hero.ai.copied">prompt copied</span>
-      } @else {
-        <span i18n="@@hero.ai.copy">copy the prompt</span>
-      }
-    </span>
-  </button>
-  <span aria-hidden="true">·</span>
-  <a class="ask-ai__action" i18n="@@hero.ai.llms" rel="noreferrer" target="_blank" [href]="llmsUrl">llms.txt</a>
-</p>
+<section aria-labelledby="ask-ai-title" class="ask-ai">
+  <p class="ask-ai__eyebrow">
+    <span aria-hidden="true" class="ask-ai__pulse"></span>
+    <span i18n="@@hero.ai.eyebrow">For recruiters &amp; hiring managers</span>
+  </p>
+  <h2 class="ask-ai__title" i18n="@@hero.ai.title" id="ask-ai-title">Ask your AI assistant about me</h2>
+  <p class="ask-ai__desc" i18n="@@hero.ai.desc">
+    Paste it into ChatGPT, Claude or Gemini — the assistant reads my profile and answers from facts only.
+  </p>
+
+  <div class="ask-ai__prompt">
+    <div class="ask-ai__bar">
+      <span class="ask-ai__label" i18n="@@hero.ai.promptLabel">prompt</span>
+      <button class="ask-ai__copy" type="button" [class.ask-ai__copy_done]="copied()" (click)="copyPrompt()">
+        <svg
+          aria-hidden="true"
+          class="ask-ai__copy-icon"
+          fill="none"
+          height="14"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          width="14"
+        >
+          @if (copied()) {
+            <path d="M5 12.5 10 17.5 19 7" stroke-linecap="round" stroke-linejoin="round" />
+          } @else {
+            <rect height="13" rx="2" width="13" x="8" y="8" />
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+          }
+        </svg>
+        <span aria-live="polite">
+          @if (copied()) {
+            <span i18n="@@hero.ai.copiedBtn">Copied</span>
+          } @else {
+            <span i18n="@@hero.ai.copyBtn">Copy</span>
+          }
+        </span>
+      </button>
+    </div>
+    <p class="ask-ai__text">
+      <span aria-hidden="true" class="ask-ai__sign">&gt;</span>{{ prompt }}<span aria-hidden="true" class="ask-ai__caret"></span>
+    </p>
+  </div>
+
+  <p class="ask-ai__examples-label" i18n="@@hero.ai.examples">Then ask, for example</p>
+  <ul class="ask-ai__questions">
+    @for (question of questions; track question) {
+      <li class="ask-ai__question">{{ question }}</li>
+    }
+  </ul>
+
+  <p class="ask-ai__foot">
+    <span i18n="@@hero.ai.raw">Or open the profile directly:</span>
+    <a class="ask-ai__link" i18n="@@hero.ai.llms" rel="noreferrer" target="_blank" [href]="llmsUrl">llms.txt</a>
+    <span aria-hidden="true">·</span>
+    <a class="ask-ai__link" i18n="@@hero.ai.full" rel="noreferrer" target="_blank" [href]="profileUrl">full profile</a>
+  </p>
+</section>

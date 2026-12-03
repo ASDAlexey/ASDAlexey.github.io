@@ -47,6 +47,10 @@
         <app-icon name="max" [size]="18" />
         <span i18n="@@hero.cta.max">MAX</span>
       </a>
+      <a appPointerTrack class="btn btn--ghost btn--lg" rel="noreferrer" target="_blank" [href]="profile.tenchat">
+        <app-icon name="tenchat" [size]="18" />
+        <span i18n="@@hero.cta.tenchat">TenChat</span>
+      </a>
       <a appPointerTrack class="btn btn--ghost btn--lg" download rel="noreferrer" target="_blank" [href]="profile.resume">
         <app-icon name="resume" [size]="18" />
         <span i18n="@@hero.resume">Résumé</span>
@@ -55,11 +59,12 @@
 
     <p class="hero__hint">{{ profile.hint }}</p>
 
-    <app-ask-ai />
-
     <app-route-map />
 
-    <app-hero-showcase />
+    <div class="hero__duo">
+      <app-hero-showcase class="hero__showcase" />
+      <app-ask-ai class="hero__ask" />
+    </div>
 
     <div appScrollReveal class="stats reveal--stagger">
       @for (stat of stats; track stat.caption) {
