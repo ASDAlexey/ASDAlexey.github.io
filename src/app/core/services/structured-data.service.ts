@@ -106,7 +106,7 @@ export class StructuredDataService {
       description,
       // Portrait first: it is what a Person rich result wants. The social
       // banner stays as a second option for consumers that prefer 1200×630.
-      image: [`${url}avatar.webp`, `${PROFILE.siteUrl}/og-image.png`],
+      image: [`${url}portrait.webp`, `${PROFILE.siteUrl}/og-image.png`],
       email: `mailto:${PROFILE.email}`,
       nationality: { '@type': 'Country', name: 'Russia' },
       sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.telegram, PROFILE.max],

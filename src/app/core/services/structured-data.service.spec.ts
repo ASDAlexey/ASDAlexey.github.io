@@ -60,7 +60,7 @@ describe(StructuredDataService, () => {
         {
           name: PROFILE.name,
           alternateName: ['Alexey Popov', 'Алексей Попов', PROFILE.handle],
-          image: [`${url}avatar.webp`, 'https://asdalexey.github.io/og-image.png'],
+          image: [`${url}portrait.webp`, 'https://asdalexey.github.io/og-image.png'],
           email: `mailto:${PROFILE.email}`,
           sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.telegram, PROFILE.max],
         },
