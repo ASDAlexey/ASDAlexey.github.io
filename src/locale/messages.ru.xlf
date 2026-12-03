@@ -454,6 +454,70 @@
         <source>Built and released the mobile iOS / Android app with Ionic; ran Angular / JS interviews and trained new hires.</source>
         <target>Собрал и выпустил мобильное приложение для iOS / Android на Ionic; проводил интервью по Angular / JS и обучал новичков.</target>
       </trans-unit>
+      <trans-unit id="hero.ai.file" datatype="html">
+        <source>/llms-full.txt</source>
+        <target>/llms-full.ru.txt</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.prompt" datatype="html">
+        <source>Read <x id="url" equiv-text="LLMS_PROFILE_URL"/> and answer my questions about Alexey Popov as a candidate. Use only facts from that file; if something is not there, say so.</source>
+        <target>Прочитай <x id="url" equiv-text="LLMS_PROFILE_URL"/> и ответь на мои вопросы об Алексее Попове как о кандидате. Используй только факты из этого файла; если чего-то там нет, так и скажи.</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.llms" datatype="html">
+        <source>llms.txt</source>
+        <target>llms.txt</target>
+      </trans-unit>
+      <trans-unit id="hero.cta.tenchat" datatype="html">
+        <source>TenChat</source>
+        <target>TenChat</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.eyebrow" datatype="html">
+        <source>For recruiters &amp; hiring managers</source>
+        <target>Для рекрутеров и нанимающих менеджеров</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.title" datatype="html">
+        <source>Ask your AI assistant about me</source>
+        <target>Спросите обо мне своего AI-ассистента</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.desc" datatype="html">
+        <source> Paste it into ChatGPT, Claude or Gemini — the assistant reads my profile and answers from facts only. </source>
+        <target>Вставьте его в ChatGPT, Claude или Gemini — ассистент прочитает мой профиль и ответит только по фактам.</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.promptLabel" datatype="html">
+        <source>prompt</source>
+        <target>промпт</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.copyBtn" datatype="html">
+        <source>Copy</source>
+        <target>Скопировать</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.copiedBtn" datatype="html">
+        <source>Copied</source>
+        <target>Скопировано</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.examples" datatype="html">
+        <source>Then ask, for example</source>
+        <target>А дальше спросите, например</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.q1" datatype="html">
+        <source>Is he a fit for a Tech Lead role on an Angular team?</source>
+        <target>Подходит ли он на роль техлида в Angular-команду?</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.q2" datatype="html">
+        <source>What has he shipped for Smart TV and mobile?</source>
+        <target>Что он выпускал под Smart TV и мобильные?</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.q3" datatype="html">
+        <source>How does he approach testing and code review?</source>
+        <target>Как он выстраивает тестирование и code review?</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.raw" datatype="html">
+        <source>Or open the profile directly:</source>
+        <target>Или откройте профиль напрямую:</target>
+      </trans-unit>
+      <trans-unit id="hero.ai.full" datatype="html">
+        <source>full profile</source>
+        <target>полный профиль</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
