@@ -109,6 +109,7 @@ Full-stack трекер бега для iOS и Android, сделан в один
 - Email: ASDAlexey@yandex.ru
 - Telegram: https://t.me/ASDAlexey
 - MAX: https://max.ru/u/f9LHodD0cOIvsoWjpCYHxdF8aiJ7csO8bFyeafox3xVes4OWbQgToULJSRE
+- TenChat: https://tenchat.ru/asdalexey
 - GitHub: https://github.com/ASDAlexey
 - LinkedIn: https://www.linkedin.com/in/alexey-popov-7988a874/
 - Portfolio: https://asdalexey.github.io
