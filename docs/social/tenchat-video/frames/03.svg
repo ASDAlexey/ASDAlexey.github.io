@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#111c16"/><stop offset=".48" stop-color="#0a0e0d"/><stop offset="1" stop-color="#101914"/></linearGradient>
+<radialGradient id="g"><stop stop-color="#368c56" stop-opacity=".28"/><stop offset="1" stop-color="#368c56" stop-opacity="0"/></radialGradient>
+<filter id="s" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation="10"/></filter>
+<clipPath id="r"><rect width="1920" height="1080"/></clipPath></defs>
+<rect width="1920" height="1080" fill="url(#b)"/><ellipse cx="1340" cy="980" rx="900" ry="300" fill="url(#g)"/>
+<g font-family="Menlo, monospace" fill="#70a785" opacity=".13" font-size="26"></g>
+<g font-family="Menlo, monospace"><text x="160" y="200" font-size="30" font-weight="400" fill="#739782" text-anchor="start" opacity="1">// масштаб</text><text x="160" y="420" font-size="170" font-weight="700" fill="#69cc84" text-anchor="start" opacity="1">~4M</text><text x="160" y="500" font-size="40" font-weight="400" fill="#91c5a4" text-anchor="start" opacity="1">веб-пользователей</text><text x="160" y="740" font-size="44" font-weight="400" fill="#eff5ef" text-anchor="start" opacity="1">Производительность там, где каждая миллисекунда видна</text><text x="1000" y="420" font-size="170" font-weight="700" fill="#69cc84" text-anchor="start" opacity="1">~100k</text><text x="1000" y="500" font-size="40" font-weight="400" fill="#91c5a4" text-anchor="start" opacity="1">Smart TV устройств</text><text x="160" y="560" font-size="32" font-weight="400" fill="#739782" text-anchor="start" opacity="1">стриминговый сервис</text></g></svg>
