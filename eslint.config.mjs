@@ -15,6 +15,7 @@ export default createEslintConfig({
     'src/**/*.generated.ts',
     '_legacy/**',
     'content/**',
+    'docs/**',
     'scripts/**',
     'seo/**',
     'static/**',
