@@ -4,7 +4,7 @@
 > Приватный master с полными деталями — в `PORTFOLIO.md` (не публиковать).
 
 - **GitHub:** https://github.com/ASDAlexey
-- **LinkedIn:** https://www.linkedin.com/in/alexey-popov-7988a874/
+- **LinkedIn:** https://www.linkedin.com/in/alexey-popov-ai/
 - **Site:** https://asdalexey.github.io/litely/
 - **Email:** ASDAlexey@yandex.ru
 - **Location:** Russia — Taganrog (UTC+3)
@@ -25,14 +25,13 @@
 ## 1. Tech Stack / Навыки
 
 **Core:** Angular (4 → 22), TypeScript, RxJS, NgRx, Angular Signals, HTML/SCSS, BEM
-**Architecture:** Nx monorepo, micro-frontends (single-spa), multi-tenancy, zoneless, standalone components, OnPush, design systems & published shared-library monorepo, type-safe API layer (OpenAPI/Orval codegen + zod runtime validation; signal `httpResource` for reads, `HttpClient` for mutations), ControlValueAccessor, clean architecture (domain/data/features)
+**Architecture:** Nx monorepo, micro-frontends (Native Federation), multi-tenancy, zoneless, standalone components, OnPush, design systems & published shared-library monorepo, type-safe API layer (OpenAPI/Orval codegen + zod runtime validation; signal `httpResource` for reads, `HttpClient` for mutations), ControlValueAccessor, clean architecture (domain/data/features)
 **Platforms:** Web SSR (@angular/ssr), Smart TV (Tizen / webOS, spatial navigation), Mobile (Ionic, iOS/Android), Desktop (Tauri)
 **CI/CD & Infra:** GitLab CI/CD (reusable templates, nx affected, test sharding, auto-semver, idempotent dual-registry npm publishing, custom approval gates, Figma-token drift checks), Docker (multi-stage Dockerfiles), Nginx (reverse-proxy, runtime config), Kubernetes / Kustomize, feature flags
 **Backend / Other:** Node.js, REST, WebSocket, SQLite, Rust (AI-assisted)
 **Testing (сильная сторона):** Jest, Vitest — **поднял проект до 90%+ покрытия** unit-тестами (100% на общих библиотеках), свой код держу не ниже; собственный auto-spy; coverage gates в CI; TestBed, мокинг, тест-архитектура
 **Tools:** Bun, ESLint (+ кастомный local-плагин), мультиплагинный Prettier, Stylelint, madge, jscpd, Orval, Sentry, Plotly, Leaflet, Turf, Ag-grid, CKEditor
-**AI-assisted development:** power user of **Claude Code** — автор кастомных skills, agents и hooks (конвенции проекта, кодген, token-optimization), включая **скилл авто-код-ревью** для огромных Angular MR. Конфиг/скиллы: https://github.com/ASDAlexey/claude
-
+**AI-assisted development:** power user of **Claude Code** — автор кастомных skills, agents и hooks (конвенции проекта, кодген, token-optimization), включая **скилл авто-код-ревью** для огромных Angular MR.
 **Leadership:** ведёт команду из **9 штатных фронтендеров** (нанял сам) + **~6 на субподряде** (15+ инженеров) · **70+ собеседований** · нанял отдельного код-ревьюера, сам ревьюит код подрядчиков · процесс code-review (включая **AI авто-ревью** больших MR) · инженерные стандарты · менторинг · drives AI-assisted workflows
 
 ---
@@ -59,7 +58,7 @@ Tech Lead / Senior Frontend Developer — 14+ years, Angular across every platfo
 - 🔬 Building **vitest-auto-spy** — typed auto-mocking for Vitest (the missing jest-auto-spies)
 - 🧠 Power user of **Claude Code** — custom skills, agents & hooks; built an **AI code-review** skill that handles huge Angular MRs
 
-**Stack:** Angular · NgRx · TypeScript · RxJS · Nx · single-spa · WebSocket · Jest/Vitest · GitLab CI/CD · Docker · Nginx · Node.js · Rust (AI-assisted)
+**Stack:** Angular · NgRx · TypeScript · RxJS · Nx · WebSocket · Jest/Vitest · GitLab CI/CD · Docker · Nginx · Node.js · Rust (AI-assisted)
 ```
 
 ---
@@ -93,11 +92,11 @@ I've shipped Angular on every platform there is: web (SSR), Smart TV (Samsung/LG
 • Litely — my own cross-platform desktop app (Tauri + Angular) for batch image/video/PDF compression.
 • vitest-auto-spy — open-source typed auto-mocking utility for Vitest.
 
-🎓 Background in physics & mathematics (M.Sc., GPA 4.97/5) — where the structured, performance-first mindset comes from.
+🎓 Background in physics & mathematics (5-year specialist degree, GPA 4.97/5) — where the structured, performance-first mindset comes from.
 
-Core stack: Angular (2 → 22, every version since launch), NgRx, Signals, RxJS, single-spa, Orval, zod, WebSockets, AG-Grid, Jest, Vitest, Nx, GitLab CI/CD, Docker, Nginx, Node.js, Bun.
+Core stack: Angular (2 → 22, every version since launch), NgRx, Signals, RxJS, Orval, zod, WebSockets, AG-Grid, Jest, Vitest, Nx, GitLab CI/CD, Docker, Nginx, Node.js, Bun.
 
-Open to Senior / Lead Angular roles (remote / relocation).
+Open to Senior / Lead Angular roles (remote only).
 📂 github.com/ASDAlexey · 🌐 asdalexey.github.io
 ```
 
@@ -129,9 +128,9 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 ## 4. Опыт работы (для hh и LinkedIn)
 
 ### Senior Frontend Developer / Tech Lead (Angular) · удалённо · май 2023 – н.в.
-Крупное Angular-приложение: Nx-монорепо, micro-frontends (single-spa), NgRx.
+Крупное Angular-приложение: Nx-монорепо, micro-frontends, NgRx.
 
-- Спроектировал и развиваю масштабное Angular-приложение: **Nx-монорепо**, **micro-frontend** архитектура (single-spa), **NgRx + Angular Signals**, zoneless, OnPush, дизайн-система и общие библиотеки.
+- Спроектировал и развиваю масштабное Angular-приложение: **Nx-монорепо**, **micro-frontend** архитектура, **NgRx + Angular Signals**, zoneless, OnPush, дизайн-система и общие библиотеки.
 - Реализую фичи на Angular под **разные платформы** — web (SSR), Smart TV (Samsung/LG/Hisense), mobile (Ionic), desktop — общий код и платформенные адаптации.
 - Провёл **сквозную миграцию авторизации** крупного медиа-продукта с legacy-провайдера на корпоративный SSO — одновременно на web (SSR) и Smart TV: сессии и heartbeat, короткоживущие токены, HTTP-интерсепторы, гостевой вход, mixed-режим, новый механизм refresh-token. Поэтапная раскатка под фича-флагами с последующей зачисткой ключей и мёртвых веток.
 - Реализовал **управление устройствами и сессиями** по WebSocket: команды логина/логаута, установка активного профиля, миграция списка и удаления устройств на REST, замещение устройств при входе, лимиты устройств по подписке.
@@ -146,7 +145,7 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 - **Unit-тесты (Jest/Vitest)** — моя сильная сторона: **поднял проект до 90%+ покрытия** и держу свой код не ниже этой планки.
 - **Руковожу командой из 9 штатных фронтендеров** (нанял всю команду сам) **+ ~6 на субподряде** (15+ инженеров): провёл **70+ технических собеседований**, нанял отдельного код-ревьюера, сам ревьюю код подрядчиков, выстроил процесс code-review и инженерные стандарты.
 - Внедрил **AI-assisted разработку**: написал кастомные скиллы/агентов/хуки для **Claude Code** (конвенции проекта, кодген, экономия токенов), включая **скилл авто-код-ревью** для огромных Angular MR — ускорил рутину и стандартизировал код.
-- Стек: Angular 22, single-spa, NgRx, Angular Signals, TypeScript, RxJS, Orval, zod, httpResource, Node.js, WebSocket, Nx, GitLab CI/CD, Docker, Nginx, Bun.
+- Стек: Angular 22, NgRx, Angular Signals, TypeScript, RxJS, Orval, zod, httpResource, Node.js, WebSocket, Nx, GitLab CI/CD, Docker, Nginx, Bun.
 
 ### The 5th Kind — Tech Lead / Senior Frontend (Angular) · США, удалённо · 2019–2023
 Распределённая система управления цифровыми ассетами (документы, аудио, видео) для совместной работы.
@@ -191,7 +190,6 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 
 ### Claude Code config & skills
 - Кастомные skills / agents / hooks для **Claude Code** — конвенции проекта, кодген, token-optimization.
-- Репо: https://github.com/ASDAlexey/claude
 
 ---
 
