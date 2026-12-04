@@ -28,10 +28,10 @@ I've shipped Angular on every platform there is: web (SSR), Smart TV (Samsung/LG
 
 • vitest-auto-spy — open-source typed auto-mocking utility for Vitest.
 
-🎓 Background in physics & mathematics (M.Sc., GPA 4.97/5) — where the structured, performance-first mindset comes from.
+🎓 Background in physics & mathematics (5-year specialist degree, GPA 4.97/5) — where the structured, performance-first mindset comes from.
 
-Core stack: Angular (2 → 22, every version since launch), NgRx, RxJS, single-spa, WebSockets, AG-Grid, Jest, Vitest, Nx, GitLab CI/CD, Docker, Nginx, Node.js.
+Core stack: Angular (2 → 22, every version since launch), NgRx, RxJS, WebSockets, AG-Grid, Jest, Vitest, Nx, GitLab CI/CD, Docker, Nginx, Node.js.
 
-Open to Senior / Lead Angular roles (remote / relocation).
+Open to Senior / Lead Angular roles (remote only).
 
 📂 github.com/ASDAlexey · 🌐 asdalexey.github.io
