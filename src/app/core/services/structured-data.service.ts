@@ -109,7 +109,7 @@ export class StructuredDataService {
       image: [`${url}portrait.webp`, `${PROFILE.siteUrl}/og-image.png`],
       email: `mailto:${PROFILE.email}`,
       nationality: { '@type': 'Country', name: 'Russia' },
-      sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.telegram, PROFILE.max, PROFILE.tenchat],
+      sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.habr, PROFILE.telegram, PROFILE.max, PROFILE.tenchat],
       hasOccupation: { '@type': 'Occupation', name: jobTitle, skills: OCCUPATION_SKILLS },
       knowsAbout: KNOWS_ABOUT,
       knowsLanguage: KNOWS_LANGUAGE,
