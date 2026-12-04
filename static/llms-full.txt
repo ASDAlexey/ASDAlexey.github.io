@@ -13,7 +13,7 @@
 
 Tech Lead and Senior Frontend Developer with **14+ years** of commercial experience, 11+ of them on Angular (v2 → v22). I architect large Angular applications end-to-end and ship one stack across every platform: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) and Desktop (Tauri + Rust)**.
 
-I built a frontend team from one engineer to nine across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.
+I built a frontend team from one engineer to eleven across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD; I also accept the merge requests of 6–7 full-time contractors. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.
 
 ## Key Experience
 
@@ -21,7 +21,7 @@ I built a frontend team from one engineer to nine across three directions, have 
 - Architecture at scale — Nx monorepos up to 5 apps and 81 libraries; an OpenAPI-first API layer generated with Orval and validated by zod; multi-tenant Angular 22 applications, zoneless and signal-based throughout.
 - Performance — a streaming service at ~4M web users and ~100k TV devices; multi-select on large virtualized lists made ~200× faster; OnPush and immutability applied across whole codebases.
 - Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; two monorepos moved from Jest to Vitest; Stryker mutation testing sharded in CI with an incremental cache; GitLab CI/CD built from scratch with test sharding, affected-only builds and quality gates.
-- Teams and releases — a frontend team grown from one engineer to nine across three directions over 70+ interviews, and the release owned for all of them.
+- Teams and releases — a frontend team grown from one engineer to eleven across three directions over 70+ interviews, and the release owned for all of them.
 
 ## Core Skills
 
