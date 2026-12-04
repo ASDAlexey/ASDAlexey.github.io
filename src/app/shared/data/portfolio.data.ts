@@ -15,9 +15,10 @@ export const PROFILE = {
   telegram: 'https://t.me/ASDAlexey',
   max: 'https://max.ru/u/f9LHodD0cOIvsoWjpCYHxdF8aiJ7csO8bFyeafox3xVes4OWbQgToULJSRE',
   tenchat: 'https://tenchat.ru/asdalexey',
+  habr: 'https://career.habr.com/alexey-popov-ai',
   github: 'https://github.com/ASDAlexey',
-  linkedin: 'https://www.linkedin.com/in/alexey-popov-7988a874/',
-  linkedinRecommendations: 'https://www.linkedin.com/in/alexey-popov-7988a874/details/recommendations/?detailScreenTabIndex=0',
+  linkedin: 'https://www.linkedin.com/in/alexey-popov-ai/',
+  linkedinRecommendations: 'https://www.linkedin.com/in/alexey-popov-ai/details/recommendations/?detailScreenTabIndex=0',
   // Root-absolute: both PDFs live in `static/` and are copied to the site root once,
   // not into `/en/` and `/ru/` (see scripts/assemble-dist.mjs).
   resume: $localize`:@@hero.resume.file:/Alexey-Popov-Resume.pdf`,
@@ -42,6 +43,7 @@ export const STATS: readonly Stat[] = [
 export const SOCIALS: readonly SocialLink[] = [
   { label: 'GitHub', href: PROFILE.github, icon: 'github' },
   { label: 'LinkedIn', href: PROFILE.linkedin, icon: 'linkedin' },
+  { label: $localize`:@@social.habr:Habr Career`, href: PROFILE.habr, icon: 'habr' },
   { label: 'Telegram', href: PROFILE.telegram, icon: 'telegram' },
   { label: 'MAX', href: PROFILE.max, icon: 'max' },
   { label: 'TenChat', href: PROFILE.tenchat, icon: 'tenchat' },
@@ -141,7 +143,7 @@ export const PROJECTS: readonly Project[] = [
   {
     name: 'vitest-auto-spy',
     badge: $localize`:@@proj.vas.badge:Library · Open Source`,
-    description: $localize`:@@proj.vas.desc:Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies and a drop-in replacement for it and jasmine-auto-spies. One API, four runners: the same helpers run on Vitest, Bun (bun:test), Node.js (node:test) and Rstest behind a swappable MockAdapter. Fully-typed spies from a class (createSpyFromClass) or from a TypeScript type alone (createAutoMock, Proxy-based — never instantiates the class), return-type-aware controls for promises, Observables and signals, calledWith dispatch, and DI helpers for Angular, NestJS, React, Vue and Svelte. Ships a CLI — doctor finds suite defects that never fail a run, perf shows where test CPU time goes and fails CI on a slow file — plus 57 ESLint rules and an AGENTS.md for coding agents. Zero runtime dependencies, 100% coverage and a ~91% Stryker mutation score, re-checked weekly. In production across commercial Angular monorepos — 2,000+ spec files moved onto it from Jest — and at ~28k npm downloads a month.`,
+    description: $localize`:@@proj.vas.desc:Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies and a drop-in replacement for it and jasmine-auto-spies. One API, four runners: the same helpers run on Vitest, Bun (bun:test), Node.js (node:test) and Rstest behind a swappable MockAdapter. Fully-typed spies from a class (createSpyFromClass) or from a TypeScript type alone (createAutoMock, Proxy-based — never instantiates the class), return-type-aware controls for promises, Observables and signals, calledWith dispatch, and DI helpers for Angular, NestJS, React, Vue and Svelte. Ships a CLI — doctor finds suite defects that never fail a run, perf shows where test CPU time goes and fails CI on a slow file — plus 57 ESLint rules and an AGENTS.md for coding agents. Zero runtime dependencies, 100% coverage and a ~91% Stryker mutation score, re-checked weekly. In production across commercial Angular monorepos — 2,000+ spec files moved onto it from Jest — and at 100k+ npm downloads, ~22k a month.`,
     links: [
       { label: 'Live', href: 'https://asdalexey.github.io/vitest-auto-spy/' },
       { label: 'npm', href: 'https://www.npmjs.com/package/vitest-auto-spy' },
@@ -157,7 +159,7 @@ export const PROJECTS: readonly Project[] = [
     badge: $localize`:@@proj.sundayrun.badge:Web · Community`,
     description: $localize`:@@proj.sundayrun.desc:In real-world use: it runs the weekly park races for a community club in Taganrog — 300+ runners a year. The whole race happens inside the app. A built-in stopwatch times finishers on-site, the offline-first PWA keeps working with no connectivity and syncs on the way back, and results publish themselves to the site in one atomic commit — official-format PDF protocol included, generated in the browser. Around it sits the archive of every run since 2019: records, ratings, year reviews, head-to-heads, the gap to the record and to the group leader. Runners load a GPX recording from their watch to see their own track and splits on the course map, and build a pace plan with target splits to share. Zoneless Angular, ~820 tests at 100% coverage.`,
     links: [
-      { label: 'Live', href: 'https://asdalexey.github.io/sundayrun/ru/' },
+      { label: 'Live', href: 'https://asdalexey.github.io/sundayrun/' },
       { label: 'GitHub', href: 'https://github.com/ASDAlexey/sundayrun' },
     ],
     tags: ['Angular 22', 'PWA · offline-first', 'Bun', 'Vitest', 'pdfmake', 'GitHub Pages'],

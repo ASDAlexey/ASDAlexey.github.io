@@ -1,0 +1,239 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-cyrillic.woff2') format('woff2');
+        font-family: Inter;
+        unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-latin.woff2') format('woff2');
+        font-family: Inter;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+        font-family: JBM;
+        unicode-range: U+0400-045F;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+        font-family: JBM;
+      }
+      :root {
+        --bg: #060607;
+        --surface: #131316;
+        --border: #232329;
+        --text: #f2f2f0;
+        --text2: #a2a2a0;
+        --muted: #82827f;
+        --accent: #f5a524;
+        --accent-light: #fcd34d;
+        --accent-warm: #fb8c3c;
+        --green: #34d399;
+        --line: rgba(245, 165, 36, 0.32);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: var(--h);
+        overflow: hidden;
+        background: var(--bg);
+      }
+      body {
+        position: relative;
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono {
+        font-family: JBM, monospace;
+      }
+
+      :root {
+        --h: 520px;
+      }
+      .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(600px 320px at 85% 0%, rgba(245, 165, 36, 0.18), transparent 70%);
+      }
+      .frame {
+        position: absolute;
+        inset: 18px;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .wrap {
+        display: grid;
+        position: absolute;
+        grid-template-columns: 1fr 520px;
+        align-items: center;
+        inset: 0;
+        padding: 52px 60px;
+        gap: 40px;
+      }
+      .k {
+        color: var(--green);
+        font-size: 15px;
+        letter-spacing: 2.5px;
+      }
+      h2 {
+        margin-top: 14px;
+        font-weight: 800;
+        font-size: 46px;
+        line-height: 1.02;
+        letter-spacing: -2px;
+        white-space: nowrap;
+      }
+      h2 em {
+        background: linear-gradient(90deg, var(--accent-light), var(--accent-warm));
+        -webkit-background-clip: text;
+        color: transparent;
+        font-style: normal;
+      }
+      .lead {
+        margin-top: 18px;
+        color: var(--text2);
+        font-size: 21px;
+        line-height: 1.45;
+      }
+      .q {
+        display: flex;
+        flex-direction: column;
+        margin-top: 22px;
+        gap: 9px;
+      }
+      .q span {
+        align-self: flex-start;
+        padding: 6px 13px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(19, 19, 22, 0.9);
+        color: var(--text2);
+        font-size: 14px;
+      }
+      .card {
+        overflow: hidden;
+        border: 1px solid rgba(245, 165, 36, 0.35);
+        border-radius: 16px;
+        background: #0b0b0e;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        background: #111115;
+      }
+      .top span {
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 2px;
+      }
+      .btn {
+        padding: 8px 14px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+        color: #1a1205;
+        font-weight: 700;
+        font-size: 15px;
+        font-family: Inter;
+        animation: press 6s linear infinite;
+      }
+      @keyframes press {
+        0%,
+        70% {
+          transform: scale(1);
+        }
+        74% {
+          transform: scale(0.94);
+        }
+        78%,
+        100% {
+          transform: scale(1);
+        }
+      }
+      .done {
+        display: none;
+      }
+      .txt {
+        min-height: 205px;
+        padding: 18px 20px;
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .txt b {
+        color: var(--accent);
+        font-weight: 400;
+      }
+      .t {
+        display: inline;
+        clip-path: inset(0 100% 0 0);
+      }
+      .cur {
+        display: inline-block;
+        width: 10px;
+        height: 19px;
+        background: var(--accent);
+        vertical-align: -3px;
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .ch {
+        animation: show 0.01s linear forwards;
+        opacity: 0;
+      }
+      @keyframes show {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="frame"></div>
+    <div class="wrap">
+      <div>
+        <div class="k mono">● ДЛЯ РЕКРУТЕРОВ И НАНИМАЮЩИХ МЕНЕДЖЕРОВ</div>
+        <h2>Спросите обо мне<br /><em>своего AI-ассистента</em></h2>
+        <div class="lead">Вставьте промпт в ChatGPT, Claude или Gemini — ассистент прочитает мой профиль и ответит только по фактам.</div>
+        <div class="q mono">
+          <span>Подходит ли он на роль техлида в Angular-команду?</span><span>Как он выстраивает тестирование и code review?</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="top"><span class="mono">ПРОМПТ</span><span class="btn">⧉ Скопировать</span></div>
+        <div class="txt mono" id="t"></div>
+      </div>
+    </div>
+    <script>
+      const s =
+        'Прочитай https://asdalexey.github.io/llms-full.ru.txt и ответь на мои вопросы об Алексее Попове как о кандидате. Используй только факты из этого файла; если чего-то там нет, так и скажи.';
+      const n = s.length,
+        T = 3.6;
+      document.getElementById('t').innerHTML =
+        '<b>&gt;</b> ' +
+        [...s].map((c, i) => '<span class="ch" style="animation-delay:' + (0.3 + (i * T) / n).toFixed(3) + 's">' + c + '</span>').join('') +
+        '<span class="cur"></span>';
+    </script>
+  </body>
+</html>

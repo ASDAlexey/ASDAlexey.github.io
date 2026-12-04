@@ -1,0 +1,334 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-cyrillic.woff2') format('woff2');
+        font-family: Inter;
+        unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-latin.woff2') format('woff2');
+        font-family: Inter;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+        font-family: JBM;
+        unicode-range: U+0400-045F;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+        font-family: JBM;
+      }
+      :root {
+        --bg: #060607;
+        --surface: #131316;
+        --border: #232329;
+        --text: #f2f2f0;
+        --text2: #a2a2a0;
+        --muted: #82827f;
+        --accent: #f5a524;
+        --accent-light: #fcd34d;
+        --accent-warm: #fb8c3c;
+        --green: #34d399;
+        --line: rgba(245, 165, 36, 0.32);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: var(--h);
+        overflow: hidden;
+        background: var(--bg);
+      }
+      body {
+        position: relative;
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono {
+        font-family: JBM, monospace;
+      }
+
+      :root {
+        --h: 600px;
+      }
+      .glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(520px 300px at 18% 20%, rgba(245, 165, 36, 0.18), transparent 70%),
+          radial-gradient(480px 300px at 95% 100%, rgba(59, 109, 255, 0.1), transparent 70%);
+      }
+      .frame {
+        position: absolute;
+        inset: 18px;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .grid {
+        display: grid;
+        position: absolute;
+        grid-template-columns: 470px 1fr;
+        inset: 0;
+        padding: 54px 60px;
+        gap: 44px;
+      }
+      .k {
+        color: var(--accent);
+        font-size: 16px;
+        letter-spacing: 3px;
+      }
+      .term {
+        position: relative;
+      }
+      .term::before {
+        position: absolute;
+        inset: -1px;
+        padding: 1px;
+        border-radius: 16px;
+        background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--accent) 85%, transparent 100%);
+        content: '';
+        animation: spin 8s linear forwards;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      @property --a {
+        syntax: '<angle>';
+        inherits: false;
+        initial-value: 0deg;
+      }
+      @keyframes spin {
+        to {
+          --a: 360deg;
+        }
+      }
+      h2 {
+        margin-top: 14px;
+        font-weight: 800;
+        font-size: 54px;
+        line-height: 1;
+        letter-spacing: -2.5px;
+      }
+      h2 em {
+        background: linear-gradient(90deg, var(--accent-light), var(--accent-warm));
+        -webkit-background-clip: text;
+        color: transparent;
+        font-style: normal;
+      }
+      .lead {
+        margin-top: 18px;
+        color: var(--text2);
+        font-size: 21px;
+        line-height: 1.45;
+      }
+      .nums {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 26px;
+        gap: 12px;
+      }
+      .n {
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(19, 19, 22, 0.9);
+      }
+      .n b {
+        display: block;
+        background: linear-gradient(90deg, #fff, var(--accent-light));
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 800;
+        font-size: 32px;
+        letter-spacing: -1px;
+      }
+      .n span {
+        color: var(--text2);
+        font-size: 15px;
+      }
+      .term {
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: #0b0b0e;
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(245, 165, 36, 0.06);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        padding: 13px 16px;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+        background: #111115;
+      }
+      .bar i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #2a2a30;
+      }
+      .bar i:nth-child(1) {
+        background: #ff5f57;
+      }
+      .bar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .bar i:nth-child(3) {
+        background: #28c840;
+      }
+      .bar span {
+        margin-left: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .body {
+        padding: 18px 22px;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .c {
+        display: inline-block;
+        width: 150px;
+        color: var(--text);
+      }
+      .d {
+        color: var(--muted);
+      }
+      .l {
+        white-space: nowrap;
+        animation: show 0.01s linear forwards;
+        opacity: 0;
+      }
+      @keyframes show {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .p {
+        color: var(--accent);
+      }
+      .g {
+        color: var(--green);
+      }
+      .m {
+        color: var(--muted);
+      }
+      .w {
+        color: var(--text);
+      }
+      .y {
+        color: var(--accent-light);
+      }
+      .r {
+        color: #f87171;
+      }
+      .ok {
+        animation: show 0.01s linear forwards;
+        opacity: 0;
+      }
+      .cur {
+        display: inline-block;
+        width: 10px;
+        height: 19px;
+        background: var(--accent);
+        vertical-align: -3px;
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes fill {
+        to {
+          width: 100%;
+        }
+      }
+      .prog {
+        display: inline-block;
+        width: 150px;
+        height: 9px;
+        margin: 0 8px;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #1d1d22;
+        vertical-align: 1px;
+      }
+      .prog s {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-light));
+        animation: fill 1.3s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="frame"></div>
+    <div class="grid">
+      <div>
+        <div class="k mono">● AI-FIRST TECH LEAD</div>
+        <h2>Код — руками<br />и с <em>агентами</em></h2>
+        <div class="lead">14 лет пишу код руками, теперь ещё и с агентами — от задачи до релиза. Каждый дифф разбираю сам.</div>
+        <div class="nums">
+          <div class="n"><b>1 000+</b><span>AI-ревью MR за год · 5–6 в день</span></div>
+          <div class="n"><b>230</b><span>задач через агентов</span></div>
+          <div class="n"><b>58</b><span>скиллов и 41 команда агентов</span></div>
+          <div class="n"><b>83%</b><span>конфликтов мерджа агент решает как человек</span></div>
+        </div>
+      </div>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">~/project — агенты в работе</span></div>
+        <div class="body mono" id="b"></div>
+      </div>
+    </div>
+    <script>
+      const L = [
+        ['/feature', 'план → ревью плана → код'],
+        ['/bug', 'гипотеза причины → фикс → спека'],
+        ['/spec', '100% покрытия · 0 выживших мутантов'],
+        ['/review', '2 детектора + верификатор → MR'],
+        ['/merge-default', 'мердж веток, конфликты по смыслу'],
+        ['/release-audit', 'линт · типы · сборка · тесты'],
+        ['/bump-dep', 'обновление зависимости и хвостов'],
+        ['/commit', 'коммиты группами по смыслу'],
+        ['/release', 'версия · CHANGELOG · тег'],
+      ];
+      document.getElementById('b').innerHTML =
+        L.map(([c, d], i) => {
+          const t = (0.35 + i * 0.75).toFixed(2);
+          return (
+            '<div class="l" style="animation-delay:' +
+            t +
+            's"><span class="p">❯</span> <span class="c">' +
+            c +
+            '</span><span class="d">' +
+            d +
+            '</span> <span class="g ok" style="animation-delay:' +
+            (+t + 0.5).toFixed(2) +
+            's">✓</span></div>'
+          );
+        }).join('') + '<div class="l" style="animation-delay:7.2s"><span class="p">❯</span> <span class="cur"></span></div>';
+    </script>
+  </body>
+</html>

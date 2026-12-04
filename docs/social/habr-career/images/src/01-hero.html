@@ -1,0 +1,276 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-cyrillic.woff2') format('woff2');
+        font-family: Inter;
+        unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/inter-latin.woff2') format('woff2');
+        font-family: Inter;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-cyrillic.woff2') format('woff2');
+        font-family: JBM;
+        unicode-range: U+0400-045F;
+      }
+      @font-face {
+        font-weight: 100 900;
+        src: url('/Users/alexeypopov/Desktop/projects/personal/portfolio/public/fonts/jetbrains-mono-latin.woff2') format('woff2');
+        font-family: JBM;
+      }
+      :root {
+        --bg: #060607;
+        --surface: #131316;
+        --border: #232329;
+        --text: #f2f2f0;
+        --text2: #a2a2a0;
+        --muted: #82827f;
+        --accent: #f5a524;
+        --accent-light: #fcd34d;
+        --accent-warm: #fb8c3c;
+        --green: #34d399;
+        --line: rgba(245, 165, 36, 0.32);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: var(--h);
+        overflow: hidden;
+        background: var(--bg);
+      }
+      body {
+        position: relative;
+        color: var(--text);
+        font-family: Inter, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono {
+        font-family: JBM, monospace;
+      }
+
+      :root {
+        --h: 560px;
+      }
+      .glow {
+        position: absolute;
+        inset: -200px;
+        background:
+          radial-gradient(600px 300px at 50% 30%, rgba(245, 165, 36, 0.22), transparent 70%),
+          radial-gradient(500px 260px at 85% 110%, rgba(251, 140, 60, 0.12), transparent 70%);
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 22px 22px;
+        mask: radial-gradient(700px 400px at 50% 40%, #000, transparent);
+      }
+      .frame {
+        position: absolute;
+        inset: 18px;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+      }
+      .wrap {
+        display: flex;
+        position: absolute;
+        flex-direction: column;
+        align-items: center;
+        inset: 0;
+        padding-top: 52px;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        padding: 9px 18px;
+        gap: 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(19, 19, 22, 0.85);
+        color: var(--text2);
+        font-size: 17px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+        animation: pulse 2s ease-out infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+        }
+        100% {
+          box-shadow: 0 0 0 12px rgba(52, 211, 153, 0);
+        }
+      }
+      .ai {
+        color: var(--accent-light);
+        font-weight: 700;
+      }
+      h1 {
+        margin-top: 22px;
+        background: linear-gradient(100deg, #f2f2f0 0%, #f2f2f0 40%, #fff3c4 50%, #f2f2f0 60%, #f2f2f0 100%);
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 800;
+        font-size: 96px;
+        line-height: 1;
+        letter-spacing: -3.5px;
+        animation: shine 4s linear infinite;
+      }
+      @keyframes shine {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -50% 0;
+        }
+      }
+      .role {
+        margin-top: 16px;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 30px;
+      }
+      .stats {
+        display: flex;
+        margin-top: 36px;
+        gap: 14px;
+      }
+      .stat {
+        position: relative;
+        width: 206px;
+        padding: 16px 18px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(25, 25, 29, 0.95), rgba(14, 14, 17, 0.95));
+      }
+      .stat b {
+        display: block;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 40px;
+        letter-spacing: -1.5px;
+      }
+      .stat b i {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .stat span {
+        display: block;
+        margin-top: 4px;
+        color: var(--text2);
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .stat::after {
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--accent);
+        border-radius: 16px;
+        content: '';
+        animation: lit 4s linear infinite;
+        opacity: 0;
+      }
+      .stat:nth-child(2)::after {
+        animation-delay: 0.8s;
+      }
+      .stat:nth-child(3)::after {
+        animation-delay: 1.6s;
+      }
+      .stat:nth-child(4)::after {
+        animation-delay: 2.4s;
+      }
+      .stat:nth-child(5)::after {
+        animation-delay: 3.2s;
+      }
+      .stat_hl {
+        border-color: rgba(245, 165, 36, 0.45);
+        background: linear-gradient(180deg, rgba(245, 165, 36, 0.16), rgba(20, 16, 10, 0.95));
+      }
+      .stat_hl b {
+        color: var(--accent-light);
+      }
+      @keyframes lit {
+        0% {
+          opacity: 0;
+        }
+        6% {
+          opacity: 0.9;
+        }
+        25% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .chips {
+        display: flex;
+        margin-top: 30px;
+        gap: 12px;
+      }
+      .chip {
+        padding: 7px 14px;
+        border: 1px solid rgba(245, 165, 36, 0.35);
+        border-radius: 999px;
+        background: rgba(245, 165, 36, 0.07);
+        color: var(--accent-light);
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="dots"></div>
+    <div class="frame"></div>
+    <div class="wrap">
+      <div class="pill mono">
+        <span class="dot"></span><span><span class="ai">AI-first</span> · в разработке с 2012 года · только удалённо</span>
+      </div>
+      <h1>Алексей Попов</h1>
+      <div class="role">Tech Lead фронтенда · Senior Frontend (Angular)</div>
+      <div class="stats">
+        <div class="stat stat_hl">
+          <b>14<i>+</i></b
+          ><span>лет активной<br />разработки</span>
+        </div>
+        <div class="stat">
+          <b>22 500</b><span>unit-тестов<br />в одном проекте</span>
+        </div>
+        <div class="stat">
+          <b>9</b><span>инженеров,<br />всех нанял сам</span>
+        </div>
+        <div class="stat">
+          <b>70<i>+</i></b
+          ><span>технических<br />собеседований</span>
+        </div>
+        <div class="stat">
+          <b>400<i>×</i></b
+          ><span>быстрее<br />критичный сценарий</span>
+        </div>
+      </div>
+      <div class="chips mono">
+        <span class="chip">Web · SSR</span><span class="chip">Smart TV</span><span class="chip">Mobile · Ionic</span
+        ><span class="chip">Desktop · Tauri</span><span class="chip">Node.js · NestJS</span><span class="chip">Angular 2 → 22</span>
+      </div>
+    </div>
+  </body>
+</html>
