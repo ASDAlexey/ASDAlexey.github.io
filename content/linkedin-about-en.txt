@@ -12,7 +12,7 @@ I've shipped Angular on every platform there is: web (SSR), Smart TV (Samsung/LG
 
 • Test relentlessly — Jest/Vitest as a core strength; raised a project to 90%+ unit-test coverage and hold my own code to the same bar.
 
-• Lead people — built and now lead a team of 9 frontend engineers (hired every one myself) + ~6 subcontractors, ran 70+ technical interviews, own the code-review process.
+• Lead people — built and now lead a team of 11 frontend engineers (hired every one myself) and accept the MRs of 6–7 full-time contractors, ran 70+ technical interviews, own the code-review process.
 
 • Drive AI-assisted development — custom Claude Code skills, agents & hooks that encode our conventions, including an AI code-review skill for huge MRs.
 
