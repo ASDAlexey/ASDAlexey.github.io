@@ -39,7 +39,7 @@ const EN = {
   },
   profile: [
     'Tech Lead and Senior Frontend Developer with **14+ years** of commercial experience, 11+ of them on Angular (v2 → v22). I architect large Angular applications end-to-end and ship one stack across every platform: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) and Desktop (Tauri + Rust)**.',
-    'I built a frontend team from one engineer to nine across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.',
+    'I built a frontend team from one engineer to eleven across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD; I also accept the merge requests of 6–7 full-time contractors. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.',
   ],
   // Same eight groups the site's Skills section shows, in the same order — the résumé keeps the
   // exhaustive list, the site keeps the scannable subset. Change one, change the other.
@@ -86,7 +86,7 @@ const EN = {
     'Architecture at scale — Nx monorepos up to 5 apps and 81 libraries; an OpenAPI-first API layer generated with Orval and validated by zod; multi-tenant Angular 22 applications, zoneless and signal-based throughout.',
     'Performance — a streaming service at ~4M web users and ~100k TV devices; multi-select on large virtualized lists made ~200× faster; OnPush and immutability applied across whole codebases.',
     'Testing and delivery — a project taken from 0% coverage to ~10,400 unit tests at 89%, gated in CI; two monorepos moved from Jest to Vitest; Stryker mutation testing sharded in CI with an incremental cache; GitLab CI/CD built from scratch with test sharding, affected-only builds and quality gates.',
-    'Teams and releases — a frontend team grown from one engineer to nine across three directions over 70+ interviews, and the release owned for all of them.',
+    'Teams and releases — a frontend team grown from one engineer to eleven across three directions over 70+ interviews, and the release owned for all of them.',
   ],
   experience: [
     {
@@ -196,7 +196,7 @@ const RU = {
   },
   profile: [
     'Tech Lead и Senior Frontend-разработчик с **14+ годами** коммерческого опыта, 11+ из них на Angular (v2 → v22). Проектирую крупные Angular-приложения целиком и вывожу один стек на все платформы: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) и Desktop (Tauri + Rust)**.',
-    'Вырастил фронтенд-команду с одного инженера до девяти по трём направлениям, провёл **70+ технических собеседований**, отвечаю за архитектуру, code review и CI/CD. Довёл проект с нуля тестов до **~10 400 unit-тестов при 89% покрытия** с гейтом в CI, а багов, доходящих до прода, стало 2–3 за спринт вместо 10–12. Перевёл два крупных Angular-монорепо с Jest на Vitest на собственной open-source библиотеке и добавил в CI мутационное тестирование на Stryker. Внедряю AI-assisted разработку — кастомные скиллы и агенты Claude Code, включая скилл авто-код-ревью для очень больших MR — и читаю каждый дифф, который выдала модель, до того как он попадёт в проект.',
+    'Вырастил фронтенд-команду с одного инженера до одиннадцати по трём направлениям, провёл **70+ технических собеседований**, отвечаю за архитектуру, code review и CI/CD, принимаю MR 6–7 постоянных подрядчиков. Довёл проект с нуля тестов до **~10 400 unit-тестов при 89% покрытия** с гейтом в CI, а багов, доходящих до прода, стало 2–3 за спринт вместо 10–12. Перевёл два крупных Angular-монорепо с Jest на Vitest на собственной open-source библиотеке и добавил в CI мутационное тестирование на Stryker. Внедряю AI-assisted разработку — кастомные скиллы и агенты Claude Code, включая скилл авто-код-ревью для очень больших MR — и читаю каждый дифф, который выдала модель, до того как он попадёт в проект.',
   ],
   skills: [
     { group: 'Языки', items: 'TypeScript (strict mode), JavaScript (ES6+ / ES2023+), Node.js, HTML5, CSS3 / SCSS, Tailwind CSS' },
@@ -241,7 +241,7 @@ const RU = {
     'Архитектура в масштабе — Nx-монорепозитории до 5 приложений и 81 библиотеки; API-слой по OpenAPI с генерацией Orval и валидацией zod; мульти-тенант приложения на Angular 22, zoneless и на сигналах.',
     'Производительность — стриминговый сервис с ~4 млн пользователей web и ~100 тыс. устройств TV; мультивыбор в больших виртуализированных списках ускорен примерно в 200 раз; OnPush и иммутабельность по всей кодовой базе.',
     'Тестирование и поставка — проект доведён с 0% покрытия до ~10 400 unit-тестов при 89% с гейтом в CI; два монорепо переведены с Jest на Vitest; мутационное тестирование на Stryker в CI — шарды и инкрементальный кэш; GitLab CI/CD построен с нуля — шардинг тестов, affected-сборки и гейты качества.',
-    'Команды и релизы — фронтенд-команда выращена с одного инженера до девяти по трём направлениям за 70+ собеседований, релиз всех трёх на мне.',
+    'Команды и релизы — фронтенд-команда выращена с одного инженера до одиннадцати по трём направлениям за 70+ собеседований, релиз всех трёх на мне.',
   ],
   experience: [
     {
