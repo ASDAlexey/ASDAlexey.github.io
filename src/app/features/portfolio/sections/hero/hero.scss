@@ -114,7 +114,8 @@
     gap: 12px;
 
     > * {
-      flex: 0 0 150px;
+      flex: 0 0 136px;
+      padding-inline: 16px;
     }
   }
 
@@ -263,6 +264,11 @@
 @media (width >= 560px) {
   .stats {
     margin-top: 84px;
+  }
+
+  // The showcase's bottom-left chip hangs ~40px below the panel; clear it in the single-column layout.
+  .hero__ask {
+    margin-top: 72px;
   }
 }
 
