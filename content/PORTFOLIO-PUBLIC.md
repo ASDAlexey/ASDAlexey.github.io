@@ -18,7 +18,7 @@
 > **Web (SSR) · Smart TV (Samsung/LG/Hisense) · Mobile (Ionic, iOS/Android) · Desktop (Tauri)**
 > — плюс архитектура, GitLab CI/CD и руководство командой.
 
-14+ лет опыта (с 2012). Тимлид команды из 9 фронтендеров (нанял сам, 70+ собеседований). Сильная сторона — **Angular**.
+14+ лет опыта (с 2012). Тимлид команды из 11 фронтендеров (нанял сам, 70+ собеседований). Сильная сторона — **Angular**.
 
 ---
 
@@ -32,7 +32,7 @@
 **Testing (сильная сторона):** Jest, Vitest — **поднял проект до 90%+ покрытия** unit-тестами (100% на общих библиотеках), свой код держу не ниже; собственный auto-spy; coverage gates в CI; TestBed, мокинг, тест-архитектура
 **Tools:** Bun, ESLint (+ кастомный local-плагин), мультиплагинный Prettier, Stylelint, madge, jscpd, Orval, Sentry, Plotly, Leaflet, Turf, Ag-grid, CKEditor
 **AI-assisted development:** power user of **Claude Code** — автор кастомных skills, agents и hooks (конвенции проекта, кодген, token-optimization), включая **скилл авто-код-ревью** для огромных Angular MR.
-**Leadership:** ведёт команду из **9 штатных фронтендеров** (нанял сам) + **~6 на субподряде** (15+ инженеров) · **70+ собеседований** · нанял отдельного код-ревьюера, сам ревьюит код подрядчиков · процесс code-review (включая **AI авто-ревью** больших MR) · инженерные стандарты · менторинг · drives AI-assisted workflows
+**Leadership:** ведёт команду из **11 штатных фронтендеров** (нанял сам), принимает MR **6–7 постоянных подрядчиков** · **70+ собеседований** · нанял отдельного код-ревьюера, сам ревьюит код подрядчиков · процесс code-review (включая **AI авто-ревью** больших MR) · инженерные стандарты · менторинг · drives AI-assisted workflows
 
 ---
 
@@ -52,7 +52,7 @@ Tech Lead / Senior Frontend Developer — 14+ years, Angular across every platfo
 - 🖥️ **Web (SSR)** · 📺 **Smart TV** (Tizen / webOS) · 📱 **Mobile** (Ionic, iOS/Android) · 🦀 **Desktop** (Tauri)
 - 🏗️ I architect large Angular apps end-to-end — Nx monorepos, micro-frontends, multi-tenancy, zoneless, NgRx
 - 🚀 GitLab CI/CD by hand — reusable templates, nx affected, test sharding, automated semver & publishing, Docker
-- 👥 Lead a team of 9 (hired them all) + ~6 subcontractors — ran 70+ technical interviews, own the code-review process
+- 👥 Lead a team of 11 (hired them all) and accept the MRs of 6–7 full-time contractors — ran 70+ technical interviews, own the code-review process
 - 🧪 Testing-first — raised a project to 90%+ unit-test coverage (Jest/Vitest) and hold my own code to the same bar
 - 🛠️ Shipped **Litely** — cross-platform desktop app (Tauri + Angular) → github.com/ASDAlexey/litely
 - 🔬 Building **vitest-auto-spy** — typed auto-mocking for Vitest (the missing jest-auto-spies)
@@ -81,7 +81,7 @@ I've shipped Angular on every platform there is: web (SSR), Smart TV (Samsung/LG
 • Own performance — strict bundle budgets, OnPush everywhere, circular-dependency & duplication checks in CI. Once took a critical selection workflow from ~200ms to <0.5ms (≈400× faster).
 • Build CI/CD from scratch — GitLab reusable templates, nx affected, parallel test sharding, automated semantic versioning, idempotent publishing, Docker multi-stage, Nginx.
 • Test relentlessly — Jest/Vitest as a core strength; raised a project to 90%+ unit-test coverage and hold my own code to the same bar.
-• Lead people — built and now lead a team of 9 frontend engineers (hired every one myself) + ~6 subcontractors, ran 70+ technical interviews, own the code-review process.
+• Lead people — built and now lead a team of 11 frontend engineers (hired every one myself) and accept the MRs of 6–7 full-time contractors, ran 70+ technical interviews, own the code-review process.
 • Drive AI-assisted development — custom Claude Code skills, agents & hooks that encode our conventions, including an AI code-review skill for huge MRs.
 
 🚀 Highlights
@@ -108,7 +108,7 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 • Проектирую крупные Angular-приложения целиком — Nx-монорепо, micro-frontends, мульти-тенант, zoneless, signals, NgRx, дизайн-система и публикуемые общие библиотеки, плюс типобезопасный API-слой (кодген из OpenAPI через Orval с zod-валидацией, signal httpResource для чтений / HttpClient для мутаций).
 • Строю GitLab CI/CD с нуля — переиспользуемые шаблоны, nx affected, параллельный шардинг тестов, авто-семвер и идемпотентная публикация пакетов, многостадийные Docker-сборки, Nginx.
 • Отвечаю за производительность — бюджеты бандла, OnPush, гейты на 90% покрытия, проверки циклических зависимостей и дублей в CI.
-• Руковожу людьми — собрал и веду команду из 9 фронтендеров (нанял всю команду сам) и ещё ~6 на субподряде, провёл 70+ технических собеседований, отвечаю за процесс code-review.
+• Руковожу людьми — собрал и веду команду из 11 фронтендеров (нанял всю команду сам), принимаю MR 6–7 постоянных подрядчиков, провёл 70+ технических собеседований, отвечаю за процесс code-review.
 • Тестирую дотошно — Jest/Vitest моя сильная сторона; поднял проект до 90%+ покрытия unit-тестами и держу свой код на той же планке.
 • Внедряю AI-assisted разработку — пишу кастомные скиллы, агентов и хуки для Claude Code, включая скилл авто-код-ревью, который тянет огромные MR.
 
@@ -143,7 +143,7 @@ Tech Lead и Senior Frontend-разработчик, 14+ лет опыта. Angu
 - Автоматизировал **код-стандарты**: **кастомный ESLint-плагин** (приватные `#поля`, DI только через `inject()`, гигиена RxJS), мультиплагинный Prettier, проверки циклических зависимостей (madge) и дублей кода (jscpd) в CI.
 - Отвечаю за **производительность**: бюджеты бандла, OnPush, zoneless change detection.
 - **Unit-тесты (Jest/Vitest)** — моя сильная сторона: **поднял проект до 90%+ покрытия** и держу свой код не ниже этой планки.
-- **Руковожу командой из 9 штатных фронтендеров** (нанял всю команду сам) **+ ~6 на субподряде** (15+ инженеров): провёл **70+ технических собеседований**, нанял отдельного код-ревьюера, сам ревьюю код подрядчиков, выстроил процесс code-review и инженерные стандарты.
+- **Руковожу командой из 11 штатных фронтендеров** (нанял всю команду сам), принимаю MR **6–7 постоянных подрядчиков**: провёл **70+ технических собеседований**, нанял отдельного код-ревьюера, сам ревьюю код подрядчиков, выстроил процесс code-review и инженерные стандарты.
 - Внедрил **AI-assisted разработку**: написал кастомные скиллы/агентов/хуки для **Claude Code** (конвенции проекта, кодген, экономия токенов), включая **скилл авто-код-ревью** для огромных Angular MR — ускорил рутину и стандартизировал код.
 - Стек: Angular 22, NgRx, Angular Signals, TypeScript, RxJS, Orval, zod, httpResource, Node.js, WebSocket, Nx, GitLab CI/CD, Docker, Nginx, Bun.
 

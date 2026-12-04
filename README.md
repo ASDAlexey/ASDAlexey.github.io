@@ -26,7 +26,7 @@ Smart TV, Mobile (Ionic) and Desktop (Tauri + Rust). Taganrog, Russia · UTC+3 �
 - Architect large Angular applications end to end — Nx monorepos up to **5 apps and 81 libraries**, an
   OpenAPI-first API layer generated with Orval and validated by zod, multi-tenant Angular 22 apps,
   zoneless and signal-based throughout.
-- Grew a frontend team **from one engineer to nine** across three directions, hiring every engineer
+- Grew a frontend team **from one engineer to eleven** across three directions, hiring every engineer
   myself over **70+ technical interviews**; own architecture, code review and the release.
 - Performance at scale — a streaming service at ~4M web users and ~100k TV devices; multi-select on
   large virtualized lists made **~200× faster** through an OnPush + immutability overhaul.
