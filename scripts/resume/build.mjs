@@ -15,7 +15,8 @@ const SHARED = {
     // row shows the bare domain and carries the full link in the PDF anchor.
     max: { label: 'MAX', value: 'max.ru', href: 'https://max.ru/u/f9LHodD0cOIvsoWjpCYHxdF8aiJ7csO8bFyeafox3xVes4OWbQgToULJSRE' },
     github: { label: 'GitHub', value: 'github.com/ASDAlexey', href: 'https://github.com/ASDAlexey' },
-    linkedin: { label: 'LinkedIn', value: 'in/alexey-popov', href: 'https://www.linkedin.com/in/alexey-popov-7988a874/' },
+    linkedin: { label: 'LinkedIn', value: 'in/alexey-popov-ai', href: 'https://www.linkedin.com/in/alexey-popov-ai/' },
+    habr: { label: 'Habr Career', value: 'career.habr.com/alexey-popov-ai', href: 'https://career.habr.com/alexey-popov-ai' },
     site: { label: 'Portfolio', value: 'asdalexey.github.io', href: 'https://asdalexey.github.io' },
   },
 };
@@ -52,7 +53,7 @@ const EN = {
     {
       group: 'Architecture',
       items:
-        'Nx monorepos, module boundaries, shared libraries, Node.js / Express microservices, REST APIs, WebSocket, API-first development against OpenAPI specifications, OpenAPI code generation (Orval) with zod runtime validation, ADRs, feature flags, OOP, data structures and algorithmic complexity, frontend security (OWASP, CSP, role-based access), scalability',
+        'Nx monorepos, module boundaries, shared libraries, Node.js (NestJS, Express) microservices, REST APIs, WebSocket, API-first development against OpenAPI specifications, OpenAPI code generation (Orval) with zod runtime validation, ADRs, feature flags, OOP, data structures and algorithmic complexity, frontend security (OWASP, CSP, role-based access), scalability',
     },
     {
       group: 'Testing',
@@ -72,7 +73,7 @@ const EN = {
     {
       group: 'Tools',
       items:
-        'Git, Jira, Confluence, Figma, ESLint (custom plugins), Prettier, Webpack, Vite, Bun, PostgreSQL, SQLite, Redis, Node.js / Express, REST, Claude Code',
+        'Git, Jira, Confluence, Figma, ESLint (custom plugins), Prettier, Webpack, Vite, Bun, PostgreSQL, SQLite, Redis, Node.js (NestJS, Express), REST, Claude Code',
     },
     {
       group: 'Leadership',
@@ -135,7 +136,7 @@ const EN = {
     {
       name: 'vitest-auto-spy',
       meta: 'TypeScript · Open Source · npm',
-      desc: 'Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies. One API, four runners (Vitest, Bun, Node.js, Rstest) behind a swappable MockAdapter. Typed spies from a class or from a type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS; a doctor / perf CLI that gates CI and 57 ESLint rules. Zero dependencies, 100% coverage, ~91% Stryker mutation score. In production across commercial Angular monorepos (2,000+ spec files), ~28k npm downloads a month. → github.com/ASDAlexey/vitest-auto-spy',
+      desc: 'Typed auto-mocking for Vitest — the spiritual successor to jest-auto-spies. One API, four runners (Vitest, Bun, Node.js, Rstest) behind a swappable MockAdapter. Typed spies from a class or from a type alone, Observable / promise / signal controls, DI helpers for Angular and NestJS; a doctor / perf CLI that gates CI and 57 ESLint rules. Zero dependencies, 100% coverage, ~91% Stryker mutation score. In production across commercial Angular monorepos (2,000+ spec files), 100k+ npm downloads, ~22k a month. → github.com/ASDAlexey/vitest-auto-spy',
     },
     {
       name: 'Bonds Tracker',
@@ -207,7 +208,7 @@ const RU = {
     {
       group: 'Архитектура',
       items:
-        'Nx-монорепозитории, модульные границы, общие библиотеки, микросервисы на Node.js / Express, REST API, WebSocket, API-first разработка по спецификациям OpenAPI, кодогенерация из OpenAPI (Orval) с рантайм-валидацией zod, ADR, feature-флаги, ООП, структуры данных и алгоритмическая сложность, безопасность фронтенда (OWASP, CSP, авторизация по ролям), масштабируемость',
+        'Nx-монорепозитории, модульные границы, общие библиотеки, микросервисы на Node.js (NestJS, Express), REST API, WebSocket, API-first разработка по спецификациям OpenAPI, кодогенерация из OpenAPI (Orval) с рантайм-валидацией zod, ADR, feature-флаги, ООП, структуры данных и алгоритмическая сложность, безопасность фронтенда (OWASP, CSP, авторизация по ролям), масштабируемость',
     },
     {
       group: 'Тестирование',
@@ -227,7 +228,7 @@ const RU = {
     {
       group: 'Инструменты',
       items:
-        'Git, Jira, Confluence, Figma, ESLint (кастомные плагины), Prettier, Webpack, Vite, Bun, PostgreSQL, SQLite, Redis, Node.js / Express, REST, Claude Code',
+        'Git, Jira, Confluence, Figma, ESLint (кастомные плагины), Prettier, Webpack, Vite, Bun, PostgreSQL, SQLite, Redis, Node.js (NestJS, Express), REST, Claude Code',
     },
     {
       group: 'Лидерство',
@@ -290,7 +291,7 @@ const RU = {
     {
       name: 'vitest-auto-spy',
       meta: 'TypeScript · Open Source · npm',
-      desc: 'Типизированный auto-mock для Vitest — идейный наследник jest-auto-spies. Один API, четыре раннера (Vitest, Bun, Node.js, Rstest) за сменным MockAdapter. Типизированные спаи из класса или из одного типа, управление Observable / промисами / сигналами, DI-хелперы для Angular и NestJS; CLI doctor / perf с гейтами в CI и 57 правил ESLint. Без зависимостей, 100% покрытие, ~91% мутационного скора Stryker. В продакшене на коммерческих Angular-монорепо (2 000+ спек), ~28 тыс. скачиваний в npm в месяц. → github.com/ASDAlexey/vitest-auto-spy',
+      desc: 'Типизированный auto-mock для Vitest — идейный наследник jest-auto-spies. Один API, четыре раннера (Vitest, Bun, Node.js, Rstest) за сменным MockAdapter. Типизированные спаи из класса или из одного типа, управление Observable / промисами / сигналами, DI-хелперы для Angular и NestJS; CLI doctor / perf с гейтами в CI и 57 правил ESLint. Без зависимостей, 100% покрытие, ~91% мутационного скора Stryker. В продакшене на коммерческих Angular-монорепо (2 000+ спек), 100 тыс.+ скачиваний в npm, ~22 тыс. в месяц. → github.com/ASDAlexey/vitest-auto-spy',
     },
     {
       name: 'Bonds Tracker',
@@ -402,6 +403,7 @@ function render(d) {
     SHARED.links.telegram,
     SHARED.links.max,
     SHARED.links.linkedin,
+    SHARED.links.habr,
     SHARED.links.email,
     SHARED.links.github,
   ];
@@ -507,6 +509,7 @@ function renderPlain(d) {
     SHARED.links.max,
     SHARED.links.github,
     SHARED.links.linkedin,
+    SHARED.links.habr,
     SHARED.links.site,
   ];
   // The plain variant drops the emphasis rather than rendering it — bold carries no meaning to a
@@ -627,6 +630,7 @@ ${md.list(LLMS_GUIDE.en.rules)}
 
 - [GitHub](${SHARED.links.github.href})
 - [LinkedIn](${SHARED.links.linkedin.href})
+- [Habr Career](${SHARED.links.habr.href})
 - [vitest-auto-spy on npm](https://www.npmjs.com/package/vitest-auto-spy)
 `;
 }
