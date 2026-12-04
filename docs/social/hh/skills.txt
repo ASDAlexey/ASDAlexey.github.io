@@ -1,0 +1,30 @@
+Angular
+TypeScript
+JavaScript
+RxJS
+NgRx
+Angular Signals
+HTML
+CSS
+SCSS
+Nx
+Native Federation
+Ionic
+Tauri
+SSR
+Vitest
+Jest
+Stryker
+Unit Testing
+GitLab CI
+CI/CD
+Docker
+Nginx
+Node.js
+NestJS
+Express
+PostgreSQL
+Teamleading
+Code Review
+Claude Code
+AI
