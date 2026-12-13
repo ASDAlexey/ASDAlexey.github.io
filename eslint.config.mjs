@@ -2,7 +2,7 @@ import { createEslintConfig } from './tools/tooling/eslint/index.js';
 
 import strykerConfig from './stryker.config.mjs';
 
-export default createEslintConfig({
+const config = createEslintConfig({
   tsconfigRootDir: import.meta.dirname,
   tsconfig: ['./tsconfig.app.json', './tsconfig.spec.json'],
   vitestRunnerConfig: `${import.meta.dirname}/vitest.config.ts`,
@@ -58,3 +58,11 @@ export default createEslintConfig({
     },
   ],
 });
+
+export default [
+  ...config,
+  {
+    files: ['src/app/features/portfolio/sections/projects/github-activity/github-activity.spec.ts'],
+    rules: { 'vitest-auto-spy/no-compile-components': ['error', { builder: 'inline-resources', ignoreComponents: ['GithubActivity'] }] },
+  },
+];
