@@ -2,6 +2,7 @@
 @use 'styles/typography' as t;
 @use 'styles/animations';
 @use 'styles/keyframes';
+@use 'app/features/portfolio/sections/projects/github-activity/github-activity';
 
 *,
 *::before,
