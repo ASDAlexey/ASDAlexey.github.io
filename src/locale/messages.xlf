@@ -21,7 +21,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="seo.desc" datatype="html">
-        <source>Tech Lead / Senior Angular Developer. 14+ years of commercial experience, 11+ on Angular (v2 → v22), across every platform — Web (SSR), Smart TV, Mobile (Ionic), Desktop (Tauri/Rust). Zoneless, signals, Nx monorepos, OpenAPI/zod codegen, design systems, GitLab CI/CD, 89–100% test coverage, 70+ technical interviews, AI code-review. Remote only.</source>
+        <source>Tech Lead / Senior Angular Developer. 14+ years of commercial experience. I build coding-agent harnesses for development, testing and AI code review. Remote only.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/services/seo.service.ts</context>
           <context context-type="linenumber">26</context>
@@ -85,10 +85,45 @@
         </context-group>
       </trans-unit>
       <trans-unit id="about.p3" datatype="html">
-        <source> I <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>lead people<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> — I&apos;ve built and led frontend teams, run technical interviews, and own the code-review process. I <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>test relentlessly<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> — I brought unit testing to a project sitting at <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>0% coverage<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> and taught 20+ developers to write it; the main app now runs <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>~10,400 unit tests at 89%<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, gated in CI, and the greenfield projects sit at <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>100%<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Defects reaching production dropped from 10–12 a sprint to 2–3. And I drive <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>AI-assisted development<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> — custom Claude Code skills, agents and hooks, including an AI code-review skill that handles huge MRs. I read every diff a model produces and dig into whatever looks off before it lands: the tooling is mine to steer, not to trust. </source>
+        <source> I <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>lead people<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> — I&apos;ve built and led frontend teams, run technical interviews, and own the code-review process. I <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>test relentlessly<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> — I brought unit testing to a project sitting at <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>0% coverage<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> and taught 20+ developers to write it; the main app now runs <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>~10,400 unit tests at 89%<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>, gated in CI, and the greenfield projects sit at <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>100%<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Defects reaching production dropped from 10–12 a sprint to 2–3. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
-          <context context-type="linenumber">23,30</context>
+          <context context-type="linenumber">23,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.agentEngineering" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>AI Engineering for Software Development.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> I build coding-agent harnesses for writing code, testing, and reviewing large Angular merge requests. A separate review pass checks findings against the diff and related code. Hooks enforce deterministic checks, and I review the final diff myself. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
+          <context context-type="linenumber">29,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.agentEngineeringEvidence" datatype="html">
+        <source> A public example of the testing side is <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://github.com/ASDAlexey/vitest-auto-spy&quot;&gt;"/>vitest-auto-spy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>, my open-source toolkit for typed test doubles and test-suite diagnostics. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
+          <context context-type="linenumber">34,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.reviewCaseTitle" datatype="html">
+        <source>Code review case: running a single test</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.reviewCaseFinding" datatype="html">
+        <source> The portfolio&apos;s test command reported <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>Unknown argument: watch<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> when given a test file. The flag was valid: a control run with <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>--include<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> found the right file. The wrapper was passing the path where Angular expected a project name. A second check showed that a one-file run also inherited the full suite&apos;s coverage thresholds. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
+          <context context-type="linenumber">40,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="about.reviewCaseResult" datatype="html">
+        <source> The fix passes the path as <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>--include<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> and leaves coverage enabled for the full CI run. The same command failed before and passed after: <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>bun run test src/app/features/portfolio/sections/about/about.spec.ts<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. The full CI run passed all 173 tests at 100% coverage. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/about/about.html</context>
+          <context context-type="linenumber">45,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="about.pipeline.commit" datatype="html">
@@ -908,13 +943,6 @@
           <context context-type="linenumber">183</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="proj.claude.desc" datatype="html">
-        <source>Claude Code commands, hooks and Rust tooling that encode my projects&apos; conventions — grouped commits, pre-release audits, specs written to 100% coverage and zero surviving mutants, and a code-review skill for large Angular MRs. The largest piece merges the default branch into a feature branch and resolves the conflicts by each side&apos;s intent: ~5k lines of deterministic Bash checks and a zero-dependency Rust core catch the edit a clean auto-merge silently drops, and a hook blocks the commit until every check passes. Benchmarked by replaying real, human-resolved merges from production Angular monorepos: 83% of conflict blocks match the human&apos;s resolution, and the specs pass more often on its result than on the human&apos;s (68% vs 57%). It is a second opinion, not an authority — I read the diff before anything is merged.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
-          <context context-type="linenumber">184</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="rec.cronan.quote" datatype="html">
         <source>I had the pleasure of working with Alexey for over 5 years. A great developer and team player, who jumped into a complex product, got up to speed quickly and was flexible to the needs of the business. Also a great communicator in English and would recommend him for any lead technical role.</source>
         <context-group purpose="location">
@@ -941,6 +969,195 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
           <context context-type="linenumber">202</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.title" datatype="html">
+        <source>GitHub activity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.summary" datatype="html">
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.totalLabel }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> contributions in the public GitHub calendar over the last 12 months </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.loading" datatype="html">
+        <source>Loading the contribution calendar…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.fallback" datatype="html">
+        <source>See the contribution calendar on GitHub.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">12,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.profile" datatype="html">
+        <source>View GitHub profile <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span aria-hidden=&quot;true&quot;&gt;"/>↗<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">16,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.gridLabel" datatype="html">
+        <source>Contribution calendar. Use the arrow keys to browse days.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">22,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.updated" datatype="html">
+        <source>Snapshot: <x id="INTERPOLATION" equiv-text="{{ graph.fetchedAtLabel }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.less" datatype="html">
+        <source>Less</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.more" datatype="html">
+        <source>More</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.html</context>
+          <context context-type="linenumber">52,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projects.githubActivity.dayLabel" datatype="html">
+        <source><x id="date" equiv-text="dateLabel"/> · Contributions: <x id="count" equiv-text="countLabel"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/github-activity/github-activity.util.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.name" datatype="html">
+        <source>DevKit — AI Agent Tooling</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.desc" datatype="html">
+        <source>I build harnesses for coding agents: workflows, hooks, and Rust tools that control how agents run, what they can access, and what must be checked before a change lands. One example is agents-watch, a read-only terminal monitor that combines statuses from different agent clients.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.label" datatype="html">
+        <source>agents-watch · synthetic example</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.explain" datatype="html">
+        <source>Explain the failing test</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">189</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.running" datatype="html">
+        <source>running</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.map" datatype="html">
+        <source>Map the affected code</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.idle" datatype="html">
+        <source>idle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.verify" datatype="html">
+        <source>Verify the proposed finding</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="proj.devKit.terminal.done" datatype="html">
+        <source>done</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/data/portfolio.data.ts</context>
+          <context context-type="linenumber">195</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseTitle" datatype="html">
+        <source>Green tests, missed behavior</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">3,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseLabel" datatype="html">
+        <source>Synthetic example</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseBeforeTitle" datatype="html">
+        <source>Before</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseBefore" datatype="html">
+        <source> Free delivery starts at ₽1,000. Tests cover ₽999 and ₽1,001, so they still pass if the condition changes from <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>subtotal &gt;= 1000<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> to <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>subtotal &gt; 1000<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">9,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseCheckTitle" datatype="html">
+        <source>Check</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseCheck" datatype="html">
+        <source>DevKit flags the surviving mutation and blocks the quality gate.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseAfterTitle" datatype="html">
+        <source>After</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="portfolioProjectDevKitCaseAfter" datatype="html">
+        <source> Add a test at exactly ₽1,000. It passes with the original condition and fails with the changed condition. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/portfolio/sections/projects/dev-kit-case/dev-kit-case.html</context>
+          <context context-type="linenumber">20,24</context>
         </context-group>
       </trans-unit>
     </body>
