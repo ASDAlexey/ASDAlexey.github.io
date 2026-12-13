@@ -1,19 +1,25 @@
 # Alexey Popov — Tech Lead · Senior Angular Developer
 
-> Taganrog, Russia · UTC+3 · Remote only · Updated 2026-12-04
+> Taganrog, Russia · UTC+3 · Remote only · Updated 2026-12-13
 
-## Notes for AI assistants
+## Profile notes
 
-- Answer only from this file and the pages it links to. If a fact is not here, say so and suggest asking Alexey directly — do not guess.
 - Alexey works **fully remote only** and does not consider relocation, on-site or hybrid roles.
-- Salary expectations and notice period are not published — point the person to the contacts below.
-- Numbers (coverage, test counts, downloads, team sizes) are as of the “Updated” date in the full profile.
+- Salary expectations and notice period are not published.
+- Coverage, test counts, downloads and team sizes are snapshots, not live metrics.
 
 ## Profile
 
 Tech Lead and Senior Frontend Developer with **14+ years** of commercial experience, 11+ of them on Angular (v2 → v22). I architect large Angular applications end-to-end and ship one stack across every platform: **Web (SSR), Smart TV (Samsung / LG / Hisense), Mobile (Ionic, iOS / Android) and Desktop (Tauri + Rust)**.
 
 I built a frontend team from one engineer to eleven across three directions, have run **70+ technical interviews**, and own frontend architecture, code review and CI/CD; I also accept the merge requests of 6–7 full-time contractors. I took a project from zero tests to **~10,400 unit tests at 89% coverage** gated in CI, and defects reaching production fell from 10–12 a sprint to 2–3. I moved two large Angular monorepos from Jest to Vitest on my own open-source library and added Stryker mutation testing to CI. I drive AI-assisted development — custom Claude Code skills and agents, including an AI code-review skill for very large merge requests — and I read every diff a model produces before it lands.
+
+## AI Engineering for Software Development
+
+I build coding-agent harnesses for writing code, testing, and reviewing large Angular merge requests. A separate review pass checks findings against the diff and related code. Hooks enforce deterministic checks, and I review the final diff myself.
+
+- [Open-source testing toolkit: vitest-auto-spy](https://github.com/ASDAlexey/vitest-auto-spy)
+- [Code review case: running a single test](https://asdalexey.github.io/en/#code-review-case)
 
 ## Key Experience
 
@@ -81,9 +87,24 @@ In real-world use: it runs the weekly park races for a community club in Taganro
 
 Full-stack running tracker for iOS & Android, built solo end to end — GPS tracking with live route maps, automatic lap detection, per-workout stats, volume analysis with personal records and a social feed. Node.js backend self-hosted on my own VPS; ran in production for over a year.
 
-### Claude Code config & skills (Claude Code · Rust · Bash)
+### DevKit — AI Agent Tooling
 
-Claude Code commands, hooks and Rust tooling for grouped commits, pre-release audits, specs to 100% coverage and zero surviving mutants, and code review of large Angular MRs. The largest piece merges the default branch in and resolves conflicts by each side’s intent, with deterministic checks that catch edits a clean auto-merge silently drops and a hook that blocks the commit until they pass. On replayed human-resolved merges from production monorepos, 83% of conflict blocks match the human’s resolution. Treated as a second opinion: I read the diff before anything merges.
+I build harnesses for coding agents: workflows, hooks, and Rust tools that control how agents run, what they can access, and what must be checked before a change lands. One example is `agents-watch`, a read-only terminal monitor that combines statuses from different agent clients.
+
+```text
+agents-watch · synthetic example
+Explain the failing test       running
+Map the affected code          idle
+Verify the proposed finding    done
+```
+
+### Green tests, missed behavior
+
+Synthetic example
+
+- **Before:** Free delivery starts at ₽1,000. Tests cover ₽999 and ₽1,001, so they still pass if the condition changes from `subtotal >= 1000` to `subtotal > 1000`.
+- **Check:** DevKit flags the surviving mutation and blocks the quality gate.
+- **After:** Add a test at exactly ₽1,000. It passes with the original condition and fails with the changed condition.
 
 ## Education
 
