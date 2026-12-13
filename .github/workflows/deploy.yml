@@ -23,12 +23,29 @@ jobs:
     name: GitHub Pages
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: pages-production
+      queue: max
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     outputs:
       page-url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check that the artifact is from current main
+        id: freshness
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$main_sha" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Skipping Pages deployment because main has advanced.'
+          fi
+
       - name: Deploy to GitHub Pages
         id: deployment
+        if: ${{ steps.freshness.outputs.current == 'true' }}
         uses: actions/deploy-pages@v4
