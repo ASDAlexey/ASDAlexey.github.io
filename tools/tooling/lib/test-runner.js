@@ -104,7 +104,12 @@ function runTypeCheck(tsconfig, heapMb) {
 // `--include` is taken before `--` too: as an unhandled own option it was dropped and the whole suite ran.
 export function resolveTestArgs(options, passthrough) {
   const ownIncludes = [options.include].flat().filter((value) => typeof value === 'string');
-  const ngArgs = [...ownIncludes.map((glob) => `--include=${glob}`), ...passthrough];
+  const firstOption = passthrough.findIndex((arg) => arg.startsWith('-'));
+  const positionalEnd = firstOption === -1 ? passthrough.length : firstOption;
+  const ngArgs = [
+    ...ownIncludes.map((glob) => `--include=${glob}`),
+    ...passthrough.map((arg, index) => (index < positionalEnd && /\.(?:spec|test)\.ts$/.test(arg) ? `--include=${arg}` : arg)),
+  ];
   const includes = ngArgs.flatMap((arg, index) =>
     arg.startsWith('--include=') ? [arg.slice('--include='.length)]
     : arg === '--include' && ngArgs[index + 1] ? [ngArgs[index + 1]]
@@ -123,9 +128,11 @@ export async function runTests(options, passthrough) {
   const angularCli = resolvePackageFile('@angular/cli', 'bin/bootstrap.js');
   const specTsconfig = optionString(options, 'tsconfig', 'tsconfig.spec.json');
   const withCoverage = Boolean(process.env.CI) || options.coverage === true;
-  const coverageArgs =
-    withCoverage ? ['--coverage', `--coverage-include=${optionString(options, 'coverage-include', 'src/app/**/*.ts')}`] : [];
   const { includes, ngArgs } = resolveTestArgs(options, passthrough);
+  const coverageArgs =
+    withCoverage ? ['--coverage', `--coverage-include=${optionString(options, 'coverage-include', 'src/app/**/*.ts')}`]
+    : includes.length > 0 && !ngArgs.some((arg) => /^--(?:no-)?coverage(?:=|$)/.test(arg)) ? ['--no-coverage']
+    : [];
   let tsconfig = specTsconfig;
 
   // a scoped run type-checks only what it runs, or a single spec pays for the whole program;
