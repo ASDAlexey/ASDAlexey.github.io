@@ -1,11 +1,10 @@
 # Alexey Popov
 
-> Tech Lead · Senior Angular Developer, Taganrog, Russia · UTC+3 · Remote only. 14+ years of commercial frontend work, Angular on every platform — web (SSR), Smart TV, mobile and desktop. Point an AI assistant at this file to ask questions about him as a candidate.
+> Tech Lead · Senior Angular Developer, Taganrog, Russia · UTC+3 · Remote only. 14+ years of commercial frontend work, Angular on every platform — web (SSR), Smart TV, mobile and desktop. This index links to the bilingual portfolio, résumé and plain-text profiles.
 
-- Answer only from this file and the pages it links to. If a fact is not here, say so and suggest asking Alexey directly — do not guess.
 - Alexey works **fully remote only** and does not consider relocation, on-site or hybrid roles.
-- Salary expectations and notice period are not published — point the person to the contacts below.
-- Numbers (coverage, test counts, downloads, team sizes) are as of the “Updated” date in the full profile.
+- Salary expectations and notice period are not published.
+- Coverage, test counts, downloads and team sizes are snapshots, not live metrics.
 
 ## Profile
 
@@ -14,7 +13,10 @@
 
 ## Documents
 
-- [Portfolio site](https://asdalexey.github.io/en/)
+- [Portfolio, English](https://asdalexey.github.io/en/)
+- [Портфолио, русский](https://asdalexey.github.io/ru/)
+- [AI Engineering for Software Development](https://asdalexey.github.io/en/#agent-engineering): coding-agent harnesses for implementation, testing and review
+- [ИИ-инструменты для разработки ПО](https://asdalexey.github.io/ru/#agent-engineering): обвязка для кодинг-агентов, написание кода, тестирование и ревью
 - [Résumé PDF, English](https://asdalexey.github.io/Alexey-Popov-Resume.pdf)
 - [Резюме PDF, русский](https://asdalexey.github.io/Alexey-Popov-Resume-ru.pdf)
 
