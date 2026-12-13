@@ -60,10 +60,4 @@ const config = createEslintConfig({
   ],
 });
 
-export default [
-  ...config,
-  {
-    files: ['src/app/features/portfolio/sections/projects/github-activity/github-activity.spec.ts'],
-    rules: { 'vitest-auto-spy/no-compile-components': ['error', { builder: 'inline-resources', ignoreComponents: ['GithubActivity'] }] },
-  },
-];
+export default config;
