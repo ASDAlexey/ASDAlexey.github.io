@@ -1,7 +1,7 @@
 // Assembles the GitHub Pages site root after `ng build --localize`.
 //
 // Adds: the shared asset tree (`static/`), the root language-redirect (index.html +
-// 404.html), robots.txt, sitemap.xml (with today's lastmod), the favicon and .nojekyll.
+// 404.html), robots.txt, sitemap.xml, the favicon and .nojekyll.
 //
 // Why `static/` exists at all: `ng build --localize` runs the asset glob once per
 // locale, so anything under `public/` is written into both `/en/` and `/ru/`. That is
@@ -22,12 +22,9 @@ if (!existsSync(ROOT)) {
   process.exit(1);
 }
 
-const today = new Date().toISOString().slice(0, 10);
-
 cpSync('static', ROOT, { recursive: true, filter: (source) => !source.endsWith('.DS_Store') });
 
-const sitemap = readFileSync('seo/sitemap.xml', 'utf8').split('{{LASTMOD}}').join(today);
-writeFileSync(join(ROOT, 'sitemap.xml'), sitemap);
+cpSync('seo/sitemap.xml', join(ROOT, 'sitemap.xml'));
 
 cpSync('seo/robots.txt', join(ROOT, 'robots.txt'));
 
@@ -39,4 +36,4 @@ cpSync('public/favicon.svg', join(ROOT, 'favicon.svg'));
 
 writeFileSync(join(ROOT, '.nojekyll'), '');
 
-console.log(`✓ Assembled GitHub Pages site root in ${ROOT} (lastmod ${today})`);
+console.log(`✓ Assembled GitHub Pages site root in ${ROOT}`);
