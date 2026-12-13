@@ -44,10 +44,16 @@ export interface ProjectGallery {
   readonly ru: readonly GallerySlide[];
 }
 
+export interface ProjectTerminalExample {
+  readonly label: string;
+  readonly rows: readonly { readonly task: string; readonly status: string }[];
+}
+
 export interface Project {
   readonly name: string;
   readonly badge: string;
   readonly description: string;
+  readonly terminalExample?: ProjectTerminalExample;
   readonly links: readonly ProjectLink[];
   readonly tags: readonly string[];
   readonly featured: boolean;
