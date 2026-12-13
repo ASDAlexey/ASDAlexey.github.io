@@ -83,6 +83,31 @@ bun run test:ci && bun run coverage:summary
 bun run build && bun run assemble && bun run size
 ```
 
+### Как локально воспроизвести падение мутационных тестов
+
+В упавшем задании **Mutation tests** найди пути к исходникам в разделе `Mutants to kill:` или
+в `mutation.html` из артефакта `mutation-<shard>`. Там же можно найти тесты, которые покрывают мутации.
+
+Если у исходников есть соседние спеки, передай пути к исходникам явно из корня репозитория:
+
+```bash
+activity=src/app/features/portfolio/sections/projects/github-activity
+mutate-file "$activity/github-activity.ts" "$activity/github-activity.util.ts"
+```
+
+Для этих файлов соседние спеки — `github-activity.spec.ts` и `github-activity.util.spec.ts`.
+Не передавай весь каталог в `/mutate-check`: `mutate-file` остановится на файле без соседней спеки.
+
+Если CI указал на константу без соседней спеки, передай исходник и покрывающий тест штатному Stryker:
+
+```bash
+bun run test:mutation --mutate "$activity/github-activity.constant.ts" \
+  -- --testFiles "$activity/github-activity.spec.ts"
+```
+
+Чтобы прогнать все покрывающие спеки, как в CI, убери `--testFiles`. Файлы только с объявлениями
+типов не выбирай отдельными целями мутации.
+
 Lighthouse — так же, как в CI:
 
 ```bash
