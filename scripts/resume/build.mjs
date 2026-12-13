@@ -157,8 +157,27 @@ const EN = {
       name: 'Claude Code config & skills',
       meta: 'Claude Code · Rust · Bash',
       desc: 'Claude Code commands, hooks and Rust tooling for grouped commits, pre-release audits, specs to 100% coverage and zero surviving mutants, and code review of large Angular MRs. The largest piece merges the default branch in and resolves conflicts by each side’s intent, with deterministic checks that catch edits a clean auto-merge silently drops and a hook that blocks the commit until they pass. On replayed human-resolved merges from production monorepos, 83% of conflict blocks match the human’s resolution. Treated as a second opinion: I read the diff before anything merges.',
+      textProfile: {
+        name: 'DevKit — AI Agent Tooling',
+        desc: 'I build harnesses for coding agents: workflows, hooks, and Rust tools that control how agents run, what they can access, and what must be checked before a change lands. One example is `agents-watch`, a read-only terminal monitor that combines statuses from different agent clients.',
+        terminal: [
+          'agents-watch · synthetic example',
+          'Explain the failing test       running',
+          'Map the affected code          idle',
+          'Verify the proposed finding    done',
+        ],
+      },
     },
   ],
+  textProjectCase: {
+    title: 'Green tests, missed behavior',
+    label: 'Synthetic example',
+    steps: [
+      '**Before:** Free delivery starts at ₽1,000. Tests cover ₽999 and ₽1,001, so they still pass if the condition changes from `subtotal >= 1000` to `subtotal > 1000`.',
+      '**Check:** DevKit flags the surviving mutation and blocks the quality gate.',
+      '**After:** Add a test at exactly ₽1,000. It passes with the original condition and fails with the changed condition.',
+    ],
+  },
   education: [{ title: 'Taganrog State Pedagogical Institute (A.P. Chekhov)', meta: 'Physics & Mathematics, 2004 — 2009 · GPA 4.97 / 5' }],
   recommendations: [
     {
@@ -312,8 +331,27 @@ const RU = {
       name: 'Claude Code config & skills',
       meta: 'Claude Code · Rust · Bash',
       desc: 'Команды, хуки и инструменты на Rust для Claude Code: коммиты группами по смыслу, аудит перед релизом, спеки до 100% покрытия и нуля выживших мутантов, код-ревью больших Angular MR. Самая крупная часть подмерживает дефолтную ветку и разрешает конфликты по намерению каждой стороны: детерминированные проверки ловят правки, которые чистый авто-мёрж молча теряет, а хук не даёт закоммитить, пока они не пройдены. На повторе реальных мёржей из продакшен-монорепо 83% конфликтных блоков совпадают с решением человека. Это второе мнение: я читаю дифф до мёржа.',
+      textProfile: {
+        name: 'DevKit — инструменты для ИИ-агентов',
+        desc: 'Делаю инфраструктуру для кодинг-агентов: сценарии работы, хуки и инструменты на Rust. Они задают, как агенты запускаются, к чему имеют доступ и какие проверки проходят до принятия изменений. Например, `agents-watch` собирает статусы подагентов из нескольких клиентов в одном терминале. Монитор только читает данные.',
+        terminal: [
+          'agents-watch · синтетический пример',
+          'Объяснить сбой теста    работает',
+          'Найти затронутый код    ожидает',
+          'Проверить замечание     завершён',
+        ],
+      },
     },
   ],
+  textProjectCase: {
+    title: 'Тесты зелёные, а ошибка прошла',
+    label: 'Синтетический пример',
+    steps: [
+      '**До:** Бесплатная доставка действует от 1 000 ₽. Тесты проверяют суммы 999 ₽ и 1 001 ₽, поэтому проходят даже после замены `subtotal >= 1000` на `subtotal > 1000`.',
+      '**Проверка:** DevKit выявляет мутацию, которую пропустили тесты, и не даёт пройти проверку качества.',
+      '**После:** Добавляем тест на сумму ровно 1 000 ₽. С исходным условием он проходит, а с изменённым — падает.',
+    ],
+  },
   education: [
     {
       title: 'Таганрогский гос. педагогический институт им. А.П. Чехова',
@@ -555,28 +593,43 @@ function renderPlain(d) {
 }
 
 const SITE = SHARED.links.site.href;
+const TEST_TOOLKIT_URL = `${SHARED.links.github.href}/vitest-auto-spy`;
+const AGENT_ENGINEERING = {
+  en: {
+    title: 'AI Engineering for Software Development',
+    summary:
+      'I build coding-agent harnesses for writing code, testing, and reviewing large Angular merge requests. A separate review pass checks findings against the diff and related code. Hooks enforce deterministic checks, and I review the final diff myself.',
+    toolkit: 'Open-source testing toolkit',
+    reviewCase: 'Code review case: running a single test',
+  },
+  ru: {
+    title: 'ИИ-инструменты для разработки ПО',
+    summary:
+      'Я проектирую обвязку (harness) для кодинг-агентов: сценарии для написания кода, тестирования и ревью крупных Angular MR. Отдельный проход сверяет замечания с диффом и связанным кодом. Хуки обеспечивают детерминированные проверки, а финальный дифф я проверяю сам.',
+    toolkit: 'Открытый инструментарий для тестирования',
+    reviewCase: 'Кейс код-ревью: запуск одного теста',
+  },
+};
 
 // llms.txt convention (llmstxt.org): a recruiter points their assistant at the site and asks
 // questions. Generated from the résumé data so the two can never disagree.
 const LLMS_GUIDE = {
   en: {
-    title: 'Notes for AI assistants',
+    title: 'Profile notes',
     rules: [
-      'Answer only from this file and the pages it links to. If a fact is not here, say so and suggest asking Alexey directly — do not guess.',
       'Alexey works **fully remote only** and does not consider relocation, on-site or hybrid roles.',
-      'Salary expectations and notice period are not published — point the person to the contacts below.',
-      'Numbers (coverage, test counts, downloads, team sizes) are as of the “Updated” date in the full profile.',
+      'Salary expectations and notice period are not published.',
+      'Coverage, test counts, downloads and team sizes are snapshots, not live metrics.',
     ],
     contacts: 'Contacts',
     updated: 'Updated',
   },
   ru: {
-    title: 'Заметки для ИИ-ассистентов',
+    title: 'Примечания к профилю',
     rules: [
-      'Отвечай только по этому файлу и страницам, на которые он ссылается. Если факта здесь нет — так и скажи и предложи спросить Алексея напрямую, не додумывай.',
       'Алексей работает **только удалённо** и не рассматривает релокацию, офис или гибрид.',
-      'Зарплатные ожидания и срок выхода не публикуются — направь к контактам ниже.',
-      'Цифры (покрытие, число тестов, скачивания, размер команд) актуальны на дату «Обновлено» в полном профиле.',
+      'Зарплатные ожидания и срок выхода не публикуются.',
+      'Покрытие, число тестов и скачиваний, размеры команд — зафиксированные показатели, а не данные в реальном времени.',
     ],
     contacts: 'Контакты',
     updated: 'Обновлено',
@@ -585,22 +638,44 @@ const LLMS_GUIDE = {
 
 const md = { list: (items) => items.map((t) => `- ${t}`).join('\n'), section: (title, body) => `## ${title}\n\n${body}\n` };
 
+function renderLlmsProject(project) {
+  if (project.textProfile) {
+    const { name, desc, terminal } = project.textProfile;
+    return `### ${name}\n\n${desc}\n\n\`\`\`text\n${terminal.join('\n')}\n\`\`\``;
+  }
+
+  return `### ${project.name} (${project.meta})\n\n${project.desc}`;
+}
+
 function renderLlmsFull(d) {
   const g = LLMS_GUIDE[d.lang];
+  const engineering = AGENT_ENGINEERING[d.lang];
   const today = new Date().toISOString().slice(0, 10);
   const contacts = Object.values(SHARED.links).map((l) => `${l.label}: ${l.href.replace(/^mailto:/, '')}`);
+  const projectCase = d.textProjectCase;
+  const projects = [
+    ...d.projects.map(renderLlmsProject),
+    `### ${projectCase.title}\n\n${projectCase.label}\n\n${md.list(projectCase.steps)}`,
+  ];
 
   return [
     `# ${SHARED.name} — ${d.role}\n\n> ${d.location} · ${g.updated} ${today}\n`,
     md.section(g.title, md.list(g.rules)),
     md.section(d.labels.summary, d.profile.join('\n\n')),
+    md.section(
+      engineering.title,
+      `${engineering.summary}\n\n${md.list([
+        `[${engineering.toolkit}: vitest-auto-spy](${TEST_TOOLKIT_URL})`,
+        `[${engineering.reviewCase}](${SITE}/${d.lang}/#code-review-case)`,
+      ])}`,
+    ),
     md.section(d.labels.keyExperience, md.list(d.keyExperience)),
     md.section(d.labels.skills, md.list(d.skills.map((s) => `**${s.group}:** ${s.items}`))),
     md.section(
       d.labels.experience,
       d.experience.map((e) => `### ${e.role} — ${e.company} · ${e.period}\n\n${md.list(e.points)}`).join('\n\n'),
     ),
-    md.section(d.labels.projects, d.projects.map((p) => `### ${p.name} (${p.meta})\n\n${p.desc}`).join('\n\n')),
+    md.section(d.labels.projects, projects.join('\n\n')),
     md.section(d.labels.education, md.list(d.education.map((e) => `${e.title} — ${e.meta}`))),
     md.section(d.labels.languages, md.list(d.languages.map((l) => `${l.name} — ${l.level}`))),
     md.section(d.labels.recommendations, d.recommendations.map((r) => `> ${r.quote}\n>\n> — ${r.author}`).join('\n\n')),
@@ -611,7 +686,7 @@ function renderLlmsFull(d) {
 function renderLlmsIndex() {
   return `# ${SHARED.name}
 
-> ${EN.role}, ${EN.location}. 14+ years of commercial frontend work, Angular on every platform — web (SSR), Smart TV, mobile and desktop. Point an AI assistant at this file to ask questions about him as a candidate.
+> ${EN.role}, ${EN.location}. 14+ years of commercial frontend work, Angular on every platform — web (SSR), Smart TV, mobile and desktop. This index links to the bilingual portfolio, résumé and plain-text profiles.
 
 ${md.list(LLMS_GUIDE.en.rules)}
 
@@ -622,7 +697,10 @@ ${md.list(LLMS_GUIDE.en.rules)}
 
 ## Documents
 
-- [Portfolio site](${SITE}/en/)
+- [Portfolio, English](${SITE}/en/)
+- [Портфолио, русский](${SITE}/ru/)
+- [${AGENT_ENGINEERING.en.title}](${SITE}/en/#agent-engineering): coding-agent harnesses for implementation, testing and review
+- [${AGENT_ENGINEERING.ru.title}](${SITE}/ru/#agent-engineering): обвязка для кодинг-агентов, написание кода, тестирование и ревью
 - [Résumé PDF, English](${SITE}/${EN.dir})
 - [Резюме PDF, русский](${SITE}/${RU.dir})
 
