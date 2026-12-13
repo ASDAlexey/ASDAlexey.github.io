@@ -341,16 +341,10 @@ export const excludedVitestRules = {
 // Beyond `expect`: rxjs marbles, vitest-auto-spy stream / request helpers, HttpTestingController.
 const ASSERT_FUNCTION_NAMES = ['expect*', 'assert*', 'verify*', '**.expectOne', '**.expectNone', '**.verify'];
 
-// Hook-registering vitest-auto-spy helpers, plus matchers and trackers from /setup and
-// /angular/matchers that the library list does not cover.
 const HOOK_REGISTERING_HELPERS = [
   ...autoSpyPlugin.hookRegisteringHelpers,
-  'registerDirectiveMatchers',
-  'registerFocusMatchers',
-  'registerResourceMatchers',
-  'registerSignalMatchers',
-  'trackStrayListeners',
-  'trackStrayTimers',
+  ...autoSpyPlugin.matcherRegisteringHelpers,
+  ...autoSpyPlugin.installOnceHelpers,
 ];
 
 const VAGUE_TITLE_WORDS = [

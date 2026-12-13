@@ -16,7 +16,7 @@ export function parseArgs(args) {
 
     if (equalsIndex !== -1) {
       value = argument.slice(equalsIndex + 1);
-    } else if (args[index + 1] && !args[index + 1].startsWith('--')) {
+    } else if (key !== 'fix' && args[index + 1] && !args[index + 1].startsWith('--')) {
       value = args[index + 1];
       index += 1;
     }
