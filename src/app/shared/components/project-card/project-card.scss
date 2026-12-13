@@ -187,6 +187,40 @@
   @include c.card-desc;
 }
 
+.card__terminal {
+  @include t.text('label', 'medium');
+
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+
+  &-caption {
+    margin-bottom: 8px;
+    color: var(--accent-light);
+  }
+
+  &-rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+  }
+
+  &-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+
+  &-status {
+    color: var(--text);
+  }
+}
+
 .card__links {
   @include c.card-links;
 }

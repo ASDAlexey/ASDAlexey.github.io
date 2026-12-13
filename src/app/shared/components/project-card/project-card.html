@@ -8,6 +8,21 @@
 
   <p class="card__desc">{{ project().description }}</p>
 
+  @if (project().terminalExample; as example) {
+    <figure class="card__terminal">
+      <figcaption class="card__terminal-caption">{{ example.label }}</figcaption>
+
+      <ul class="card__terminal-rows">
+        @for (row of example.rows; track row.task) {
+          <li class="card__terminal-row">
+            <span>{{ row.task }}</span>
+            <span class="card__terminal-status">{{ row.status }}</span>
+          </li>
+        }
+      </ul>
+    </figure>
+  }
+
   @if (cover(); as shot) {
     <button class="card__media" type="button" (click)="openGallery()">
       <picture class="card__media-frame" [class.card__media-frame_portrait]="portrait()">

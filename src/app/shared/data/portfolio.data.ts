@@ -179,11 +179,25 @@ export const PROJECTS: readonly Project[] = [
     imageAlt: $localize`:@@proj.sportdiary.img.alt:Sportdiary mobile app — workout detail with route map and stats`,
   },
   {
-    name: 'Claude Code config & skills',
+    name: $localize`:@@proj.devKit.name:DevKit — AI Agent Tooling`,
     badge: $localize`:@@proj.claude.badge:Tooling · Personal`,
-    description: $localize`:@@proj.claude.desc:Claude Code commands, hooks and Rust tooling that encode my projects' conventions — grouped commits, pre-release audits, specs written to 100% coverage and zero surviving mutants, and a code-review skill for large Angular MRs. The largest piece merges the default branch into a feature branch and resolves the conflicts by each side's intent: ~5k lines of deterministic Bash checks and a zero-dependency Rust core catch the edit a clean auto-merge silently drops, and a hook blocks the commit until every check passes. Benchmarked by replaying real, human-resolved merges from production Angular monorepos: 83% of conflict blocks match the human's resolution, and the specs pass more often on its result than on the human's (68% vs 57%). It is a second opinion, not an authority — I read the diff before anything is merged.`,
+    description: $localize`:@@proj.devKit.desc:I build harnesses for coding agents: workflows, hooks, and Rust tools that control how agents run, what they can access, and what must be checked before a change lands. One example is agents-watch, a read-only terminal monitor that combines statuses from different agent clients.`,
+    terminalExample: {
+      label: $localize`:@@proj.devKit.terminal.label:agents-watch · synthetic example`,
+      rows: [
+        {
+          task: $localize`:@@proj.devKit.terminal.explain:Explain the failing test`,
+          status: $localize`:@@proj.devKit.terminal.running:running`,
+        },
+        { task: $localize`:@@proj.devKit.terminal.map:Map the affected code`, status: $localize`:@@proj.devKit.terminal.idle:idle` },
+        {
+          task: $localize`:@@proj.devKit.terminal.verify:Verify the proposed finding`,
+          status: $localize`:@@proj.devKit.terminal.done:done`,
+        },
+      ],
+    },
     links: [],
-    tags: ['Claude Code', 'Rust', 'Bash', 'AI', 'Automation'],
+    tags: ['Rust', 'Bash', 'Automation'],
     featured: false,
   },
 ];
