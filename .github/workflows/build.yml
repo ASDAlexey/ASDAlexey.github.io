@@ -11,6 +11,10 @@ on:
         type: boolean
         required: false
         default: false
+    outputs:
+      activity-refreshed:
+        description: Whether a fresh GitHub activity snapshot was written.
+        value: ${{ jobs.build.outputs.activity-refreshed }}
 
 permissions:
   contents: read
@@ -20,6 +24,8 @@ jobs:
     name: Build EN + RU, assemble, weigh
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      activity-refreshed: ${{ steps.activity.outputs.refreshed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +38,21 @@ jobs:
 
       - name: Assemble site root (redirect, robots, sitemap, shared assets)
         run: bun run assemble
+
+      - name: Refresh GitHub activity snapshot
+        id: activity
+        if: ${{ inputs.upload-pages }}
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          if timeout --kill-after=10s 2m cargo run --locked --manifest-path tools/github-activity/Cargo.toml -- dist/ngportfolio/browser/github-activity.json; then
+            echo 'refreshed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::GitHub activity refresh failed or timed out.'
+          fi
+
+      - name: Test weight budget checker
+        run: cargo test --locked --manifest-path tools/dist-budget/Cargo.toml
 
       # Weight budget. `angular.json` budgets only cover JS and component styles;
       # this covers what actually ships — images, PDFs, HTML, the whole deploy.
