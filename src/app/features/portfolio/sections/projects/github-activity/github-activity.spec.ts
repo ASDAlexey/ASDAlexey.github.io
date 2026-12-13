@@ -2,14 +2,15 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { inputBinding } from '@angular/core';
 import { type ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { MatTooltipHarness } from '@angular/material/tooltip/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { spyOnGlobal } from 'vitest-auto-spy';
 import { hostElement, queryElement } from 'vitest-auto-spy/angular';
 
 import { GithubActivity } from './github-activity';
 import { GITHUB_ACTIVITY_URL } from './github-activity.constant';
 import { exampleSnapshot } from './github-activity.mock';
 
-const fetchSnapshot = vi.fn<typeof fetch>();
+let fetchSnapshot: ReturnType<typeof spyOnGlobal<'fetch'>>;
 
 function createActivity(): ComponentFixture<GithubActivity> {
   return TestBed.createComponent(GithubActivity, { bindings: [inputBinding('githubUrl', () => 'https://github.com/octocat')] });
@@ -33,13 +34,8 @@ async function renderCalendar(): Promise<ComponentFixture<GithubActivity>> {
 
 describe(GithubActivity, () => {
   beforeEach(() => {
-    fetchSnapshot.mockReset();
-    vi.stubGlobal('fetch', fetchSnapshot);
+    fetchSnapshot = spyOnGlobal('fetch');
     TestBed.configureTestingModule({ imports: [GithubActivity], animationsEnabled: false, deferBlockBehavior: DeferBlockBehavior.Manual });
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
   });
 
   it('loads one snapshot after rendering and exposes the reported total', async () => {
@@ -90,10 +86,12 @@ describe(GithubActivity, () => {
 
     const host = hostElement(fixture);
     const last = queryElement(fixture, 'button[tabindex="0"]', HTMLButtonElement);
+    const arrow = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
     last.focus();
-    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    last.dispatchEvent(arrow);
     await fixture.whenStable();
 
+    expect(arrow.defaultPrevented).toBe(true);
     expect(host.ownerDocument.activeElement?.getAttribute('aria-label')).toBe('Dec 30, 2025 · Contributions: 0');
     expect(host.querySelectorAll('button[tabindex="0"]')).toHaveLength(1);
   });
@@ -102,17 +100,19 @@ describe(GithubActivity, () => {
     const fixture = await renderCalendar();
 
     const last = queryElement(fixture, 'button[tabindex="0"]', HTMLButtonElement);
+    const arrow = new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true });
     const tab = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true });
     last.focus();
-    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    last.dispatchEvent(arrow);
     last.dispatchEvent(tab);
 
     expect(last.ownerDocument.activeElement).toBe(last);
+    expect(arrow.defaultPrevented).toBe(true);
     expect(tab.defaultPrevented).toBe(false);
   });
 
   it('exposes no activity data when the snapshot request fails', async () => {
-    fetchSnapshot.mockResolvedValue(new Response(null, { status: 503 }));
+    fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot(), { status: 503 }));
     const fixture = createActivity();
     const component = fixture.componentInstance;
     fixture.detectChanges();

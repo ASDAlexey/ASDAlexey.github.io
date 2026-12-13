@@ -1,43 +1,52 @@
 import { ACTIVITY_LEVELS, DAYS_PER_WEEK, MILLISECONDS_PER_DAY } from './github-activity.constant';
 import { type ActivitySnapshot, type CalendarMonth, type ContributionCalendar, type ContributionDay } from './github-activity.interface';
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isSafeInteger(value: unknown): value is number {
+  return Number.isSafeInteger(value);
+}
+
+function isCalendarDate(value: unknown): value is string {
+  if (typeof value !== 'string') {
+    return false;
+  }
+
+  const isoDate = new Date(value).toJSON();
+  return isoDate === `${value}T00:00:00.000Z` && isoDate.length === 24;
+}
+
 function readDay(value: unknown): ContributionDay | null {
-  if (typeof value !== 'object' || value === null || !('date' in value) || !('count' in value) || !('level' in value)) {
+  if (!isRecord(value)) {
     return null;
   }
 
-  const { date, count, level } = value;
+  const { date, count, level: rawLevel } = value;
+  const level = ACTIVITY_LEVELS.find((candidate) => candidate === rawLevel);
 
-  if (
-    typeof date !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-    typeof count !== 'number' ||
-    !Number.isSafeInteger(count) ||
-    count < 0 ||
-    typeof level !== 'number' ||
-    !ACTIVITY_LEVELS.includes(level) ||
-    (count === 0) !== (level === 0)
-  ) {
+  if (!isCalendarDate(date) || !isSafeInteger(count) || count < 0 || level === undefined || (count === 0) !== (level === 0)) {
     return null;
   }
 
-  const timestamp = Date.parse(date);
-  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === date ? { date, count, level } : null;
+  return { date, count, level };
 }
 
 export function readSnapshot(value: unknown): ActivitySnapshot | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+
+  const { status, fetchedAt, days: rawDays } = value;
+
   if (
-    typeof value !== 'object' ||
-    value === null ||
-    !('status' in value) ||
-    value.status !== 'available' ||
-    !('fetchedAt' in value) ||
-    typeof value.fetchedAt !== 'string' ||
-    !Number.isFinite(Date.parse(value.fetchedAt)) ||
-    !('days' in value) ||
-    !Array.isArray(value.days) ||
-    value.days.length < 365 ||
-    value.days.length > 366
+    status !== 'available' ||
+    typeof fetchedAt !== 'string' ||
+    !Number.isFinite(Date.parse(fetchedAt)) ||
+    !Array.isArray(rawDays) ||
+    rawDays.length < 365 ||
+    rawDays.length > 366
   ) {
     return null;
   }
@@ -46,7 +55,7 @@ export function readSnapshot(value: unknown): ActivitySnapshot | null {
   let previous: number | undefined;
   let total = 0;
 
-  for (const candidate of value.days) {
+  for (const candidate of rawDays) {
     const day = readDay(candidate);
 
     if (!day) {
@@ -64,7 +73,7 @@ export function readSnapshot(value: unknown): ActivitySnapshot | null {
     previous = timestamp;
   }
 
-  return { fetchedAt: value.fetchedAt, days, total };
+  return { fetchedAt, days, total };
 }
 
 export function buildCalendar(snapshot: ActivitySnapshot, locale: string): ContributionCalendar {
@@ -80,7 +89,7 @@ export function buildCalendar(snapshot: ActivitySnapshot, locale: string): Contr
     const column = Math.floor((index + offset) / DAYS_PER_WEEK) + 1;
     const last = months.at(-1);
 
-    if ((!last || date.getUTCDate() === 1) && (!last || column - last.column >= 3)) {
+    if (!last || (date.getUTCDate() === 1 && column - last.column >= 3)) {
       months.push({ column, label: monthFormat.format(date) });
     }
 

@@ -22,12 +22,12 @@ import { buildCalendar, readSnapshot } from './github-activity.util';
 export class GithubActivity {
   readonly #document = inject(DOCUMENT);
   readonly #locale = inject(LOCALE_ID);
-  readonly #ready = signal(false);
+  readonly #view = signal<Window | null>(null);
   readonly #snapshot = resource({
-    params: (): string | undefined => (this.#ready() ? GITHUB_ACTIVITY_URL : undefined),
-    loader: async ({ params, abortSignal }): Promise<ActivitySnapshot | null> => {
-      const response = await this.#document.defaultView?.fetch(params, { signal: abortSignal, cache: 'no-cache' });
-      return response?.ok ? readSnapshot(await response.json()) : null;
+    params: () => this.#view() ?? undefined,
+    loader: async ({ params: view, abortSignal }): Promise<ActivitySnapshot | null> => {
+      const response = await view.fetch(GITHUB_ACTIVITY_URL, { signal: abortSignal, cache: 'no-cache' });
+      return response.ok ? readSnapshot(await response.json()) : null;
     },
   });
 
@@ -43,7 +43,7 @@ export class GithubActivity {
   });
 
   constructor() {
-    afterNextRender((): void => this.#ready.set(true));
+    afterNextRender((): void => this.#view.set(this.#document.defaultView));
   }
 
   protected moveDay(event: KeyboardEvent, index: number): void {
