@@ -1,0 +1,24 @@
+<article aria-labelledby="dev-kit-case-title" class="dev-kit-case">
+  <p class="dev-kit-case__label" i18n="@@portfolioProjectDevKitCaseLabel">Synthetic example</p>
+  <h3 class="dev-kit-case__title" i18n="@@portfolioProjectDevKitCaseTitle" id="dev-kit-case-title">Green tests, missed behavior</h3>
+
+  <ol class="dev-kit-case__steps">
+    <li class="dev-kit-case__step">
+      <h4 class="dev-kit-case__phase" i18n="@@portfolioProjectDevKitCaseBeforeTitle">Before</h4>
+      <p i18n="@@portfolioProjectDevKitCaseBefore">
+        Free delivery starts at ₽1,000. Tests cover ₽999 and ₽1,001, so they still pass if the condition changes from
+        <code>subtotal &gt;= 1000</code> to <code>subtotal &gt; 1000</code>.
+      </p>
+    </li>
+    <li class="dev-kit-case__step dev-kit-case__step_check">
+      <h4 class="dev-kit-case__phase" i18n="@@portfolioProjectDevKitCaseCheckTitle">Check</h4>
+      <p i18n="@@portfolioProjectDevKitCaseCheck">DevKit flags the surviving mutation and blocks the quality gate.</p>
+    </li>
+    <li class="dev-kit-case__step">
+      <h4 class="dev-kit-case__phase" i18n="@@portfolioProjectDevKitCaseAfterTitle">After</h4>
+      <p i18n="@@portfolioProjectDevKitCaseAfter">
+        Add a test at exactly ₽1,000. It passes with the original condition and fails with the changed condition.
+      </p>
+    </li>
+  </ol>
+</article>

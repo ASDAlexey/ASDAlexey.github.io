@@ -23,11 +23,30 @@
         I <strong>lead people</strong> — I've built and led frontend teams, run technical interviews, and own the code-review process. I
         <strong>test relentlessly</strong> — I brought unit testing to a project sitting at <strong>0% coverage</strong> and taught 20+
         developers to write it; the main app now runs <strong>~10,400 unit tests at 89%</strong>, gated in CI, and the greenfield projects
-        sit at <strong>100%</strong>. Defects reaching production dropped from 10–12 a sprint to 2–3. And I drive
-        <strong>AI-assisted development</strong> — custom Claude Code skills, agents and hooks, including an AI code-review skill that
-        handles huge MRs. I read every diff a model produces and dig into whatever looks off before it lands: the tooling is mine to steer,
-        not to trust.
+        sit at <strong>100%</strong>. Defects reaching production dropped from 10–12 a sprint to 2–3.
       </p>
+      <p class="prose__text" i18n="@@about.agentEngineering" id="agent-engineering">
+        <strong>AI Engineering for Software Development.</strong> I build coding-agent harnesses for writing code, testing, and reviewing
+        large Angular merge requests. A separate review pass checks findings against the diff and related code. Hooks enforce deterministic
+        checks, and I review the final diff myself.
+      </p>
+      <p class="prose__text" i18n="@@about.agentEngineeringEvidence">
+        A public example of the testing side is <a href="https://github.com/ASDAlexey/vitest-auto-spy">vitest-auto-spy</a>, my open-source
+        toolkit for typed test doubles and test-suite diagnostics.
+      </p>
+      <details class="prose__text" id="code-review-case">
+        <summary i18n="@@about.reviewCaseTitle">Code review case: running a single test</summary>
+        <p i18n="@@about.reviewCaseFinding">
+          The portfolio's test command reported <code>Unknown argument: watch</code> when given a test file. The flag was valid: a control
+          run with <code>--include</code> found the right file. The wrapper was passing the path where Angular expected a project name. A
+          second check showed that a one-file run also inherited the full suite's coverage thresholds.
+        </p>
+        <p i18n="@@about.reviewCaseResult">
+          The fix passes the path as <code>--include</code> and leaves coverage enabled for the full CI run. The same command failed before
+          and passed after: <code>bun run test src/app/features/portfolio/sections/about/about.spec.ts</code>. The full CI run passed all
+          173 tests at 100% coverage.
+        </p>
+      </details>
     </div>
 
     <!-- Shows the pipeline the paragraph above describes, rather than only

@@ -1,0 +1,66 @@
+<section aria-labelledby="github-activity-title" class="activity">
+  <header class="activity__header">
+    <div>
+      <h3 class="activity__title" i18n="@@projects.githubActivity.title" id="github-activity-title">GitHub activity</h3>
+      @if (calendar(); as data) {
+        <p class="activity__summary" i18n="@@projects.githubActivity.summary">
+          <strong>{{ data.totalLabel }}</strong> contributions in the public GitHub calendar over the last 12 months
+        </p>
+      } @else if (loading()) {
+        <p class="activity__summary" i18n="@@projects.githubActivity.loading">Loading the contribution calendar…</p>
+      } @else {
+        <p class="activity__summary" i18n="@@projects.githubActivity.fallback">See the contribution calendar on GitHub.</p>
+      }
+    </div>
+    <a class="activity__link" i18n="@@projects.githubActivity.profile" [href]="githubUrl()"
+      >View GitHub profile <span aria-hidden="true">↗</span></a
+    >
+  </header>
+
+  @if (calendar(); as graph) {
+    @defer (when calendar()) {
+      <div
+        aria-label="Contribution calendar. Use the arrow keys to browse days."
+        cdkScrollable
+        class="activity__viewport"
+        i18n-aria-label="@@projects.githubActivity.gridLabel"
+        role="region"
+      >
+        <div class="activity__grid" [style.--week-count]="graph.columns">
+          @for (month of graph.months; track month.column) {
+            <span aria-hidden="true" class="activity__month" [style.grid-column]="month.column">{{ month.label }}</span>
+          }
+          @for (day of graph.cells; track day.date) {
+            <button
+              #dayButton
+              #dayTooltip="matTooltip"
+              class="activity__cell"
+              matTooltipClass="portfolio-activity-tooltip"
+              matTooltipPosition="above"
+              type="button"
+              [attr.aria-label]="day.label"
+              [attr.data-level]="day.level"
+              [matTooltip]="day.label"
+              [style.grid-column]="day.column"
+              [style.grid-row]="day.row"
+              [tabIndex]="$index === (tabbableIndex() ?? graph.cells.length - 1) ? 0 : -1"
+              (click)="dayButton.focus(); dayTooltip.show()"
+              (focus)="tabbableIndex.set($index)"
+              (keydown)="moveDay($event, $index)"
+            ></button>
+          }
+        </div>
+      </div>
+    }
+    <div class="activity__footer">
+      <span i18n="@@projects.githubActivity.updated">Snapshot: {{ graph.fetchedAtLabel }}</span>
+      <div aria-hidden="true" class="activity__legend">
+        <span i18n="@@projects.githubActivity.less">Less</span>
+        @for (level of levels(); track level) {
+          <span class="activity__cell" [attr.data-level]="level"></span>
+        }
+        <span i18n="@@projects.githubActivity.more">More</span>
+      </div>
+    </div>
+  }
+</section>

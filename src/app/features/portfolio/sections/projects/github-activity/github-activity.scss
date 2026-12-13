@@ -1,0 +1,135 @@
+@use 'styles/typography' as t;
+
+app-github-activity {
+  display: block;
+  margin-block-end: 24px;
+}
+
+.activity {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.activity__header,
+.activity__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.activity__title {
+  @include t.text('title', 'medium');
+
+  margin: 0;
+}
+
+.activity__summary,
+.activity__link,
+.activity__footer {
+  @include t.text('body', 'medium');
+}
+
+.activity__summary {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+}
+
+.activity__summary strong {
+  color: var(--text);
+}
+
+.activity__link {
+  color: var(--accent-light);
+}
+
+.activity__viewport {
+  margin-block: 14px 10px;
+  padding: 4px 2px;
+  overflow-x: auto;
+}
+
+.activity__grid {
+  display: grid;
+  grid-template-rows: auto;
+  grid-template-columns: repeat(var(--week-count), minmax(9px, 1fr));
+  gap: 3px;
+}
+
+.activity__month {
+  @include t.text('label', 'small');
+
+  grid-row: 1;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.activity__cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--surface-hover);
+}
+
+.activity__cell[data-level='1'] {
+  background: var(--activity-low);
+}
+
+.activity__cell[data-level='2'] {
+  background: var(--activity-medium);
+}
+
+.activity__cell[data-level='3'] {
+  background: var(--activity-high);
+}
+
+.activity__cell[data-level='4'] {
+  background: var(--activity-peak);
+}
+
+.activity__grid .activity__cell {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.activity__grid .activity__cell:is(:hover, :focus-visible) {
+  outline: 1px solid var(--text);
+}
+
+.activity__footer {
+  color: var(--text-secondary);
+}
+
+.activity__legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.activity__legend .activity__cell {
+  inline-size: 10px;
+}
+
+.portfolio-activity-tooltip {
+  --mat-tooltip-container-color: var(--surface-hover);
+  --mat-tooltip-container-shape: var(--radius-xs);
+  --mat-tooltip-supporting-text-color: var(--text);
+
+  .mat-mdc-tooltip-surface {
+    @include t.text('label', 'medium');
+  }
+}
+
+@media (forced-colors: active) {
+  .activity__cell {
+    border: 1px solid GrayText;
+  }
+
+  .activity__cell:not([data-level='0']) {
+    border-color: CanvasText;
+  }
+}

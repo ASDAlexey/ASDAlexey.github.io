@@ -5,10 +5,14 @@
     </p>
     <h2 appScrollReveal class="section__title" i18n="@@projects.title">Things I've built on my own time</h2>
 
+    <app-github-activity [githubUrl]="githubUrl()" />
+
     <div appScrollReveal class="card-grid reveal--stagger">
       @for (project of projects; track project.name) {
         <app-project-card [project]="project" />
       }
     </div>
+
+    <app-dev-kit-case />
   </div>
 </section>

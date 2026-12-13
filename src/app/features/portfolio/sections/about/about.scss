@@ -27,6 +27,18 @@
     color: var(--text-secondary);
   }
 
+  a {
+    text-decoration: underline;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
   // Inline emphasis lives inside i18n-translated text, so it cannot carry a
   // class without breaking the translation placeholders — element selector by necessity.
   strong {

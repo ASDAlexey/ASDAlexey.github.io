@@ -1,10 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { ProjectCard } from '@shared/components/project-card/project-card';
-import { PROJECTS } from '@shared/data/portfolio.data';
+import { PROFILE, PROJECTS } from '@shared/data/portfolio.data';
 import { ScrollReveal } from '@shared/directives/scroll-reveal/scroll-reveal';
 
-@Component({ selector: 'app-projects', imports: [ProjectCard, ScrollReveal], templateUrl: './projects.html', styleUrl: './projects.scss' })
+import { DevKitCase } from './dev-kit-case/dev-kit-case';
+import { GithubActivity } from './github-activity/github-activity';
+
+@Component({
+  selector: 'app-projects',
+  imports: [DevKitCase, GithubActivity, ProjectCard, ScrollReveal],
+  templateUrl: './projects.html',
+  styleUrl: './projects.scss',
+})
 export class Projects {
   readonly projects = PROJECTS;
+  protected readonly githubUrl = signal(PROFILE.github).asReadonly();
 }

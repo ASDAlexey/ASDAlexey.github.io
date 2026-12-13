@@ -1,0 +1,76 @@
+@use 'styles/typography' as t;
+
+:host {
+  display: block;
+}
+
+.dev-kit-case {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &__label {
+    @include t.text('label', 'medium');
+
+    margin-bottom: 4px;
+    color: var(--accent-light);
+  }
+
+  &__title {
+    @include t.text('title', 'large');
+
+    color: var(--text);
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+    padding-inline-start: 0;
+    gap: 8px;
+    list-style-position: inside;
+  }
+
+  &__step {
+    @include t.text('body', 'medium');
+
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+
+    &::marker {
+      @include t.text('label', 'medium');
+
+      color: var(--accent-light);
+    }
+
+    p {
+      margin-top: 4px;
+    }
+
+    code {
+      color: var(--text);
+      font-family: var(--mono);
+    }
+
+    &_check {
+      border-color: var(--accent-line);
+    }
+  }
+
+  &__phase {
+    @include t.text('label', 'medium');
+
+    display: inline;
+    color: var(--text);
+  }
+}
+
+@media (width >= 800px) {
+  .dev-kit-case__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
