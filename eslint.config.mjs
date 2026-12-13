@@ -19,6 +19,7 @@ const config = createEslintConfig({
     'scripts/**',
     'seo/**',
     'static/**',
+    'tools/github-activity/tests/fixtures/calendar.html',
     'review/**',
     '.lighthouseci/**',
   ],
