@@ -2,7 +2,7 @@ import { InjectionToken, Service, computed, inject, signal } from '@angular/core
 import { TestBed } from '@angular/core/testing';
 import { type Observable, map, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { type Spy, asInstance, asSpy, createAutoMock, createSpyFromClass, expectEmission, mockReadonlyProp } from 'vitest-auto-spy';
+import { type Spy, asInstance, createAutoMock, createSpyFromClass, expectEmissionSync, mockReadonlyProp } from 'vitest-auto-spy';
 import { injectSpy, mockSignalProp, provideAutoSpy, provideAutoSpyForToken } from 'vitest-auto-spy/angular';
 
 interface Profile {
@@ -82,7 +82,7 @@ describe('vitest-auto-spy showcase', () => {
       });
 
       api = injectSpy(ProfileApi);
-      analytics = asSpy(TestBed.inject(ANALYTICS));
+      analytics = injectSpy(ANALYTICS);
       mockReadonlyProp(api, 'region', 'us');
       store = TestBed.inject(ProfileStore);
     });
@@ -115,19 +115,19 @@ describe('vitest-auto-spy showcase', () => {
       expect(store.greeting).toHaveSignalValue('Hello, guest');
     });
 
-    it('maps a watched profile to its name', async () => {
+    it('maps a watched profile to its name', () => {
       api.watch.calledWith(ADA.id).nextWith(ADA);
 
-      await expect(expectEmission(store.watchName(ADA.id))).resolves.toBe('Ada');
+      expect(expectEmissionSync(store.watchName(ADA.id))).toBe('Ada');
     });
 
     it.each([
       { online: true, expected: 'online' },
       { online: false, expected: 'offline' },
-    ])('reads the connection as $expected when the API reports online: $online', async ({ online, expected }) => {
+    ])('reads the connection as $expected when the API reports online: $online', ({ online, expected }) => {
       api.online$.nextWith(online);
 
-      await expect(expectEmission(store.status$)).resolves.toBe(expected);
+      expect(expectEmissionSync(store.status$)).toBe(expected);
     });
   });
 

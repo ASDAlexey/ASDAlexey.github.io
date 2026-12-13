@@ -1,10 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { ElementRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { type Mock, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type Spy, asInstance, createAutoMock, narrow } from 'vitest-auto-spy';
-import { mockReadonlyProp, mockValueProp, renderShallow } from 'vitest-auto-spy/angular';
-import { provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
+import { type Spy, createAutoMock, narrow } from 'vitest-auto-spy';
+import { mockValueProp, renderShallow } from 'vitest-auto-spy/angular';
+import { mockElementRefProp, provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
 
 import { type Testimonial } from '@core/models/portfolio.interface';
 
@@ -25,7 +24,7 @@ describe(TestimonialCard, () => {
     });
 
     mockValueProp(narrow.defined(TestBed.inject(DOCUMENT).defaultView), 'open', open);
-    mockReadonlyProp(component, 'dialog', signal(new ElementRef(asInstance(dialog))));
+    mockElementRefProp(component, 'dialog', { tagName: 'dialog', overrides: { showModal: dialog.showModal, close: dialog.close } });
 
     return component;
   };

@@ -1,9 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { type Mock, beforeEach, describe, expect, it, vi } from 'vitest';
-import { narrow } from 'vitest-auto-spy';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { type FunctionSpy, narrow } from 'vitest-auto-spy';
 import { mockValueProp, renderShallow } from 'vitest-auto-spy/angular';
-import { provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
+import { createWindowSpies, provideDocumentDouble } from 'vitest-auto-spy/angular/doubles';
 
 import { ScrollTop } from './scroll-top';
 import { SCROLL_TOP_THRESHOLD } from './scroll-top.constant';
@@ -11,7 +11,7 @@ import { SCROLL_TOP_THRESHOLD } from './scroll-top.constant';
 describe(ScrollTop, () => {
   let component: ScrollTop;
   let doc: Document;
-  let scrollTo: Mock<(options?: ScrollToOptions) => void>;
+  let scrollTo: FunctionSpy<Window['scrollTo']>;
 
   const scroll = (scrollY: number): void => {
     mockValueProp(narrow.defined(doc.defaultView), 'scrollY', scrollY);
@@ -19,10 +19,9 @@ describe(ScrollTop, () => {
   };
 
   beforeEach(() => {
-    scrollTo = vi.fn<(options?: ScrollToOptions) => void>();
-    component = renderShallow(ScrollTop, { providers: [provideDocumentDouble({ defaultView: {} })] }).component;
+    ({ scrollTo } = createWindowSpies(['scrollTo']));
+    component = renderShallow(ScrollTop, { providers: [provideDocumentDouble({ defaultView: { scrollTo } })] }).component;
     doc = TestBed.inject(DOCUMENT);
-    mockValueProp(narrow.defined(doc.defaultView), 'scrollTo', scrollTo);
   });
 
   it('starts hidden', () => {
