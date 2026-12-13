@@ -1,6 +1,6 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { inputBinding } from '@angular/core';
-import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { MatTooltipHarness } from '@angular/material/tooltip/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hostElement, queryElement } from 'vitest-auto-spy/angular';
@@ -15,11 +15,27 @@ function createActivity(): ComponentFixture<GithubActivity> {
   return TestBed.createComponent(GithubActivity, { bindings: [inputBinding('githubUrl', () => 'https://github.com/octocat')] });
 }
 
+async function renderCalendar(): Promise<ComponentFixture<GithubActivity>> {
+  fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot()));
+  const fixture = createActivity();
+  fixture.detectChanges();
+  await fixture.whenStable();
+
+  const calendar = (await fixture.getDeferBlocks()).at(0);
+
+  if (!calendar) {
+    throw new Error('Expected the contribution calendar defer block after loading the snapshot');
+  }
+
+  await calendar.render(DeferBlockState.Complete);
+  return fixture;
+}
+
 describe(GithubActivity, () => {
-  beforeEach(async () => {
+  beforeEach(() => {
     fetchSnapshot.mockReset();
     vi.stubGlobal('fetch', fetchSnapshot);
-    await TestBed.configureTestingModule({ imports: [GithubActivity], animationsEnabled: false }).compileComponents();
+    TestBed.configureTestingModule({ imports: [GithubActivity], animationsEnabled: false, deferBlockBehavior: DeferBlockBehavior.Manual });
   });
 
   afterEach(() => {
@@ -44,10 +60,7 @@ describe(GithubActivity, () => {
   });
 
   it('displays and dismisses the Material tooltip for the hovered day', async () => {
-    fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot()));
-    const fixture = createActivity();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    const fixture = await renderCalendar();
 
     const loader = TestbedHarnessEnvironment.loader(fixture);
     const tooltip = await loader.getHarness(MatTooltipHarness.with({ selector: 'button[data-level="4"]' }));
@@ -61,10 +74,7 @@ describe(GithubActivity, () => {
   });
 
   it('opens the Material tooltip when the user activates a day', async () => {
-    fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot()));
-    const fixture = createActivity();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    const fixture = await renderCalendar();
 
     const day = queryElement(fixture, 'button[data-level="4"]', HTMLButtonElement);
     const tooltip = await TestbedHarnessEnvironment.loader(fixture).getHarness(
@@ -76,10 +86,7 @@ describe(GithubActivity, () => {
   });
 
   it('moves keyboard focus to the previous day without adding extra tab stops', async () => {
-    fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot()));
-    const fixture = createActivity();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    const fixture = await renderCalendar();
 
     const host = hostElement(fixture);
     const last = queryElement(fixture, 'button[tabindex="0"]', HTMLButtonElement);
@@ -92,10 +99,7 @@ describe(GithubActivity, () => {
   });
 
   it('keeps focus on the last day at the calendar edge and allows Tab to leave', async () => {
-    fetchSnapshot.mockResolvedValue(Response.json(exampleSnapshot()));
-    const fixture = createActivity();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    const fixture = await renderCalendar();
 
     const last = queryElement(fixture, 'button[tabindex="0"]', HTMLButtonElement);
     const tab = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true });
