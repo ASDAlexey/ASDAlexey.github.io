@@ -18,5 +18,17 @@ export default createStrykerConfig({
   vitestConfigFile: 'vitest.stryker.config.ts',
   scopes: MUTATION_SCOPES,
   exclude: MUTATION_EXCLUDE,
-  ignorePatterns: ['.idea', '.husky', '.github', '.lighthouseci', 'static', 'content', 'jscpd-report', '_legacy', 'review'],
+  ignorePatterns: [
+    '.idea',
+    '.husky',
+    '.github',
+    '.lighthouseci',
+    'static',
+    'content',
+    'jscpd-report',
+    '_legacy',
+    'review',
+    'tasks',
+    'tech-debt',
+  ],
 });
