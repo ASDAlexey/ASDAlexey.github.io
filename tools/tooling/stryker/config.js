@@ -22,6 +22,7 @@ export const MUTATE_EXCLUDE = Object.freeze([
 ]);
 
 export const STRYKER_IGNORE_PATTERNS = Object.freeze([
+  '.agents',
   '.bun',
   '.claude',
   '.angular',
